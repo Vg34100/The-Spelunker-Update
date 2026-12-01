@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "spelunkery:item/miners_helmet",
   "textures": {
-    "layer0": "spelunkery:item/miners_helmet_diamond"
+    "lens": "spelunkery:item/miners_helmet/lens_diamond"
   }
 }
