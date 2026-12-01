@@ -61,9 +61,6 @@ public final class SpelunkeryItems {
             "miners_helmet",
             () -> new MinerHelmetItem(props("miners_helmet")
                     .humanoidArmor(SpelunkeryEquipmentMaterials.MINERS_HELMET_ARMOR, ArmorType.HELMET)
-                    // No equipment asset: the helmet's own 3D item model is drawn on the head (like a carved pumpkin).
-                    .component(net.minecraft.core.component.DataComponents.EQUIPPABLE, net.minecraft.world.item.equipment.Equippable.builder(net.minecraft.world.entity.EquipmentSlot.HEAD)
-                            .setEquipSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON).build())
                     .durability(192))
     );
     public static final RegistrySupplier<Item> SILVER_SWORD = ITEMS.register(

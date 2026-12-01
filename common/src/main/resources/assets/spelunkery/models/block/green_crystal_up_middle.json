@@ -2,5 +2,6 @@
   "parent": "minecraft:block/pointed_dripstone",
   "textures": {
     "cross": "spelunkery:block/green_crystal_up_middle"
-  }
+  },
+  "render_type": "minecraft:translucent"
 }
