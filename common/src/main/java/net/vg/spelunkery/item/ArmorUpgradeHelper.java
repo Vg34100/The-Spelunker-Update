@@ -55,7 +55,14 @@ public final class ArmorUpgradeHelper {
 
         CustomData.update(DataComponents.CUSTOM_DATA, result, tag -> tag.putString(UPGRADE_KEY, upgrade.id()));
         if (isUpgradeableArmor(result) && isIronArmor(result)) {
-            result.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(java.util.List.of(), java.util.List.of(), java.util.List.of(), java.util.List.of(upgrade.modelData())));
+            result.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(java.util.List.of((float) upgrade.modelData()), java.util.List.of(), java.util.List.of(), java.util.List.of()));
+            Equippable worn = result.get(DataComponents.EQUIPPABLE);
+            if (worn != null) {
+                // Worn look follows the upgrade: assets/spelunkery/equipment/<upgrade>_iron.json
+                result.set(DataComponents.EQUIPPABLE, Equippable.builder(worn.slot()).setEquipSound(worn.equipSound())
+                        .setAsset(net.minecraft.resources.ResourceKey.create(net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID, Spelunkery.id(upgrade.equipmentAsset())))
+                        .build());
+            }
         }
 
         result.set(DataComponents.LORE, new ItemLore(java.util.List.of(

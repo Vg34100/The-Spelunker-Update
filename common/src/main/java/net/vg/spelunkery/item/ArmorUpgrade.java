@@ -21,6 +21,15 @@ public enum ArmorUpgrade {
         return id;
     }
 
+    /** Equipment asset (and item model prefix) for upgraded iron armor. */
+    public String equipmentAsset() {
+        return switch (this) {
+            case NICKEL -> "nickel_plated_iron";
+            case SILVER -> "silver_lined_iron";
+            case ROSE_GOLD -> "rose_gold_plated_iron";
+        };
+    }
+
     public int modelData() {
         return modelData;
     }

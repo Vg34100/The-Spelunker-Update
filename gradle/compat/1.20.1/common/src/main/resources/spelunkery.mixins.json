@@ -6,7 +6,8 @@
   "client": [
     "client.ClientRecipeBookMixin",
     "client.RecipeBookComponentMixin",
-    "client.RecipeBookPageAccessor"
+    "client.RecipeBookPageAccessor",
+    "client.MinerHelmetHeadLayerMixin"
   ],
   "mixins": [
     "LivingEntityMixin",
