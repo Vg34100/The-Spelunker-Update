@@ -56,6 +56,15 @@ public final class MinerHelmetHelper {
         CustomData.update(DataComponents.CUSTOM_DATA, result, tag -> tag.putString(GEM_KEY, gem.id()));
         result.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(
                 List.of(modelPredicate(result)), List.of(), List.of(), List.of()));
+        net.minecraft.world.item.equipment.Equippable worn = result.get(DataComponents.EQUIPPABLE);
+        if (worn != null) {
+            // Worn lamp shows the socketed gem.
+            result.set(DataComponents.EQUIPPABLE, net.minecraft.world.item.equipment.Equippable.builder(worn.slot())
+                    .setEquipSound(worn.equipSound())
+                    .setAsset(net.minecraft.resources.ResourceKey.create(net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID,
+                            net.vg.spelunkery.Spelunkery.id("miners_helmet_" + gem.id())))
+                    .build());
+        }
         result.set(DataComponents.LORE, new ItemLore(List.of(
                 Component.literal("Socketed: " + gem.title()).withStyle(ChatFormatting.GRAY),
                 Component.literal(gem.effectText()).withStyle(ChatFormatting.AQUA)

@@ -5,9 +5,9 @@
   "minVersion": "0.8",
   "client": [
     "client.ClientRecipeBookMixin",
+    "client.MinerHelmetArmorTextureMixin",
     "client.RecipeBookComponentMixin",
-    "client.RecipeBookPageAccessor",
-    "client.MinerHelmetHeadLayerMixin"
+    "client.RecipeBookPageAccessor"
   ],
   "mixins": [
     "LivingEntityMixin",
