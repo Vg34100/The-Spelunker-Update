@@ -22,17 +22,33 @@ public abstract class MinerHelmetArmorTextureMixin {
     @Unique
     private static MinerHelmetGem spelunkery$wornGem;
 
-    @Inject(method = "renderArmorPiece", at = @At("HEAD"), require = 0)
+    @Inject(method = "renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/model/HumanoidModel;)V", at = @At("HEAD"), require = 0)
     private void spelunkery$captureGem(PoseStack poseStack, MultiBufferSource buffers, LivingEntity entity, EquipmentSlot slot, int light, HumanoidModel<?> model, CallbackInfo ci) {
         spelunkery$wornGem = slot == EquipmentSlot.HEAD ? MinerHelmetHelper.getGem(entity.getItemBySlot(slot)) : null;
     }
 
-    @Inject(method = "renderArmorPiece", at = @At("RETURN"), require = 0)
+    @Inject(method = "renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/model/HumanoidModel;)V", at = @At("RETURN"), require = 0)
     private void spelunkery$clearGem(PoseStack poseStack, MultiBufferSource buffers, LivingEntity entity, EquipmentSlot slot, int light, HumanoidModel<?> model, CallbackInfo ci) {
         spelunkery$wornGem = null;
     }
 
-    @ModifyArg(method = "renderModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderType;armorCutoutNoCull(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/RenderType;"), require = 0)
+    private static final String NEO_PIECE = "renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/model/HumanoidModel;FFFFFF)V";
+
+    // NeoForge renders through this overload instead.
+    @Inject(method = NEO_PIECE, at = @At("HEAD"), require = 0)
+    private void spelunkery$captureGemNeo(PoseStack poseStack, MultiBufferSource buffers, LivingEntity entity, EquipmentSlot slot, int light, HumanoidModel<?> model,
+                                          float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
+        spelunkery$captureGem(poseStack, buffers, entity, slot, light, model, ci);
+    }
+
+    @Inject(method = NEO_PIECE, at = @At("RETURN"), require = 0)
+    private void spelunkery$clearGemNeo(PoseStack poseStack, MultiBufferSource buffers, LivingEntity entity, EquipmentSlot slot, int light, HumanoidModel<?> model,
+                                        float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
+        spelunkery$wornGem = null;
+    }
+
+    // NeoForge/Forge add a renderModel overload that does the drawing; "*" covers every overload.
+    @ModifyArg(method = "renderModel*", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderType;armorCutoutNoCull(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/RenderType;"), require = 0)
     private ResourceLocation spelunkery$gemTexture(ResourceLocation texture) {
         MinerHelmetGem gem = spelunkery$wornGem;
         if (gem == null || !texture.getPath().contains("miners_helmet_layer")) {
