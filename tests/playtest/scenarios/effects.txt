@@ -1,0 +1,17 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamemode survival
+gui 3
+run effect give @s spelunkery:spelunking infinite 0
+run effect give @s spelunkery:danger_sense infinite 0
+run effect give @s spelunkery:miners_focus infinite 0
+run effect give @s minecraft:haste infinite 0
+run effect give @s minecraft:night_vision infinite 0
+chat clear
+wait 40
+screenshot 01_hud
+screen inventory
+wait 30
+screenshot 02_inventory
