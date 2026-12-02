@@ -23,12 +23,16 @@ public final class SpelunkeryFabricClient implements ClientModInitializer {
                 SpelunkeryBlocks.BRONZE_CHAIN.get(),
                 SpelunkeryBlocks.BRONZE_LANTERN.get(),
                 SpelunkeryBlocks.ROPE.get(),
+                SpelunkeryBlocks.SCORCHED_DRIPSTONE.get(),
+                SpelunkeryBlocks.GLOWCAP.get()
+        );
+        // Crystal textures are partly see-through glass.
+        BlockRenderLayerMap.INSTANCE.putBlocks(
+                RenderType.translucent(),
                 SpelunkeryBlocks.BLUE_CRYSTAL.get(),
                 SpelunkeryBlocks.GREEN_CRYSTAL.get(),
                 SpelunkeryBlocks.RED_CRYSTAL.get(),
-                SpelunkeryBlocks.YELLOW_CRYSTAL.get(),
-                SpelunkeryBlocks.SCORCHED_DRIPSTONE.get(),
-                SpelunkeryBlocks.GLOWCAP.get()
+                SpelunkeryBlocks.YELLOW_CRYSTAL.get()
         );
         FabricModelPredicateProviderRegistry.register(
                 SpelunkeryItems.ELECTRUM_BOW.get(),
