@@ -82,6 +82,21 @@ public final class ShowHooks {
         level.addFreshEntity(s);
     }
 
+    /** "x y z id count id count ...": fills a foundry's slots in order. */
+    public static void foundry(ServerPlayer player, String args) {
+        String[] a = args.trim().split("\\s+");
+        BlockPos pos = new BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+        if (!(player.level().getBlockEntity(pos) instanceof net.vg.spelunkery.block.entity.FoundryBlockEntity foundry)) {
+            Playtest.note("no foundry at " + pos);
+            return;
+        }
+        for (int i = 3, slot = 0; i + 1 < a.length; i += 2, slot++) {
+            ItemStack s = stack(a[i]);
+            s.setCount(Integer.parseInt(a[i + 1]));
+            foundry.setItem(slot, s);
+        }
+    }
+
     public static void fly(ServerPlayer player, String args) {
         player.getAbilities().flying = true;
         player.onUpdateAbilities();

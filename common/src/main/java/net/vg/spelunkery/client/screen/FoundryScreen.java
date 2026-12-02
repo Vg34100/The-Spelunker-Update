@@ -36,9 +36,8 @@ public class FoundryScreen extends AbstractContainerScreen<FoundryMenu> {
 
         int progress = menu.getScaledProgress();
         if (progress > 0) {
-            extractor.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, left + 63, top + 35, 176.0F, 0.0F, progress, 16, 256, 256);
+            extractor.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, left + 47, top + 24, 176.0F, 32.0F, progress, 39, 256, 256);
         }
 
-        extractor.text(font, Component.literal("Lava: " + menu.getLavaLevel()), left + 60, top + 56, 0x3b3024, false);
     }
 }

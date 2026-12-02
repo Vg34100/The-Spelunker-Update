@@ -172,7 +172,7 @@ public class FoundryMenu extends RecipeBookMenu {
     public int getScaledProgress() {
         int progress = data.get(0);
         int maxProgress = data.get(1);
-        return maxProgress > 0 && progress > 0 ? progress * 24 / maxProgress : 0;
+        return maxProgress > 0 && progress > 0 ? progress * 39 / maxProgress : 0;
     }
 
     public int getScaledHeatLevel() {

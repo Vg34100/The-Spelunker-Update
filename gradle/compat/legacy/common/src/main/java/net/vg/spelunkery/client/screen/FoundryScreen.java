@@ -80,10 +80,9 @@ public class FoundryScreen extends AbstractContainerScreen<FoundryMenu> implemen
 
         int progress = menu.getScaledProgress();
         if (progress > 0) {
-            guiGraphics.blit(TEXTURE, left + 63, top + 35, 176, 0, progress, 16);
+            guiGraphics.blit(TEXTURE, left + 47, top + 24, 176, 32, progress, 39);
         }
 
-        guiGraphics.drawString(font, Component.literal("Lava: " + menu.getLavaLevel()), left + 60, top + 56, 0x3b3024, false);
     }
 
     @Override

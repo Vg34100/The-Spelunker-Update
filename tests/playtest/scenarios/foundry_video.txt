@@ -1,0 +1,25 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamemode survival
+run tp @s 700.5 -60 1.0 0 5
+wait 40
+run setblock 700 -60 3 spelunkery:crucible[level=3]
+run setblock 700 -59 3 spelunkery:foundry[facing=north]
+run clear @s
+chat clear
+gui 3
+run tp @s 700.5 -60 1.0 0 5
+toasts clear
+wait 60
+tap key.use
+wait 10
+server net.vg.spelunkery.playtest.ShowHooks#foundry 700 -59 3 minecraft:copper_ingot 12 spelunkery:tin_ingot 4
+record a_full 200 2
+run setblock 700 -60 3 spelunkery:crucible[level=2]
+record b_two 60 2
+run setblock 700 -60 3 spelunkery:crucible[level=1]
+record c_one 60 2
+run setblock 700 -60 3 spelunkery:crucible[level=0]
+record d_empty 40 2
