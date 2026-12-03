@@ -5,6 +5,7 @@
   "minVersion": "0.8",
   "client": [
     "client.ClientRecipeBookMixin",
+    "client.ArmorUpgradeOverlayMixin",
     "client.MinerHelmetArmorTextureMixin",
     "client.RecipeBookComponentMixin",
     "client.RecipeBookPageAccessor"

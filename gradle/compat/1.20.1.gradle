@@ -22,6 +22,9 @@ def loader = pins.loader
                         .replace('RecipeBookMenu<?, ?>', 'RecipeBookMenu<?>')
                         .replace('player.hasInfiniteMaterials()', 'player.getAbilities().instabuild')
                         .replace('getUseDuration(ItemStack stack, LivingEntity entity)', 'getUseDuration(ItemStack stack)')
+                if (file.name == 'ArmorUpgradeOverlayMixin.java') {
+                    source = source.replace('OverlayTexture.NO_OVERLAY, -1)', 'OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F)')
+                }
                 if (file.name in ['FoundryMenu.java', 'FoundryBlockEntity.java', 'ClientRecipeBookMixin.java', 'FoundryRecipeBookComponent.java', 'SpelunkeryJeiPlugin.java']) {
                     source = source.replace('import net.minecraft.world.item.crafting.RecipeHolder;', 'import net.minecraft.world.item.crafting.Recipe;')
                             .replace('net.minecraft.world.item.crafting.RecipeHolder<?>', 'net.minecraft.world.item.crafting.Recipe<?>')
