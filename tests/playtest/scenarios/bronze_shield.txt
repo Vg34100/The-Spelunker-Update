@@ -1,0 +1,33 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamerule doDaylightCycle false
+run gamemode survival
+run item replace entity @s weapon.offhand with minecraft:shield
+run item replace entity @s weapon.mainhand with spelunkery:bronze_shield
+look 0 10
+wait 40
+hud on
+chat clear
+screenshot 01_first_person
+key key.use down
+wait 15
+screenshot 02_first_person_blocking
+key key.use up
+wait 10
+camera front
+wait 20
+screenshot 03_front
+key key.use down
+wait 15
+screenshot 04_front_blocking
+key key.use up
+camera back
+wait 20
+screenshot 05_back
+camera first
+screen inventory
+wait 20
+screenshot 06_inventory
+screen close

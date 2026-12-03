@@ -51,7 +51,16 @@ public final class SpelunkeryItems {
     public static final RegistrySupplier<Item> ROSE_GOLD_FILIGREE = registerSimpleItem("rose_gold_filigree");
     public static final RegistrySupplier<Item> BAT_WING = registerSimpleItem("bat_wing");
     public static final RegistrySupplier<Item> BRONZE_COMPASS = ITEMS.register("bronze_compass", () -> new BronzeCompassItem(props("bronze_compass").stacksTo(1)));
-    public static final RegistrySupplier<Item> BRONZE_SHIELD = ITEMS.register("bronze_shield", () -> new BronzeShieldItem(props("bronze_shield").durability(448)));
+    public static final RegistrySupplier<Item> BRONZE_SHIELD = ITEMS.register("bronze_shield", () -> new BronzeShieldItem(props("bronze_shield").durability(448)
+            // Same blocking behaviour as the vanilla shield; without it the item cannot block on 26.x.
+            .delayedComponent(net.minecraft.core.component.DataComponents.BLOCKS_ATTACKS, context -> new net.minecraft.world.item.component.BlocksAttacks(
+                    0.25F, 1.0F,
+                    java.util.List.of(new net.minecraft.world.item.component.BlocksAttacks.DamageReduction(90.0F, java.util.Optional.empty(), 0.0F, 1.0F)),
+                    new net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction(3.0F, 1.0F, 1.0F),
+                    java.util.Optional.of(context.getOrThrow(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)),
+                    java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BLOCK),
+                    java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BREAK)))
+            .component(net.minecraft.core.component.DataComponents.BREAK_SOUND, net.minecraft.sounds.SoundEvents.SHIELD_BREAK)));
     public static final RegistrySupplier<Item> PROSPECTOR_LENS = ITEMS.register("prospector_lens", () -> new ProspectorLensItem(props("prospector_lens").stacksTo(1)));
     public static final RegistrySupplier<Item> TORCH_LAUNCHER = ITEMS.register("torch_launcher", () -> new TorchLauncherItem(props("torch_launcher").stacksTo(1).durability(384)));
     public static final RegistrySupplier<Item> SPELUNKERS_BREW = ITEMS.register("spelunkers_brew", () -> new TonicItem(net.vg.spelunkery.gameplay.SpelunkeryGameplayHelper.holder(SpelunkeryEffects.SPELUNKING.get()), 20 * 180, 0, props("spelunkers_brew").stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)));
