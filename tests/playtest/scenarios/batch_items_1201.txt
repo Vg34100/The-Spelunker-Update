@@ -1,0 +1,36 @@
+world flat
+wait 100
+run time set noon
+run gamemode survival
+run clear @s
+run item replace entity @s hotbar.0 with spelunkery:spelunkers_brew
+run item replace entity @s hotbar.1 with spelunkery:dangersense_tonic
+run item replace entity @s hotbar.2 with spelunkery:miners_tonic
+run item replace entity @s hotbar.3 with spelunkery:rose_gold_filigree
+run item replace entity @s hotbar.4 with spelunkery:nickel_plating
+run item replace entity @s hotbar.5 with spelunkery:silver_lining
+run item replace entity @s hotbar.6 with spelunkery:bronze_shield
+run item replace entity @s armor.head with minecraft:diamond_helmet{spelunkery_armor_upgrade:"rose_gold"}
+run item replace entity @s armor.chest with minecraft:diamond_chestplate{spelunkery_armor_upgrade:"rose_gold"}
+run item replace entity @s armor.legs with minecraft:golden_leggings{spelunkery_armor_upgrade:"silver"}
+run item replace entity @s armor.feet with minecraft:netherite_boots{spelunkery_armor_upgrade:"nickel"}
+gui 4
+wait 40
+chat clear
+screen inventory
+wait 20
+screenshot 01_inventory
+screen close
+gui 0
+hud off
+look 0 0
+camera front
+wait 30
+screenshot 02_worn_front
+camera back
+wait 20
+screenshot 03_worn_back
+camera front
+run summon armor_stand ~2 ~ ~2 {ArmorItems:[{id:"minecraft:iron_boots",Count:1b,tag:{spelunkery_armor_upgrade:"silver"}},{id:"minecraft:chainmail_leggings",Count:1b,tag:{spelunkery_armor_upgrade:"nickel"}},{id:"minecraft:leather_chestplate",Count:1b,tag:{spelunkery_armor_upgrade:"rose_gold"}},{id:"spelunkery:miners_helmet",Count:1b}]}
+wait 20
+screenshot 04_stand
