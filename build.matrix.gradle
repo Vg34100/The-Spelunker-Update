@@ -228,6 +228,10 @@ if (legacy) {
                     source = source.replaceAll(/\.setId\(blockKey\("[^"]+"\)\)/, '')
                     source = source.replaceAll(/\.setId\(itemKey\("[^"]+"\)\)/, '')
                     source = source.replace('.setId(itemKey(name))', '')
+                    if (!isNeoForge) {
+                        // Mixins that hook NeoForge-only overloads; elsewhere Mixin would bind them to the vanilla method and fail.
+                        source = source.replaceAll(/(?s)\n[ \t]*\/\/ neoforge-only:start.*?\/\/ neoforge-only:end[^\n]*/, '')
+                    }
                     if (sourceFile.name == 'SpelunkeryNeoForge.java' || sourceFile.name == 'SpelunkeryNeoForgeClient.java') {
                         source = source.replace(
                                 '@EventBusSubscriber(modid = Spelunkery.MOD_ID)',
