@@ -1,0 +1,87 @@
+world normal 12345
+wait 200
+run time set noon
+run weather clear
+run gamerule doDaylightCycle false
+run effect give @s minecraft:night_vision infinite 0 true
+run gamemode spectator
+client net.vg.spelunkery.playtest.CavernHooks#fov 60
+hud off
+run tp @s 0 140 0 0 18
+wait 60
+run fill ~-12 ~-3 ~-12 ~12 ~-3 ~12 minecraft:deepslate_tiles
+run fill ~0 ~-2 ~7 ~1 ~0 ~8 spelunkery:cinder_rock
+run setblock ~0 ~1 ~7 spelunkery:cinder_rock_wall
+run fill ~-7 ~-2 ~2 ~-6 ~0 ~3 spelunkery:cinder_rock
+run setblock ~-7 ~1 ~2 spelunkery:cinder_rock_stairs[facing=north]
+run fill ~-4 ~-2 ~-6 ~-3 ~0 ~-5 spelunkery:polished_cinder
+run setblock ~-4 ~1 ~-6 spelunkery:polished_cinder_slab
+run fill ~4 ~-2 ~-6 ~5 ~0 ~-5 spelunkery:cinder_bricks
+run setblock ~4 ~1 ~-6 spelunkery:cinder_brick_wall
+run fill ~7 ~-2 ~2 ~8 ~0 ~3 spelunkery:cinder_tiles
+run setblock ~7 ~1 ~2 spelunkery:cinder_tile_stairs[facing=north]
+run fill 6 137 -30 7 139 -29 spelunkery:cinder_rock
+run fill 6 140 -30 7 140 -29 spelunkery:cinder_rock_wall
+run fill 3 137 -30 4 139 -29 spelunkery:cinder_rock
+run fill 3 140 -30 4 140 -29 spelunkery:cinder_rock_stairs[facing=north]
+run fill 0 137 -30 1 139 -29 spelunkery:polished_cinder
+run fill 0 140 -30 1 140 -29 spelunkery:polished_cinder_slab
+run fill -3 137 -30 -2 139 -29 spelunkery:cinder_bricks
+run fill -3 140 -30 -2 140 -29 spelunkery:cinder_brick_wall
+run fill -6 137 -30 -5 139 -29 spelunkery:cinder_tiles
+run fill -6 140 -30 -5 140 -29 spelunkery:cinder_tile_stairs[facing=north]
+run fill -9 136 -33 9 136 -26 minecraft:deepslate_tiles
+run fill 34 137 34 46 137 46 spelunkery:cinder_rock
+run fill 35 137 35 38 137 37 spelunkery:ashen_dirt
+run fill 37 137 40 45 137 45 spelunkery:cinder_tiles
+run fill 37 138 46 45 141 46 spelunkery:cinder_bricks
+run fill 37 138 46 37 141 46 spelunkery:polished_cinder
+run fill 45 138 46 45 141 46 spelunkery:polished_cinder
+run fill 37 142 46 45 142 46 spelunkery:cinder_brick_wall
+run fill 38 138 45 44 138 45 spelunkery:cinder_tile_stairs[facing=south]
+run fill 37 138 40 37 140 40 spelunkery:polished_cinder
+run fill 45 138 40 45 140 40 spelunkery:polished_cinder
+run fill 38 140 40 44 140 40 spelunkery:polished_cinder_slab[type=top]
+run fill 34 138 34 35 139 35 spelunkery:cinder_rock
+run setblock 34 140 34 spelunkery:cinder_rock_wall
+run setblock 36 138 38 minecraft:magma_block
+run fill 43 138 34 44 138 35 spelunkery:cinder_rock_stairs[facing=west]
+run fill 41 138 36 41 138 36 spelunkery:cinder_rock_slab
+wait 40
+run tp @s 1 140.2 -40.5 0 14
+wait 40
+chat clear
+screenshot 01_lineup
+run tp @s 4 139.4 -34.6 0 16
+wait 40
+chat clear
+screenshot 02_lineup_close
+run tp @s 41.5 141.5 29.5 0 22
+wait 40
+chat clear
+screenshot 03_build
+run tp @s 31.5 141 31.5 -40 20
+wait 40
+chat clear
+screenshot 04_build_angle
+run tp @s 0 140 0 0 18
+wait 40
+chat clear
+record ring 400 1 0.9
+server net.vg.spelunkery.playtest.CavernHooks#find spelunkery:magma_vaults 0 0
+server net.vg.spelunkery.playtest.CavernHooks#view 0
+wait 100
+chat clear
+screenshot 10_biome
+record view0 180 1 0.6
+server net.vg.spelunkery.playtest.CavernHooks#view 1
+wait 100
+chat clear
+screenshot 11_biome
+record view1 180 1 0.6
+server net.vg.spelunkery.playtest.CavernHooks#view 2
+wait 100
+chat clear
+screenshot 12_biome
+record view2 180 1 0.6
+quit
