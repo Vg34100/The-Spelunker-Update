@@ -56,6 +56,8 @@ public final class TorchLauncherItem extends Item {
 
         if (tryPlaceTorch(level, player, launcher, anchorPos.relative(hitDirection), hitDirection)
                 || tryPlaceTorch(level, player, launcher, anchorPos.above(), Direction.UP)) {
+            // a short reload; the held model shows the empty, flashing barrel while it runs
+            player.getCooldowns().addCooldown(launcher, 8);
             return InteractionResult.SUCCESS;
         }
 

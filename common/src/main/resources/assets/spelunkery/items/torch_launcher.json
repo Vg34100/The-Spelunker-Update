@@ -1,6 +1,44 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "spelunkery:item/torch_launcher"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "spelunkery:item/torch_launcher"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:cooldown",
+      "entries": [
+        {
+          "threshold": 0.01,
+          "model": {
+            "type": "minecraft:model",
+            "model": "spelunkery:item/torch_launcher_fired"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:condition",
+        "property": "spelunkery:torch_launcher/loaded",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "spelunkery:item/torch_launcher_loaded"
+        },
+        "on_false": {
+          "type": "minecraft:model",
+          "model": "spelunkery:item/torch_launcher_empty"
+        }
+      }
+    }
   }
 }
