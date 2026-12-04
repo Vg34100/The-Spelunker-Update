@@ -50,6 +50,9 @@ public final class SpelunkeryItems {
     public static final RegistrySupplier<Item> SILVER_LINING = registerSimpleItem("silver_lining");
     public static final RegistrySupplier<Item> ROSE_GOLD_FILIGREE = registerSimpleItem("rose_gold_filigree");
     public static final RegistrySupplier<Item> BAT_WING = registerSimpleItem("bat_wing");
+    public static final RegistrySupplier<Item> CAVE_OLM_BUCKET = ITEMS.register("cave_olm_bucket", () -> new net.minecraft.world.item.MobBucketItem(
+            SpelunkeryEntities.CAVE_OLM.get(), net.minecraft.world.level.material.Fluids.WATER, net.minecraft.sounds.SoundEvents.BUCKET_EMPTY_AXOLOTL,
+            props("cave_olm_bucket").stacksTo(1).component(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY)));
     public static final RegistrySupplier<Item> GLOW_MUCUS = ITEMS.register("glow_mucus", () -> new net.minecraft.world.item.GlowInkSacItem(props("glow_mucus")));
     public static final RegistrySupplier<Item> BRONZE_COMPASS = ITEMS.register("bronze_compass", () -> new BronzeCompassItem(props("bronze_compass").stacksTo(1)));
     public static final RegistrySupplier<Item> BRONZE_SHIELD = ITEMS.register("bronze_shield", () -> new BronzeShieldItem(props("bronze_shield").durability(448)
