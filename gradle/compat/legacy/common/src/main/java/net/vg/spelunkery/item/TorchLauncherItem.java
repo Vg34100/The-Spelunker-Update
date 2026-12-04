@@ -50,7 +50,7 @@ public final class TorchLauncherItem extends Item {
         BlockPos anchorPos = hitResult.getBlockPos();
         Direction hitDirection = hitResult.getDirection();
         if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
-            spawnTrail(serverLevel, player.getEyePosition(), hitResult.getLocation());
+            spawnTrail(serverLevel, start.add(player.getLookAngle().scale(1.5D)), hitResult.getLocation());
         }
         level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 0.8F, 1.15F);
 

@@ -5,7 +5,8 @@
   "minVersion": "0.8",
   "client": [
     "client.ArmorUpgradeOverlayMixin",
-    "client.ConditionalItemModelPropertiesMixin"
+    "client.ConditionalItemModelPropertiesMixin",
+    "client.TorchLauncherArmPoseMixin"
   ],
   "mixins": [
     "PlayerMixin"

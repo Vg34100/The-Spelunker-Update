@@ -1,0 +1,38 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamerule doDaylightCycle false
+
+run gamemode survival
+run clear @s
+run fill -12 -60 7 12 -53 7 minecraft:stone_bricks
+run tp @s 0.5 -60 0.5 -30 8
+run item replace entity @s weapon.mainhand with spelunkery:torch_launcher
+run item replace entity @s hotbar.8 with minecraft:torch 64
+wait 40
+hud on
+chat clear
+toasts clear
+record a_fp_idle 30 1
+key key.use down
+record b_fp_shoot 120 1 0.5
+key key.use up
+record c_fp_loaded 20 1
+run clear @s minecraft:torch
+chat clear
+record d_fp_empty 30 1
+run item replace entity @s hotbar.8 with minecraft:torch 64
+run fill -12 -60 6 12 -53 6 minecraft:air
+look 0 8
+camera front
+wait 20
+chat clear
+record e_tp_front 50 1
+camera back
+look 25 8
+wait 10
+key key.use down
+chat clear
+record f_tp_shoot 80 1 -0.6
+key key.use up
