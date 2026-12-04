@@ -202,5 +202,14 @@
   "advancements.spelunkery.crystal_clear.title": "Crystal Clear",
   "advancements.spelunkery.crystal_clear.description": "Find the Crystal Caverns",
   "advancements.spelunkery.cave_tourist.title": "Cave Tourist",
-  "advancements.spelunkery.cave_tourist.description": "Visit all four Spelunkery cave biomes"
+  "advancements.spelunkery.cave_tourist.description": "Visit all four Spelunkery cave biomes",
+  "subtitles.spelunkery.ambient.fungal_grottos": "Spores puff",
+  "subtitles.spelunkery.ambient.magma_vaults": "Magma rumbles",
+  "subtitles.spelunkery.ambient.crystal_caverns": "Crystals chime",
+  "subtitles.spelunkery.ambient.marble_caves": "Water drips",
+  "subtitles.spelunkery.item.torch_launcher.shoot": "Torch launcher fires",
+  "subtitles.spelunkery.entity.glowcap_snail.ambient": "Glowcap snail squelches",
+  "subtitles.spelunkery.entity.glowcap_snail.hurt": "Glowcap snail hurts",
+  "subtitles.spelunkery.entity.glowcap_snail.death": "Glowcap snail dies",
+  "entity.spelunkery.glowcap_snail": "Glowcap Snail"
 }

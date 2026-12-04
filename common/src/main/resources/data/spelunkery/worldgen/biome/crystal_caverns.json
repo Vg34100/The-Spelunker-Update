@@ -13,11 +13,23 @@
         "offset": 2.0,
         "sound": "minecraft:ambient.cave",
         "tick_delay": 6000
+      },
+      "additions": {
+        "sound": "spelunkery:ambient.crystal_caverns.additions",
+        "tick_chance": 0.008
       }
     },
     "minecraft:visual/fog_color": "#90891e",
     "minecraft:visual/sky_color": "#718aff",
-    "minecraft:visual/water_fog_color": "#04040b"
+    "minecraft:visual/water_fog_color": "#04040b",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:end_rod"
+        },
+        "probability": 0.002
+      }
+    ]
   },
   "carvers": [
     "minecraft:cave",
