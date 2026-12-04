@@ -1,4 +1,24 @@
 {
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.lush_caves"
+      }
+    },
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:visual/fog_color": "#90891e",
+    "minecraft:visual/sky_color": "#718aff",
+    "minecraft:visual/water_fog_color": "#04040b"
+  },
   "carvers": [
     "minecraft:cave",
     "minecraft:cave_extra_underground",
@@ -6,22 +26,7 @@
   ],
   "downfall": 0.5,
   "effects": {
-    "fog_color": 9472286,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.overworld.lush_caves"
-    },
-    "sky_color": 7441151,
-    "water_color": 4684544,
-    "water_fog_color": 263179
+    "water_color": 4684544
   },
   "features": [
     [],

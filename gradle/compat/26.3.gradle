@@ -153,6 +153,27 @@ tasks.named('prepareCommon26_3Resources', Sync) {
         fileTree(new File(root, 'data')).matching { include '**/worldgen/**/*.json' }.files.each { file ->
             file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(flatten(new groovy.json.JsonSlurper().parse(file)))) + '\n', 'UTF-8')
         }
+        // 26.3 biomes: particles take a modifier, and mob spawns moved from `spawners` into an attribute.
+        fileTree(new File(root, 'data')).matching { include '**/worldgen/biome/*.json' }.files.each { file ->
+            def biome = new groovy.json.JsonSlurper().parse(file)
+            def attributes = biome.attributes ?: [:]
+            def particles = attributes['minecraft:visual/ambient_particles']
+            if (particles instanceof List) attributes['minecraft:visual/ambient_particles'] = [argument: particles, modifier: 'append']
+            def spawners = biome.remove('spawners')
+            def costs = biome.remove('spawn_costs')
+            if (spawners != null) {
+                def byCategory = spawners.collectEntries { category, entries ->
+                    [(category): entries.collect { entry ->
+                        def count = entry.minCount == entry.maxCount ? entry.minCount
+                                : [type: 'minecraft:uniform', min_inclusive: entry.minCount, max_inclusive: entry.maxCount]
+                        [type: entry.type, count: count, weight: entry.weight]
+                    }]
+                }
+                attributes['minecraft:gameplay/natural_mob_spawns'] = [argument: [spawn_costs: costs ?: [:], spawns_by_category: byCategory], modifier: 'overlay']
+            }
+            biome.attributes = attributes
+            file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(biome)) + '\n', 'UTF-8')
+        }
         def convertLoot
         convertLoot = { value ->
             if (value instanceof List) return value.collect { convertLoot(it) }
