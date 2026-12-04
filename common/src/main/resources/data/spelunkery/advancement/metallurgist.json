@@ -1,0 +1,74 @@
+{
+  "parent": "spelunkery:better_than_copper",
+  "display": {
+    "icon": {
+      "id": "spelunkery:electrum_ingot"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.metallurgist.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.metallurgist.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bronze_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:bronze_ingot"
+          }
+        ]
+      }
+    },
+    "invar_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:invar_ingot"
+          }
+        ]
+      }
+    },
+    "rose_gold_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:rose_gold_ingot"
+          }
+        ]
+      }
+    },
+    "electrum_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:electrum_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bronze_ingot"
+    ],
+    [
+      "invar_ingot"
+    ],
+    [
+      "rose_gold_ingot"
+    ],
+    [
+      "electrum_ingot"
+    ]
+  ]
+}

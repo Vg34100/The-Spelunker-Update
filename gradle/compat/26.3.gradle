@@ -99,6 +99,11 @@ def replaceRequired = { String text, String before, String after ->
                         source = source.replaceAll(/new GiantMushroomFeature\(NoneFeatureConfiguration\.CODEC, [^;]*?CapShape\./ + shape + /\)/, "GiantMushroomFeature.${shape}_CODEC")
                     }
                 }
+                // 26.3 nests loot tables by holder, not by key.
+                if (file.name == 'SpelunkeryFabric.java') source = replaceRequired(source, 'net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id(inject))',
+                        'registries.lookupOrThrow(net.minecraft.core.registries.Registries.LOOT_TABLE).getOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id(inject)))')
+                if (file.name == 'SpelunkeryNeoForge.java') source = replaceRequired(source, 'net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id(inject))',
+                        'event.getRegistries().lookupOrThrow(net.minecraft.core.registries.Registries.LOOT_TABLE).getOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id(inject)))')
                 if (file.name == 'SpelunkeryNeoForge.java') {
                     source = source.replace('import net.neoforged.neoforge.common.brewing.IBrewingRecipe;', '')
                             .replace('import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;', '')

@@ -1,0 +1,35 @@
+{
+  "parent": "spelunkery:root",
+  "display": {
+    "icon": {
+      "id": "spelunkery:foundry"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.hot_work.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.hot_work.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "foundry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:foundry"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "foundry"
+    ]
+  ]
+}

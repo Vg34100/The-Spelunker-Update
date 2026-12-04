@@ -1,0 +1,35 @@
+{
+  "parent": "spelunkery:learning_the_ropes",
+  "display": {
+    "icon": {
+      "id": "spelunkery:torch_launcher"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.light_the_way.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.light_the_way.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "torch_launcher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:torch_launcher"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "torch_launcher"
+    ]
+  ]
+}

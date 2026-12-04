@@ -153,7 +153,14 @@ def loader = pins.loader
                 if (file.name == 'SpelunkeryFabric.java') {
                     def first = source.indexOf('        ServerLivingEntityEvents.AFTER_DAMAGE.register(')
                     def last = source.indexOf('        ServerLivingEntityEvents.AFTER_DEATH.register(', first)
-                    source = source.substring(0, first) + source.substring(last)
+                    source = source.substring(0, first) + '''        net.fabricmc.fabric.api.loot.v2.LootTableEvents.MODIFY.register((resourceManager, lootManager, id, tableBuilder, lootSource) -> {
+            String inject = SpelunkeryLoot.injectFor(id.getNamespace(), id.getPath());
+            if (inject != null && lootSource.isBuiltin()) {
+                tableBuilder.withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool().add(
+                        net.minecraft.world.level.storage.loot.entries.LootTableReference.lootTableReference(Spelunkery.id(inject))));
+            }
+        });
+''' + source.substring(last)
                 }
                 file.setText(source, 'UTF-8')
             }

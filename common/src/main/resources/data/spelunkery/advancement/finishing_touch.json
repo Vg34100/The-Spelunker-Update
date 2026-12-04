@@ -1,0 +1,57 @@
+{
+  "parent": "spelunkery:metallurgist",
+  "display": {
+    "icon": {
+      "id": "spelunkery:rose_gold_filigree"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.finishing_touch.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.finishing_touch.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "nickel_plating": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:nickel_plating"
+          }
+        ]
+      }
+    },
+    "silver_lining": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:silver_lining"
+          }
+        ]
+      }
+    },
+    "rose_gold_filigree": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:rose_gold_filigree"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "nickel_plating",
+      "silver_lining",
+      "rose_gold_filigree"
+    ]
+  ]
+}

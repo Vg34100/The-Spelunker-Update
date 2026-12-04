@@ -1,0 +1,19 @@
+world flat
+wait 100
+run gamemode survival
+chat clear
+toasts clear
+run give @s spelunkery:raw_tin
+run give @s spelunkery:foundry
+run give @s spelunkery:bronze_ingot
+wait 60
+screenshot 01_toasts
+run setblock 0 -60 3 minecraft:chest
+run loot insert 0 -60 3 loot minecraft:chests/ancient_city
+run loot insert 0 -60 3 loot minecraft:chests/ancient_city
+run loot insert 0 -60 3 loot minecraft:chests/abandoned_mineshaft
+run loot insert 0 -60 3 loot minecraft:chests/abandoned_mineshaft
+run loot insert 0 -60 3 loot minecraft:chests/simple_dungeon
+run data get block 0 -60 3 Items
+wait 20
+quit

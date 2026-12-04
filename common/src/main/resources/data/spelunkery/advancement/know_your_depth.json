@@ -1,0 +1,35 @@
+{
+  "parent": "spelunkery:better_than_copper",
+  "display": {
+    "icon": {
+      "id": "spelunkery:bronze_compass"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.know_your_depth.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.know_your_depth.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bronze_compass": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:bronze_compass"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bronze_compass"
+    ]
+  ]
+}

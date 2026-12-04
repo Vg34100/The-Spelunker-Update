@@ -1,0 +1,35 @@
+{
+  "parent": "spelunkery:root",
+  "display": {
+    "icon": {
+      "id": "spelunkery:miners_helmet"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.hard_hat.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.hard_hat.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "miners_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:miners_helmet"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "miners_helmet"
+    ]
+  ]
+}
