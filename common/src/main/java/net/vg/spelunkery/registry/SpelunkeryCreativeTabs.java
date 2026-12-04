@@ -323,6 +323,7 @@ public final class SpelunkeryCreativeTabs {
                 SpelunkeryItems.ROSE_GOLD_INGOT.get(),
                 SpelunkeryItems.ELECTRUM_INGOT.get(),
                 SpelunkeryItems.BAT_WING.get(),
+                SpelunkeryItems.GLOW_MUCUS.get(),
                 SpelunkeryItems.NICKEL_PLATING.get(),
                 SpelunkeryItems.SILVER_LINING.get(),
                 SpelunkeryItems.ROSE_GOLD_FILIGREE.get(),

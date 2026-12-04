@@ -13,7 +13,7 @@ import net.minecraft.util.Mth;
 import net.vg.spelunkery.Spelunkery;
 
 /** Matches glowcap_snail.bbmodel (Blockbench): foot, head with eye stalks, glowcap shell. */
-public class GlowcapSnailModel extends EntityModel<LivingEntityRenderState> {
+public class GlowcapSnailModel extends EntityModel<net.vg.spelunkery.client.GlowcapSnailRenderer.State> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Spelunkery.id("glowcap_snail"), "main");
     // prototype variants for comparison: tidy (refined original), coiled (real shell + sprouts), pebble (tiny)
     public static final ModelLayerLocation LAYER_TIDY = new ModelLayerLocation(Spelunkery.id("glowcap_snail_tidy"), "main");
@@ -93,7 +93,7 @@ public class GlowcapSnailModel extends EntityModel<LivingEntityRenderState> {
         return LayerDefinition.create(mesh, 64, 32);
     }
     @Override
-    public void setupAnim(LivingEntityRenderState state) {
+    public void setupAnim(net.vg.spelunkery.client.GlowcapSnailRenderer.State state) {
         super.setupAnim(state);
         float walk = state.walkAnimationPos;
         float speed = Math.min(1.0F, state.walkAnimationSpeed * 4.0F);

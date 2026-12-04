@@ -50,6 +50,7 @@ public final class SpelunkeryItems {
     public static final RegistrySupplier<Item> SILVER_LINING = registerSimpleItem("silver_lining");
     public static final RegistrySupplier<Item> ROSE_GOLD_FILIGREE = registerSimpleItem("rose_gold_filigree");
     public static final RegistrySupplier<Item> BAT_WING = registerSimpleItem("bat_wing");
+    public static final RegistrySupplier<Item> GLOW_MUCUS = ITEMS.register("glow_mucus", () -> new net.minecraft.world.item.GlowInkSacItem(props("glow_mucus")));
     public static final RegistrySupplier<Item> BRONZE_COMPASS = ITEMS.register("bronze_compass", () -> new BronzeCompassItem(props("bronze_compass").stacksTo(1)));
     public static final RegistrySupplier<Item> BRONZE_SHIELD = ITEMS.register("bronze_shield", () -> new BronzeShieldItem(props("bronze_shield").durability(448)
             // Same blocking behaviour as the vanilla shield; without it the item cannot block on 26.x.

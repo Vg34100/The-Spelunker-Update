@@ -212,7 +212,11 @@
   "subtitles.spelunkery.entity.glowcap_snail.hurt": "Glowcap snail hurts",
   "subtitles.spelunkery.entity.glowcap_snail.death": "Glowcap snail dies",
   "entity.spelunkery.glowcap_snail": "Glowcap Snail",
-  "entity.spelunkery.glowcap_snail_tidy": "Glowcap Snail (Tidy)",
-  "entity.spelunkery.glowcap_snail_coiled": "Glowcap Snail (Coiled)",
-  "entity.spelunkery.glowcap_snail_pebble": "Glowcap Snail (Pebble)"
+  "item.spelunkery.glow_mucus": "Glow Mucus",
+  "entity.spelunkery.cinder_beetle": "Cinder Beetle",
+  "entity.spelunkery.prism_crab": "Prism Crab",
+  "entity.spelunkery.cave_olm": "Cave Olm",
+  "entity.spelunkery.lumen_moth": "Lumen Moth",
+  "entity.spelunkery.gloomcrawler": "Gloomcrawler",
+  "entity.spelunkery.lost_miner": "Lost Miner"
 }
