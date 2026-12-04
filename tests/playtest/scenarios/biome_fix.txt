@@ -1,0 +1,13 @@
+world normal 12345
+wait 200
+run time set noon
+run effect give @s minecraft:night_vision infinite 0 true
+run gamemode spectator
+hud off
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:fungal_grottos
+wait 160
+record 01_grotto_particles 60 2
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:magma_vaults
+wait 160
+record 02_magma_ash 60 2
+quit
