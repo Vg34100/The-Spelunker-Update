@@ -12,15 +12,20 @@ import net.vg.spelunkery.client.model.GlowcapSnailModel;
 import net.vg.spelunkery.entity.GlowcapSnail;
 
 public class GlowcapSnailRenderer extends MobRenderer<GlowcapSnail, LivingEntityRenderState, GlowcapSnailModel> {
-    private static final Identifier TEXTURE = Spelunkery.id("textures/entity/glowcap_snail.png");
-    private static final RenderType GLOW = RenderTypes.eyes(Spelunkery.id("textures/entity/glowcap_snail_glow.png"));
+    private final Identifier texture;
 
     public GlowcapSnailRenderer(EntityRendererProvider.Context context) {
-        super(context, new GlowcapSnailModel(context.bakeLayer(GlowcapSnailModel.LAYER)), 0.3F);
+        this(context, GlowcapSnailModel.LAYER, "glowcap_snail", 0.3F);
+    }
+
+    public GlowcapSnailRenderer(EntityRendererProvider.Context context, net.minecraft.client.model.geom.ModelLayerLocation layer, String name, float shadow) {
+        super(context, new GlowcapSnailModel(context.bakeLayer(layer)), shadow);
+        this.texture = Spelunkery.id("textures/entity/" + name + ".png");
+        RenderType glow = RenderTypes.eyes(Spelunkery.id("textures/entity/" + name + "_glow.png"));
         this.addLayer(new EyesLayer<>(this) {
             @Override
             public RenderType renderType() {
-                return GLOW;
+                return glow;
             }
         });
     }
@@ -32,6 +37,6 @@ public class GlowcapSnailRenderer extends MobRenderer<GlowcapSnail, LivingEntity
 
     @Override
     public Identifier getTextureLocation(LivingEntityRenderState state) {
-        return TEXTURE;
+        return texture;
     }
 }

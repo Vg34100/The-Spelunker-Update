@@ -15,6 +15,10 @@ import net.vg.spelunkery.Spelunkery;
 /** Matches glowcap_snail.bbmodel (Blockbench): foot, head with eye stalks, glowcap shell. */
 public class GlowcapSnailModel extends EntityModel<LivingEntityRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Spelunkery.id("glowcap_snail"), "main");
+    // prototype variants for comparison: tidy (refined original), coiled (real shell + sprouts), pebble (tiny)
+    public static final ModelLayerLocation LAYER_TIDY = new ModelLayerLocation(Spelunkery.id("glowcap_snail_tidy"), "main");
+    public static final ModelLayerLocation LAYER_COILED = new ModelLayerLocation(Spelunkery.id("glowcap_snail_coiled"), "main");
+    public static final ModelLayerLocation LAYER_PEBBLE = new ModelLayerLocation(Spelunkery.id("glowcap_snail_pebble"), "main");
     private final ModelPart body;
     private final ModelPart head;
     private final ModelPart shell;
@@ -41,6 +45,53 @@ public class GlowcapSnailModel extends EntityModel<LivingEntityRenderState> {
         return LayerDefinition.create(mesh, 64, 32);
     }
 
+    public static LayerDefinition createTidyLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-2F, -2F, -5F, 4F, 2F, 10F), PartPose.offset(0F, 24F, 0F));
+        body.addOrReplaceChild("head", CubeListBuilder.create()
+                .texOffs(0, 12).addBox(-1.5F, -3F, -1F, 3F, 3F, 2F)
+                .texOffs(10, 12).addBox(0.5F, -6F, -1F, 1F, 3F, 1F)
+                .texOffs(10, 12).addBox(-1.5F, -6F, -1F, 1F, 3F, 1F), PartPose.offset(0F, -2F, -4F));
+        body.addOrReplaceChild("shell", CubeListBuilder.create()
+                .texOffs(28, 9).addBox(-2F, -2F, -2F, 4F, 2F, 4F)
+                .texOffs(28, 0).addBox(-3F, -5F, -3F, 6F, 3F, 6F), PartPose.offset(0F, -2F, 0.5F));
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    public static LayerDefinition createCoiledLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-2F, -2F, -5F, 4F, 2F, 10F), PartPose.offset(0F, 24F, 0F));
+        body.addOrReplaceChild("head", CubeListBuilder.create()
+                .texOffs(0, 12).addBox(-1.5F, -3F, -1F, 3F, 3F, 2F)
+                .texOffs(10, 12).addBox(0.5F, -6F, -1F, 1F, 3F, 1F)
+                .texOffs(10, 12).addBox(-1.5F, -6F, -1F, 1F, 3F, 1F), PartPose.offset(0F, -2F, -4F));
+        body.addOrReplaceChild("shell", CubeListBuilder.create()
+                .texOffs(28, 0).addBox(-2F, -5F, -2F, 4F, 5F, 6F)
+                .texOffs(60, 0).addBox(0F, -6F, 1F, 1F, 1F, 1F)
+                .texOffs(48, 0).addBox(-1F, -8F, 0F, 3F, 2F, 3F)
+                .texOffs(56, 6).addBox(-1F, -6F, -1F, 1F, 1F, 1F)
+                .texOffs(48, 6).addBox(-2F, -7F, -2F, 2F, 1F, 2F), PartPose.offset(0F, -2F, 1F));
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    public static LayerDefinition createPebbleLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-1.5F, -2F, -4F, 3F, 2F, 7F), PartPose.offset(0F, 24F, 0F));
+        body.addOrReplaceChild("head", CubeListBuilder.create()
+                .texOffs(0, 9).addBox(-1.5F, -2F, -1F, 3F, 2F, 2F)
+                .texOffs(10, 9).addBox(0.5F, -4F, -1F, 1F, 2F, 1F)
+                .texOffs(10, 9).addBox(-1.5F, -4F, -1F, 1F, 2F, 1F), PartPose.offset(0F, -2F, -3F));
+        body.addOrReplaceChild("shell", CubeListBuilder.create()
+                .texOffs(20, 0).addBox(-2.5F, -2F, -2.5F, 5F, 2F, 5F)
+                .texOffs(40, 0).addBox(-1.5F, -3F, -1.5F, 3F, 1F, 3F), PartPose.offset(0F, -2F, 0.5F));
+        return LayerDefinition.create(mesh, 64, 32);
+    }
     @Override
     public void setupAnim(LivingEntityRenderState state) {
         super.setupAnim(state);

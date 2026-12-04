@@ -19,11 +19,25 @@ public final class SpelunkeryEntities {
                     .clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Spelunkery.id("glowcap_snail"))));
 
+    public static final RegistrySupplier<EntityType<GlowcapSnail>> GLOWCAP_SNAIL_TIDY = variant("glowcap_snail_tidy", 0.4F, 0.45F);
+    public static final RegistrySupplier<EntityType<GlowcapSnail>> GLOWCAP_SNAIL_COILED = variant("glowcap_snail_coiled", 0.4F, 0.6F);
+    public static final RegistrySupplier<EntityType<GlowcapSnail>> GLOWCAP_SNAIL_PEBBLE = variant("glowcap_snail_pebble", 0.3F, 0.35F);
+
+    private static RegistrySupplier<EntityType<GlowcapSnail>> variant(String name, float width, float height) {
+        return ENTITY_TYPES.register(name, () -> EntityType.Builder.<GlowcapSnail>of(GlowcapSnail::new, MobCategory.AMBIENT)
+                .sized(width, height)
+                .clientTrackingRange(8)
+                .build(ResourceKey.create(Registries.ENTITY_TYPE, Spelunkery.id(name))));
+    }
+
     private SpelunkeryEntities() {
     }
 
     public static void init() {
         ENTITY_TYPES.register();
         EntityAttributeRegistry.register(GLOWCAP_SNAIL, GlowcapSnail::createAttributes);
+        EntityAttributeRegistry.register(GLOWCAP_SNAIL_TIDY, GlowcapSnail::createAttributes);
+        EntityAttributeRegistry.register(GLOWCAP_SNAIL_COILED, GlowcapSnail::createAttributes);
+        EntityAttributeRegistry.register(GLOWCAP_SNAIL_PEBBLE, GlowcapSnail::createAttributes);
     }
 }
