@@ -1,0 +1,28 @@
+{
+  "parent": "spelunkery:root",
+  "display": {
+    "icon": {
+      "id": "spelunkery:glow_mucus"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.bright_writing.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.bright_writing.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

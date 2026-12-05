@@ -35,6 +35,7 @@ def loader = pins.loader
                             .replace('SpawnPlacementTypes.', 'SpawnPlacements.Type.')
                             .replace('GlowSquid::checkGlowSquidSpawnRules', 'GlowSquid::checkGlowSquideSpawnRules')
                 }
+                if (file.name == 'SpelunkeryAdvancements.java') source = source.replace('getAdvancements().get(', 'getAdvancements().getAdvancement(')
                 if (file.name == 'GlowcapSnailRenderer.java') {
                     source = source.replace('15728640, OverlayTexture.NO_OVERLAY)', '15728640, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F)')
                 }

@@ -235,5 +235,20 @@
   "block.spelunkery.medium_topaz_bud": "Medium Topaz Bud",
   "block.spelunkery.large_topaz_bud": "Large Topaz Bud",
   "block.spelunkery.topaz_cluster": "Topaz Cluster",
-  "block.spelunkery.budding_topaz": "Budding Topaz"
+  "block.spelunkery.budding_topaz": "Budding Topaz",
+  "item.spelunkery.glowcap_snail_spawn_egg": "Glowcap Snail Spawn Egg",
+  "item.spelunkery.cinder_beetle_spawn_egg": "Cinder Beetle Spawn Egg",
+  "item.spelunkery.prism_crab_spawn_egg": "Prism Crab Spawn Egg",
+  "item.spelunkery.cave_olm_spawn_egg": "Cave Olm Spawn Egg",
+  "item.spelunkery.lumen_moth_spawn_egg": "Lumen Moth Spawn Egg",
+  "item.spelunkery.gloomcrawler_spawn_egg": "Gloomcrawler Spawn Egg",
+  "item.spelunkery.lost_miner_spawn_egg": "Lost Miner Spawn Egg",
+  "advancements.spelunkery.pale_pet.title": "Pale Pet",
+  "advancements.spelunkery.pale_pet.description": "Catch a Cave Olm in a bucket",
+  "advancements.spelunkery.fed_and_fired.title": "Fed and Fired",
+  "advancements.spelunkery.fed_and_fired.description": "Get an Ember from a Cinder Beetle by feeding it coal",
+  "advancements.spelunkery.topping_up.title": "Topping Up",
+  "advancements.spelunkery.topping_up.description": "Melt an Ember into a Crucible",
+  "advancements.spelunkery.bright_writing.title": "Bright Writing",
+  "advancements.spelunkery.bright_writing.description": "Make a sign glow with Glow Mucus"
 }

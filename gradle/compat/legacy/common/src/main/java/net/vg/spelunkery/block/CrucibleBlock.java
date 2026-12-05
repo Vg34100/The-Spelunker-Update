@@ -71,6 +71,7 @@ public class CrucibleBlock extends Block {
                 }
                 level.playSound(null, pos, net.minecraft.sounds.SoundEvents.FIRECHARGE_USE, net.minecraft.sounds.SoundSource.BLOCKS, 0.7F, 1.2F);
                 player.displayClientMessage(Component.literal("The ember melts in. The crucible has " + (lavaLevel + 1) + " lava uses left."), true);
+                net.vg.spelunkery.gameplay.SpelunkeryAdvancements.award(player, "topping_up");
             }
             return ItemInteractionResult.SUCCESS;
         }
