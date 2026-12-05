@@ -182,4 +182,18 @@ public final class BatchHooks {
         String tp = "tp @s " + (cx + 0.5) + " " + (cy - 1) + " " + (midZ - 9.5) + " 0 0";
         level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), tp);
     }
+
+    /** "a b c": logs which of the named Spelunkery recipes are loaded. */
+    public static void recipes(ServerPlayer player, String args) {
+        StringBuilder sb = new StringBuilder("recipes:");
+        for (String name : args.trim().split("\\s+")) {
+            //#if >=1.21.2
+            boolean found = ((ServerLevel) player.level()).recipeAccess().byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, Spelunkery.id(name))).isPresent();
+            //#else
+            //boolean found = player.level().getRecipeManager().byKey(Spelunkery.id(name)).isPresent();
+            //#endif
+            sb.append(" ").append(name).append("=").append(found);
+        }
+        Playtest.note(sb.toString());
+    }
 }

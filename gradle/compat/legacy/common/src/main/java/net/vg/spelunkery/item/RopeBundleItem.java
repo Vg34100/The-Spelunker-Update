@@ -21,7 +21,7 @@ public final class RopeBundleItem extends Item {
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos().below();
-        BlockState rope = SpelunkeryBlocks.ROPE.get().defaultBlockState();
+        BlockState rope = SpelunkeryBlocks.ROPE.get().defaultBlockState().setValue(net.vg.spelunkery.block.RopeBlock.COILED, true);
         int placed = 0;
         while (placed < MAX_DEPLOY && level.getBlockState(pos).canBeReplaced()) {
             level.setBlock(pos, rope, 3);
