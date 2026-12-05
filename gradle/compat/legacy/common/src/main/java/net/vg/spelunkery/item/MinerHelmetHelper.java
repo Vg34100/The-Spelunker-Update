@@ -131,6 +131,9 @@ public final class MinerHelmetHelper {
         return path.endsWith("_ore")
                 || path.equals("topaz_block")
                 || path.equals("ruby_block")
-                || path.equals("sapphire_block");
+                || path.equals("sapphire_block")
+                || path.equals("ruby_cluster")
+                || path.equals("sapphire_cluster")
+                || path.equals("topaz_cluster");
     }
 }

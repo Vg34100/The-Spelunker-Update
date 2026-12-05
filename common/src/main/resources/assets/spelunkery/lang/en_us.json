@@ -220,5 +220,20 @@
   "entity.spelunkery.gloomcrawler": "Gloomcrawler",
   "entity.spelunkery.lost_miner": "Lost Miner",
   "item.spelunkery.cave_olm_bucket": "Bucket of Cave Olm",
-  "item.spelunkery.ember": "Ember"
+  "item.spelunkery.ember": "Ember",
+  "block.spelunkery.small_ruby_bud": "Small Ruby Bud",
+  "block.spelunkery.medium_ruby_bud": "Medium Ruby Bud",
+  "block.spelunkery.large_ruby_bud": "Large Ruby Bud",
+  "block.spelunkery.ruby_cluster": "Ruby Cluster",
+  "block.spelunkery.budding_ruby": "Budding Ruby",
+  "block.spelunkery.small_sapphire_bud": "Small Sapphire Bud",
+  "block.spelunkery.medium_sapphire_bud": "Medium Sapphire Bud",
+  "block.spelunkery.large_sapphire_bud": "Large Sapphire Bud",
+  "block.spelunkery.sapphire_cluster": "Sapphire Cluster",
+  "block.spelunkery.budding_sapphire": "Budding Sapphire",
+  "block.spelunkery.small_topaz_bud": "Small Topaz Bud",
+  "block.spelunkery.medium_topaz_bud": "Medium Topaz Bud",
+  "block.spelunkery.large_topaz_bud": "Large Topaz Bud",
+  "block.spelunkery.topaz_cluster": "Topaz Cluster",
+  "block.spelunkery.budding_topaz": "Budding Topaz"
 }

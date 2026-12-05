@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "spelunkery:tin_ingot",
+    "X": "minecraft:torch"
+  },
+  "pattern": [
+    " T ",
+    "TXT",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:lantern"
+  }
+}

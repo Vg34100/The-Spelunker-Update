@@ -1,9 +1,9 @@
 {
-  "feature": "spelunkery:ruby_pocket",
+  "feature": "spelunkery:topaz_geode",
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 16
+      "chance": 8
     },
     {
       "type": "minecraft:in_square"
@@ -13,10 +13,10 @@
       "height": {
         "type": "minecraft:uniform",
         "min_inclusive": {
-          "absolute": -48
+          "absolute": -32
         },
         "max_inclusive": {
-          "absolute": 28
+          "absolute": 40
         }
       }
     },

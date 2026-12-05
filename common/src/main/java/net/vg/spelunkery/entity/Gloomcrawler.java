@@ -169,7 +169,8 @@ public class Gloomcrawler extends Monster {
             this.timeout--;
             if (this.mob.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(this.torch)) < 3.0D) {
                 Level level = this.mob.level();
-                level.removeBlock(this.torch, false);
+                // breaks it like a player would, so the torch drops
+                level.destroyBlock(this.torch, true, this.mob);
                 level.playSound(null, this.torch, SoundEvents.FIRE_EXTINGUISH, SoundSource.HOSTILE, 0.8F, 1.2F);
                 if (level instanceof ServerLevel server) {
                     server.sendParticles(ParticleTypes.SMOKE, this.torch.getX() + 0.5D, this.torch.getY() + 0.6D, this.torch.getZ() + 0.5D, 12, 0.1D, 0.1D, 0.1D, 0.01D);

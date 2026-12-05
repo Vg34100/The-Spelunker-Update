@@ -32,8 +32,8 @@
       "minecraft:lake_lava_surface"
     ],
     [
-      "spelunkery:crystal_cavern_topaz_geode",
-      "minecraft:large_dripstone"
+      "minecraft:large_dripstone",
+      "spelunkery:marble_caves_sapphire_geode"
     ],
     [
       "minecraft:monster_room",
@@ -68,8 +68,6 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper_large",
       "spelunkery:crystal_cavern_marble",
-      "spelunkery:crystal_cavern_ruby_pocket",
-      "spelunkery:crystal_cavern_sapphire_pocket",
       "minecraft:underwater_magma",
       "minecraft:disk_sand",
       "minecraft:disk_clay",

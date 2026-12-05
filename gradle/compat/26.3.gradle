@@ -17,6 +17,7 @@ def replaceRequired = { String text, String before, String after ->
                 source = source.replace('target.invulnerableTime = 0;', 'target.setInvulnerableTime(0);')
                         .replace('.hurtMarked = true;', '.syncVelocity = true;')
                         .replace('state.outlineColor, null);', 'state.outlineColor);')
+                        .replace('PushReaction.DESTROY', 'PushReaction.POPPED')
                         .replace('inventory.placeItemBackInInventory(stack.copy(), false)', 'inventory.placeItemBackInInventory(stack.copy(), net.minecraft.util.Prediction.SERVER_ONLY)')
                         .replace('player.drop(bottle, false)', 'player.drop(bottle, false, net.minecraft.util.Prediction.SERVER_ONLY)')
                         .replace('serverPlayer.swing(player.getUsedItemHand(), true)', 'serverPlayer.swing(player.getUsedItemHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, true)')
