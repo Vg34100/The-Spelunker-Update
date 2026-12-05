@@ -1,0 +1,185 @@
+package net.vg.spelunkery.playtest;
+
+import java.util.Map;
+import java.util.TreeMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.vg.playtest.Playtest;
+import net.vg.spelunkery.Spelunkery;
+import net.vg.spelunkery.item.ArmorUpgrade;
+import net.vg.spelunkery.item.ArmorUpgradeHelper;
+import net.vg.spelunkery.item.CompassReading;
+
+/** Checks for the gem, egg, compass, rose gold, pewter and advancement batch (test only, every version). */
+public final class BatchHooks {
+    private BatchHooks() {}
+
+    private static BlockPos pos(String args) {
+        String[] a = args.trim().split("\\s+");
+        return new BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+    }
+
+    private static String id(BlockState state) {
+        return state.getBlock().builtInRegistryHolder().unwrapKey().map(Object::toString).orElse("?");
+    }
+
+    /** "x y z": logs what has grown on the six sides of the block at x y z. */
+    public static void around(ServerPlayer player, String args) {
+        BlockPos p = pos(args);
+        StringBuilder sb = new StringBuilder("around " + args.trim() + ":");
+        for (Direction d : Direction.values()) {
+            BlockState s = player.level().getBlockState(p.relative(d));
+            if (!s.isAir()) sb.append(" ").append(d.getName()).append("=").append(id(s).replaceAll(".*/ ", "").replace("]", ""));
+        }
+        Playtest.note(sb.toString());
+    }
+
+    /** Logs the items lying within 8 blocks, by type, then removes them. */
+    public static void drops(ServerPlayer player, String args) {
+        Map<String, Integer> counts = new TreeMap<>();
+        for (Entity e : ((ServerLevel) player.level()).getAllEntities()) {
+            if (e instanceof ItemEntity item && e.distanceToSqr(player) < 64) {
+                counts.merge(item.getItem().getItem().toString(), item.getItem().getCount(), Integer::sum);
+                e.discard();
+            }
+        }
+        Playtest.note("drops " + args.trim() + ": " + counts);
+    }
+
+    /** "x y z": mines the block at x y z with a diamond pickaxe, like a player. */
+    public static void mine(ServerPlayer player, String args) {
+        BlockPos p = pos(args);
+        String before = id(player.level().getBlockState(p));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_PICKAXE));
+        boolean ok = player.gameMode.destroyBlock(p);
+        Playtest.note("mined " + before.replaceAll(".*/ ", "").replace("]", "") + ": " + ok);
+    }
+
+    /** Logs the experience lying around the player, then removes it. */
+    public static void xp(ServerPlayer player, String args) {
+        int total = 0;
+        for (Entity e : ((ServerLevel) player.level()).getAllEntities()) {
+            if (e instanceof ExperienceOrb orb && e.distanceToSqr(player) < 64) {
+                total += orb.getValue();
+                e.discard();
+            }
+        }
+        Playtest.note("xp " + args.trim() + ": " + total);
+    }
+
+    /** Puts rose-gold-filigreed iron armor on the player. */
+    public static void roseArmor(ServerPlayer player, String args) {
+        player.setItemSlot(EquipmentSlot.HEAD, ArmorUpgradeHelper.applyUpgrade(new ItemStack(Items.IRON_HELMET), ArmorUpgrade.ROSE_GOLD));
+        player.setItemSlot(EquipmentSlot.CHEST, ArmorUpgradeHelper.applyUpgrade(new ItemStack(Items.IRON_CHESTPLATE), ArmorUpgrade.ROSE_GOLD));
+        player.setItemSlot(EquipmentSlot.LEGS, ArmorUpgradeHelper.applyUpgrade(new ItemStack(Items.IRON_LEGGINGS), ArmorUpgrade.ROSE_GOLD));
+        player.setItemSlot(EquipmentSlot.FEET, ArmorUpgradeHelper.applyUpgrade(new ItemStack(Items.IRON_BOOTS), ArmorUpgrade.ROSE_GOLD));
+        Playtest.note("rose gold armor on");
+    }
+
+    /** Enchants a plain and a rose gold iron chestplate at level 30 many times and logs the average total enchantment levels. */
+    public static void enchanting(ServerPlayer player, String args) {
+        ItemStack plain = new ItemStack(Items.IRON_CHESTPLATE);
+        ItemStack rose = ArmorUpgradeHelper.applyUpgrade(new ItemStack(Items.IRON_CHESTPLATE), ArmorUpgrade.ROSE_GOLD);
+        double a = 0, b = 0;
+        for (int i = 0; i < 300; i++) {
+            a += levels(player, plain, i);
+            b += levels(player, rose, i);
+        }
+        Playtest.note(String.format("enchant levels at 30 (avg): plain=%.2f rose_gold=%.2f", a / 300.0, b / 300.0));
+    }
+
+    private static int levels(ServerPlayer player, ItemStack stack, int seed) {
+        int total = 0;
+        //#if >=1.21
+        var pool = player.level().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).listElements()
+                .map(h -> (net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>) h);
+        for (net.minecraft.world.item.enchantment.EnchantmentInstance e : EnchantmentHelper.selectEnchantment(RandomSource.create(seed), stack, 30, pool)) {
+        //#else
+        //for (net.minecraft.world.item.enchantment.EnchantmentInstance e : EnchantmentHelper.selectEnchantment(RandomSource.create(seed), stack, 30, false)) {
+        //#endif
+            //#if >=26.1
+            total += e.level();
+            //#else
+            //total += e.level;
+            //#endif
+        }
+        return total;
+    }
+
+    /** "x y z": uses the main-hand item on the top of the block at x y z. */
+    public static void useOn(ServerPlayer player, String args) {
+        BlockPos p = pos(args);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(p).add(0, 0.5, 0), Direction.UP, p, false);
+        Playtest.note("used " + player.getMainHandItem().getItem() + " on " + args.trim() + ": " + player.gameMode.useItemOn(player, (ServerLevel) player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit));
+    }
+
+    /** Logs the Bronze Compass reading at the player. */
+    public static void compass(ServerPlayer player, String args) {
+        Playtest.note("compass: " + CompassReading.read((ServerLevel) player.level(), player).getString());
+    }
+
+    /** Logs whether the cave life advancements are done. */
+    public static void advancements(ServerPlayer player, String args) {
+        StringBuilder sb = new StringBuilder("advancements:");
+        for (String name : new String[] {"pale_pet", "fed_and_fired", "topping_up", "bright_writing"}) {
+            //#if >=1.20.2
+            var adv = ((ServerLevel) player.level()).getServer().getAdvancements().get(Spelunkery.id(name));
+            //#else
+            //var adv = ((ServerLevel) player.level()).getServer().getAdvancements().getAdvancement(Spelunkery.id(name));
+            //#endif
+            sb.append(" ").append(name).append("=").append(adv == null ? "missing" : String.valueOf(player.getAdvancements().getOrStartProgress(adv).isDone()));
+        }
+        Playtest.note(sb.toString());
+    }
+
+    /** Logs the entity types near the player (spawn egg check). */
+    public static void mobs(ServerPlayer player, String args) {
+        Map<String, Integer> counts = new TreeMap<>();
+        for (Entity e : ((ServerLevel) player.level()).getAllEntities()) {
+            if (e.distanceToSqr(player) < 400 && !(e instanceof ServerPlayer) && !(e instanceof ItemEntity)) counts.merge(e.getType().toString(), 1, Integer::sum);
+        }
+        Playtest.note("mobs " + args.trim() + ": " + counts);
+    }
+
+    /** "x1 y1 z1 x2 y2 z2": clears the stone filler in the box, slices the geode left in it through its middle and puts the camera in front of the cut. */
+    public static void cutGeode(ServerPlayer player, String args) {
+        String[] a = args.trim().split("\\s+");
+        int x1 = Integer.parseInt(a[0]), y1 = Integer.parseInt(a[1]), z1 = Integer.parseInt(a[2]);
+        int x2 = Integer.parseInt(a[3]), y2 = Integer.parseInt(a[4]), z2 = Integer.parseInt(a[5]);
+        ServerLevel level = (ServerLevel) player.level();
+        int minX = 999999, minY = 999999, minZ = 999999, maxX = -999999, maxY = -999999, maxZ = -999999;
+        for (BlockPos p : BlockPos.betweenClosed(x1, y1, z1, x2, y2, z2)) {
+            BlockState s = level.getBlockState(p);
+            if (s.is(net.minecraft.world.level.block.Blocks.STONE)) {
+                level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            } else if (!s.isAir()) {
+                minX = Math.min(minX, p.getX()); maxX = Math.max(maxX, p.getX());
+                minY = Math.min(minY, p.getY()); maxY = Math.max(maxY, p.getY());
+                minZ = Math.min(minZ, p.getZ()); maxZ = Math.max(maxZ, p.getZ());
+            }
+        }
+        if (minX > maxX) { Playtest.note("no geode in " + args.trim()); return; }
+        int midZ = (minZ + maxZ) / 2;
+        for (BlockPos p : BlockPos.betweenClosed(minX, minY, minZ, maxX, maxY, midZ - 1)) {
+            level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+        }
+        int cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+        Playtest.note("geode " + (maxX - minX + 1) + "x" + (maxY - minY + 1) + "x" + (maxZ - minZ + 1) + " cut at z=" + midZ);
+        String tp = "tp @s " + (cx + 0.5) + " " + (cy - 1) + " " + (midZ - 9.5) + " 0 0";
+        level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), tp);
+    }
+}

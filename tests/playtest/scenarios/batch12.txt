@@ -1,0 +1,162 @@
+# Gem geodes, spawn eggs, compass, rose gold, pewter, torch drop, advancements (every version)
+world flat
+wait 100
+run difficulty normal
+run gamerule spawn_mobs false
+run gamerule doMobSpawning false
+run gamerule advance_time false
+run gamerule doDaylightCycle false
+run time set noon
+run gamemode spectator
+hud off
+run fill -14 -61 -10 14 -61 14 minecraft:smooth_stone
+run fill -14 -60 -10 14 -45 14 minecraft:air
+# display: budding blocks and buds, pewter
+run fill -9 -60 4 9 -60 4 minecraft:polished_deepslate
+run setblock -9 -59 4 spelunkery:budding_ruby
+run setblock -8 -59 4 spelunkery:small_ruby_bud[facing=up]
+run setblock -7 -59 4 spelunkery:medium_ruby_bud[facing=up]
+run setblock -6 -59 4 spelunkery:large_ruby_bud[facing=up]
+run setblock -5 -59 4 spelunkery:ruby_cluster[facing=up]
+run setblock -3 -59 4 spelunkery:budding_sapphire
+run setblock -2 -59 4 spelunkery:small_sapphire_bud[facing=up]
+run setblock -1 -59 4 spelunkery:medium_sapphire_bud[facing=up]
+run setblock 0 -59 4 spelunkery:large_sapphire_bud[facing=up]
+run setblock 1 -59 4 spelunkery:sapphire_cluster[facing=up]
+run setblock 3 -59 4 spelunkery:budding_topaz
+run setblock 4 -59 4 spelunkery:small_topaz_bud[facing=up]
+run setblock 5 -59 4 spelunkery:medium_topaz_bud[facing=up]
+run setblock 6 -59 4 spelunkery:large_topaz_bud[facing=up]
+run setblock 7 -59 4 spelunkery:topaz_cluster[facing=up]
+run fill -4 -60 7 4 -60 7 minecraft:dark_oak_planks
+run setblock -3 -59 7 spelunkery:pewter_plate
+run setblock -1 -59 7 spelunkery:pewter_tankard
+run setblock 1 -59 7 spelunkery:pewter_candlestick
+run setblock 3 -59 7 spelunkery:pewter_block
+run tp @s 0.5 -56.5 -1.5 0 28
+wait 40
+screenshot b01_gems_pewter_day
+run tp @s 0.5 -57.5 4.5 0 40
+wait 10
+screenshot b02_pewter_close
+run fill -14 -60 -10 14 -45 -10 minecraft:black_concrete
+run fill -14 -45 -10 14 -45 14 minecraft:black_concrete
+run fill -14 -60 14 14 -45 14 minecraft:black_concrete
+run fill -14 -60 -10 -14 -45 14 minecraft:black_concrete
+run fill 14 -60 -10 14 -45 14 minecraft:black_concrete
+run time set midnight
+run tp @s 0.5 -56.5 -1.5 0 28
+wait 40
+screenshot b03_gems_pewter_dark
+run fill -14 -60 -10 14 -45 14 minecraft:air
+run time set noon
+# growth: a lone budding ruby with fast random ticks
+run setblock 0 -54 -6 spelunkery:budding_ruby
+run gamerule randomTickSpeed 4000
+run gamerule random_tick_speed 4000
+wait 200
+run gamerule randomTickSpeed 3
+run gamerule random_tick_speed 3
+server net.vg.spelunkery.playtest.BatchHooks#around 0 -54 -6
+run tp @s 0.5 -54 -9.5 0 0
+wait 5
+screenshot b04_grown
+# cluster loot
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+run tp @s 4.5 -60 -6.5 0 30
+run setblock 4 -60 -4 spelunkery:ruby_cluster[facing=up]
+run setblock 5 -60 -4 spelunkery:topaz_cluster[facing=up]
+run setblock 6 -60 -4 spelunkery:small_ruby_bud[facing=up]
+server net.vg.spelunkery.playtest.BatchHooks#drops clear
+server net.vg.spelunkery.playtest.BatchHooks#mine 4 -60 -4
+server net.vg.spelunkery.playtest.BatchHooks#mine 5 -60 -4
+server net.vg.spelunkery.playtest.BatchHooks#mine 6 -60 -4
+wait 5
+server net.vg.spelunkery.playtest.BatchHooks#drops clusters_and_bud
+# rose gold: ore xp and enchanting
+server net.vg.spelunkery.playtest.BatchHooks#xp clear
+run setblock 4 -60 -3 minecraft:iron_ore
+server net.vg.spelunkery.playtest.BatchHooks#mine 4 -60 -3
+wait 5
+server net.vg.spelunkery.playtest.BatchHooks#xp plain_iron_ore
+server net.vg.spelunkery.playtest.BatchHooks#drops clear
+server net.vg.spelunkery.playtest.BatchHooks#roseArmor
+run setblock 4 -60 -3 minecraft:iron_ore
+server net.vg.spelunkery.playtest.BatchHooks#mine 4 -60 -3
+wait 5
+server net.vg.spelunkery.playtest.BatchHooks#xp rose_gold_iron_ore
+server net.vg.spelunkery.playtest.BatchHooks#enchanting
+server net.vg.spelunkery.playtest.BatchHooks#drops clear
+# spawn eggs
+run item replace entity @s weapon.mainhand with spelunkery:glowcap_snail_spawn_egg
+server net.vg.spelunkery.playtest.BatchHooks#useOn -6 -61 10
+run item replace entity @s weapon.mainhand with spelunkery:cinder_beetle_spawn_egg
+server net.vg.spelunkery.playtest.BatchHooks#useOn -4 -61 10
+run item replace entity @s weapon.mainhand with spelunkery:prism_crab_spawn_egg
+server net.vg.spelunkery.playtest.BatchHooks#useOn -2 -61 10
+run item replace entity @s weapon.mainhand with spelunkery:cave_olm_spawn_egg
+server net.vg.spelunkery.playtest.BatchHooks#useOn 0 -61 10
+run item replace entity @s weapon.mainhand with spelunkery:lumen_moth_spawn_egg
+server net.vg.spelunkery.playtest.BatchHooks#useOn 2 -61 10
+run item replace entity @s weapon.mainhand with spelunkery:gloomcrawler_spawn_egg
+server net.vg.spelunkery.playtest.BatchHooks#useOn 4 -61 10
+run item replace entity @s weapon.mainhand with spelunkery:lost_miner_spawn_egg
+server net.vg.spelunkery.playtest.BatchHooks#useOn 6 -61 10
+server net.vg.spelunkery.playtest.BatchHooks#mobs after_eggs
+run clear @s
+run item replace entity @s hotbar.0 with spelunkery:glowcap_snail_spawn_egg
+run item replace entity @s hotbar.1 with spelunkery:cinder_beetle_spawn_egg
+run item replace entity @s hotbar.2 with spelunkery:prism_crab_spawn_egg
+run item replace entity @s hotbar.3 with spelunkery:cave_olm_spawn_egg
+run item replace entity @s hotbar.4 with spelunkery:lumen_moth_spawn_egg
+run item replace entity @s hotbar.5 with spelunkery:gloomcrawler_spawn_egg
+run item replace entity @s hotbar.6 with spelunkery:lost_miner_spawn_egg
+run item replace entity @s hotbar.7 with spelunkery:ruby_cluster
+run item replace entity @s hotbar.8 with spelunkery:pewter_ingot
+run tp @s 0.5 -60 5.5 0 20
+hud on
+chat clear
+toasts clear
+wait 20
+screenshot b05_eggs_hotbar
+hud off
+run kill @e[type=!minecraft:player]
+# compass: a magma vault patch to the east
+run fillbiome 24 -64 -31 55 -49 32 spelunkery:magma_vaults
+server net.vg.spelunkery.playtest.BatchHooks#compass
+# gloomcrawler drops the torch it snuffs
+run gamemode spectator
+run fill -14 -60 -10 14 -45 -10 minecraft:black_concrete
+run fill -14 -45 -10 14 -45 14 minecraft:black_concrete
+run fill -14 -60 14 14 -45 14 minecraft:black_concrete
+run fill -14 -60 -10 -14 -45 14 minecraft:black_concrete
+run fill 14 -60 -10 14 -45 14 minecraft:black_concrete
+run time set midnight
+run setblock 6 -60 6 minecraft:torch
+run summon spelunkery:gloomcrawler 0.5 -60 6.5 {PersistenceRequired:1b}
+wait 400
+run tp @s 6.5 -59 2.5 0 30
+server net.vg.spelunkery.playtest.BatchHooks#drops after_gloomcrawler
+run kill @e[type=!minecraft:player]
+run fill -14 -60 -10 14 -45 14 minecraft:air
+run time set noon
+# advancements
+run gamemode survival
+run give @s spelunkery:ember 4
+run fill -2 -62 6 2 -61 8 minecraft:water
+run summon spelunkery:cave_olm 0.5 -61.5 7.5 {PersistenceRequired:1b}
+run item replace entity @s weapon.mainhand with minecraft:water_bucket
+run tp @s 0.5 -60 4.5 0 40
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#scoop
+run setblock 6 -60 0 spelunkery:crucible
+server net.vg.spelunkery.playtest.LifeHooks#emberCrucible 6 -60 0
+run setblock 4 -60 3 minecraft:stone
+run setblock 4 -60 2 minecraft:oak_wall_sign[facing=north]
+run tp @s 4.5 -60 0.5 0 0
+run item replace entity @s weapon.mainhand with spelunkery:glow_mucus
+server net.vg.spelunkery.playtest.MucusHooks#useOnSign 4 -60 2
+wait 20
+server net.vg.spelunkery.playtest.BatchHooks#advancements
+quit
