@@ -201,4 +201,65 @@ public final class BatchHooks {
     public static void state(ServerPlayer player, String args) {
         Playtest.note("state " + args.trim() + ": " + player.level().getBlockState(pos(args)));
     }
+
+    /** "x1 y1 z1 x2 y2 z2": counts what a structure placed in the box, and unpacks and lists any chest. */
+    public static void survey(ServerPlayer player, String args) {
+        String[] a = args.trim().split("\\s+");
+        ServerLevel level = (ServerLevel) player.level();
+        Map<String, Integer> counts = new TreeMap<>();
+        for (BlockPos p : BlockPos.betweenClosed(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]), Integer.parseInt(a[3]), Integer.parseInt(a[4]), Integer.parseInt(a[5]))) {
+            BlockState s = level.getBlockState(p);
+            if (s.isAir() || s.is(net.minecraft.world.level.block.Blocks.STONE)) continue;
+            counts.merge(id(s).replaceAll(".*/ ", "").replace("]", ""), 1, Integer::sum);
+            if (level.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity chest) {
+                chest.unpackLootTable(player);
+                Map<String, Integer> items = new TreeMap<>();
+                for (int i = 0; i < chest.getContainerSize(); i++) {
+                    ItemStack stack = chest.getItem(i);
+                    if (!stack.isEmpty()) items.merge(stack.getItem().toString(), stack.getCount(), Integer::sum);
+                }
+                Playtest.note("chest at " + p.toShortString() + ": " + items);
+            }
+        }
+        Playtest.note("structure blocks: " + counts);
+    }
+
+    /** Eats the main-hand item and logs what is left in hand and whether the player has Night Vision. */
+    public static void eat(ServerPlayer player, String args) {
+        ItemStack stack = player.getMainHandItem();
+        String before = stack.getItem().toString();
+        ItemStack left = stack.finishUsingItem(player.level(), player);
+        player.setItemInHand(InteractionHand.MAIN_HAND, left);
+        Playtest.note("ate " + before + ": left " + left.getItem() + ", night vision " + player.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION));
+    }
+
+    /** "radius": counts miner's camps (worn invar anvils) generated around the player. */
+    public static void camps(ServerPlayer player, String args) {
+        int r = Integer.parseInt(args.trim());
+        ServerLevel level = (ServerLevel) player.level();
+        BlockPos c = player.blockPosition();
+        StringBuilder found = new StringBuilder();
+        int n = 0;
+        for (BlockPos p : BlockPos.betweenClosed(c.getX() - r, -60, c.getZ() - r, c.getX() + r, 40, c.getZ() + r)) {
+            if (id(level.getBlockState(p)).contains("damaged_invar_anvil")) {
+                n++;
+                if (n <= 6) found.append(" ").append(p.toShortString());
+            }
+        }
+        Playtest.note("camps within " + r + ": " + n + found);
+    }
+
+    /** "x y z end": with the camp's invar anvil at x y z (it faces along the camp), looks down the camp from one end (0 or 1). */
+    public static void campView(ServerPlayer player, String args) {
+        String[] a = args.trim().split("\\s+");
+        ServerLevel level = (ServerLevel) player.level();
+        BlockPos anvil = new BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+        Direction along = level.getBlockState(anvil).getValue(net.minecraft.world.level.block.AnvilBlock.FACING);
+        if (a[3].equals("1")) along = along.getOpposite();
+        BlockPos centre = anvil.relative(level.getBlockState(anvil).getValue(net.minecraft.world.level.block.AnvilBlock.FACING), 2);
+        BlockPos eye = centre.relative(along, -7);
+        String tp = "tp @s " + (eye.getX() + 0.5) + " " + (eye.getY() + 1) + " " + (eye.getZ() + 0.5) + " " + along.toYRot() + " 18";
+        level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), tp);
+        Playtest.note("camp at " + anvil.toShortString() + " runs " + along);
+    }
 }

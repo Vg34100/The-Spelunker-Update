@@ -362,6 +362,7 @@ public final class SpelunkeryCreativeTabs {
                 SpelunkeryItems.BAT_WING.get(),
                 SpelunkeryItems.GLOW_MUCUS.get(),
                 SpelunkeryItems.EMBER.get(),
+                SpelunkeryItems.GLOWCAP_STEW.get(),
                 SpelunkeryItems.GLOWCAP_SNAIL_SPAWN_EGG.get(),
                 SpelunkeryItems.CINDER_BEETLE_SPAWN_EGG.get(),
                 SpelunkeryItems.PRISM_CRAB_SPAWN_EGG.get(),

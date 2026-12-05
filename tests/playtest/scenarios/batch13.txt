@@ -1,0 +1,23 @@
+# Glowcap Stew, miner's camp (placed and natural)
+world normal 4242
+wait 160
+run gamerule advance_time false
+run gamerule doDaylightCycle false
+run time set noon
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+server net.vg.spelunkery.playtest.BatchHooks#recipes glowcap_stew
+run item replace entity @s weapon.mainhand with spelunkery:glowcap_stew
+server net.vg.spelunkery.playtest.BatchHooks#eat
+run gamemode spectator
+run fill -12 200 -12 12 216 12 minecraft:stone
+run fill -10 202 -10 10 210 10 minecraft:air
+run place feature spelunkery:miner_camp 0 204 0
+server net.vg.spelunkery.playtest.BatchHooks#survey -10 201 -10 10 210 10
+run fill -12 200 -12 12 216 -11 minecraft:air
+run fill -12 211 -12 12 216 12 minecraft:air
+hud off
+run tp @s 0.5 210 -13.5 0 28
+wait 40
+screenshot c01_placed_camp
+quit

@@ -55,6 +55,12 @@ public final class SpelunkeryItems {
             props("cave_olm_bucket").stacksTo(1).component(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY)));
     public static final RegistrySupplier<Item> EMBER = registerSimpleItem("ember");
     public static final RegistrySupplier<Item> PEWTER_INGOT = registerSimpleItem("pewter_ingot");
+    // glowcap stew: a mushroom stew that lets you see in the dark for half a minute
+    public static final RegistrySupplier<Item> GLOWCAP_STEW = ITEMS.register("glowcap_stew", () -> new Item(props("glowcap_stew").stacksTo(1)
+            .food(net.minecraft.world.food.Foods.MUSHROOM_STEW, net.minecraft.world.item.component.Consumables.defaultFood()
+                    .onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 600)))
+                    .build())
+            .usingConvertsTo(Items.BOWL)));
     public static final RegistrySupplier<Item> GLOWCAP_SNAIL_SPAWN_EGG = ITEMS.register("glowcap_snail_spawn_egg", () -> new net.minecraft.world.item.SpawnEggItem(props("glowcap_snail_spawn_egg").spawnEgg(SpelunkeryEntities.GLOWCAP_SNAIL.get())));
     public static final RegistrySupplier<Item> CINDER_BEETLE_SPAWN_EGG = ITEMS.register("cinder_beetle_spawn_egg", () -> new net.minecraft.world.item.SpawnEggItem(props("cinder_beetle_spawn_egg").spawnEgg(SpelunkeryEntities.CINDER_BEETLE.get())));
     public static final RegistrySupplier<Item> PRISM_CRAB_SPAWN_EGG = ITEMS.register("prism_crab_spawn_egg", () -> new net.minecraft.world.item.SpawnEggItem(props("prism_crab_spawn_egg").spawnEgg(SpelunkeryEntities.PRISM_CRAB.get())));

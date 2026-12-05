@@ -102,7 +102,8 @@
       "spelunkery:fungal_huge_blue_mushroom"
     ],
     [
-      "minecraft:freeze_top_layer"
+      "minecraft:freeze_top_layer",
+      "spelunkery:miner_camp"
     ]
   ],
   "has_precipitation": true,

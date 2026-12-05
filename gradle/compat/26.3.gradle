@@ -44,7 +44,7 @@ def replaceRequired = { String text, String before, String after ->
                             .replace('performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state)', 'performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source)')
                             .replace('(GiantMushroomFeature) SpelunkeryFeatures.GIANT_BLUE_MUSHROOM.get()', 'new GiantMushroomFeature(SpelunkeryBlocks.BLUE_MUSHROOM_BLOCK, GiantMushroomFeature.CapShape.BLUE)')
                 }
-                def simpleFeatures = ['CrystalSpikesFeature', 'ScorchedDripstoneFeature', 'FungalOvergrowthFeature']
+                def simpleFeatures = ['CrystalSpikesFeature', 'ScorchedDripstoneFeature', 'FungalOvergrowthFeature', 'MinerCampFeature']
                 def featureName = file.name - '.java'
                 if (featureName in simpleFeatures || featureName in ['GiantMushroomFeature', 'BlobReplaceFeature']) {
                     source = source.replace('import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;', '')

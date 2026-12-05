@@ -77,6 +77,8 @@ public class SpelunkeryJeiPlugin implements IModPlugin {
                 "Gloomcrawlers climb walls, hunt players standing in the dark and snuff out torches. Their bite brings Darkness.");
         info(registration, SpelunkeryItems.PRISM_CRAB_SPAWN_EGG.get(),
                 "Prism Crabs scuttle away from players in the Crystal Caverns and drop topaz shards.");
+        info(registration, SpelunkeryItems.GLOWCAP_STEW.get(),
+                "A mushroom stew made with glowcaps from the Fungal Grottos. Eating it gives 30 seconds of Night Vision.");
     }
 
     private static void info(IRecipeRegistration registration, net.minecraft.world.item.Item item, String... lines) {

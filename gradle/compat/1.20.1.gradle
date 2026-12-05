@@ -35,6 +35,15 @@ def loader = pins.loader
                             .replace('SpawnPlacementTypes.', 'SpawnPlacements.Type.')
                             .replace('GlowSquid::checkGlowSquidSpawnRules', 'GlowSquid::checkGlowSquideSpawnRules')
                 }
+                if (file.name == 'SpelunkeryItems.java') {
+                    // 1.20.1 bowl foods return the bowl through BowlFoodItem
+                    source = source.replace('() -> new Item(new Item.Properties().stacksTo(1)\n            .food(new net.minecraft.world.food.FoodProperties.Builder()', '() -> new net.minecraft.world.item.BowlFoodItem(new Item.Properties().stacksTo(1)\n            .food(new net.minecraft.world.food.FoodProperties.Builder()')
+                            .replace('\n                    .usingConvertsTo(Items.BOWL).build())));', '\n                    .build())));')
+                }
+                if (file.name == 'MinerCampFeature.java') {
+                    source = source.replace('net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, random, chest, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id("chests/miner_camp")));',
+                            'net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.setLootTable(level, random, chest, Spelunkery.id("chests/miner_camp"));')
+                }
                 if (file.name == 'SpelunkeryAdvancements.java') source = source.replace('getAdvancements().get(', 'getAdvancements().getAdvancement(')
                 if (file.name == 'GlowcapSnailRenderer.java') {
                     source = source.replace('15728640, OverlayTexture.NO_OVERLAY)', '15728640, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F)')
