@@ -44,6 +44,10 @@ def loader = pins.loader
                     source = source.replace('net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, random, chest, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id("chests/miner_camp")));',
                             'net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.setLootTable(level, random, chest, Spelunkery.id("chests/miner_camp"));')
                 }
+                if (file.name == 'CaveSite.java') {
+                    source = source.replace('net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, random, chest, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id(table)));',
+                            'net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.setLootTable(level, random, chest, Spelunkery.id(table));')
+                }
                 if (file.name == 'SpelunkeryAdvancements.java') source = source.replace('getAdvancements().get(', 'getAdvancements().getAdvancement(')
                 if (file.name == 'GlowcapSnailRenderer.java') {
                     source = source.replace('15728640, OverlayTexture.NO_OVERLAY)', '15728640, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F)')

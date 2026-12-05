@@ -89,7 +89,9 @@
     ],
     [
       "minecraft:freeze_top_layer",
-      "spelunkery:miner_camp"
+      "spelunkery:miner_camp",
+      "spelunkery:flooded_ruin",
+      "spelunkery:prospector_shaft"
     ]
   ],
   "has_precipitation": true,

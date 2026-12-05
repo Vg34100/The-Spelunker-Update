@@ -1,0 +1,15 @@
+# Natural cave structures around the cave biomes (seed 4242)
+world normal 4242
+wait 160
+run gamemode spectator
+hud off
+run tp @s -30 0 -30
+wait 500
+server net.vg.spelunkery.playtest.BatchHooks#structs 170
+run tp @s -60 0 100
+wait 400
+server net.vg.spelunkery.playtest.BatchHooks#structs 150
+run tp @s -60 0 -160
+wait 400
+server net.vg.spelunkery.playtest.BatchHooks#structs 150
+quit

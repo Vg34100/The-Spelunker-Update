@@ -1,0 +1,70 @@
+# Four cave structures placed in carved rooms (every version)
+world flat
+wait 100
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run time set noon
+run gamemode spectator
+hud off
+run fill -12 92 -12 12 122 12 minecraft:stone
+run fill -10 102 -10 10 116 10 minecraft:air
+run place feature spelunkery:mycologist_hut 0 108 0
+server net.vg.spelunkery.playtest.BatchHooks#survey -10 94 -10 10 116 10
+run fill 28 92 -12 52 122 12 minecraft:stone
+run fill 30 102 -10 50 116 10 minecraft:air
+run place feature spelunkery:collapsed_smelter 40 108 0
+server net.vg.spelunkery.playtest.BatchHooks#survey 30 94 -10 50 116 10
+run fill 68 92 -12 92 122 12 minecraft:stone
+run fill 70 102 -10 90 116 10 minecraft:air
+run place feature spelunkery:flooded_ruin 80 108 0
+server net.vg.spelunkery.playtest.BatchHooks#survey 70 94 -10 90 116 10
+run fill 108 92 -8 132 130 8 minecraft:stone
+run fill 110 102 -6 130 108 6 minecraft:air
+run fill 108 130 -8 132 130 8 minecraft:grass_block
+run place feature spelunkery:prospector_shaft 120 106 0
+server net.vg.spelunkery.playtest.BatchHooks#survey 112 101 -4 128 140 4
+run fill -12 117 -12 12 122 12 minecraft:air
+run fill -12 92 -12 12 116 -11 minecraft:air
+run fill 28 117 -12 52 122 12 minecraft:air
+run fill 28 92 -12 52 116 -11 minecraft:air
+run fill 68 117 -12 92 122 12 minecraft:air
+run fill 68 92 -12 92 116 -11 minecraft:air
+wait 40
+run tp @s 0.5 112 -17.5 0 22
+wait 30
+screenshot s0a_hut_front
+run tp @s 0.5 132 0.5 0 90
+wait 10
+screenshot s0b_hut_top
+run tp @s -9.5 110 -9.5 -40 18
+wait 10
+screenshot s0c_hut_corner
+run tp @s 40.5 112 -17.5 0 22
+wait 30
+screenshot s1a_smelter_front
+run tp @s 40.5 132 0.5 0 90
+wait 10
+screenshot s1b_smelter_top
+run tp @s 30.5 110 -9.5 -40 18
+wait 10
+screenshot s1c_smelter_corner
+run tp @s 80.5 112 -17.5 0 22
+wait 30
+screenshot s2a_ruin_front
+run tp @s 80.5 132 0.5 0 90
+wait 10
+screenshot s2b_ruin_top
+run tp @s 70.5 110 -9.5 -40 18
+wait 10
+screenshot s2c_ruin_corner
+run tp @s 128.5 138 -12.5 30 25
+wait 30
+screenshot s3a_shaft_surface
+run fill 108 92 -8 132 129 -1 minecraft:air
+run tp @s 120.5 118 -22.5 0 10
+wait 30
+screenshot s3b_shaft_cut
+run tp @s 120.5 104 -10.5 0 5
+wait 10
+screenshot s3c_shaft_bottom
+quit

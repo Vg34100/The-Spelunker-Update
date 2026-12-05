@@ -98,7 +98,9 @@
     ],
     [
       "minecraft:freeze_top_layer",
-      "spelunkery:miner_camp"
+      "spelunkery:miner_camp",
+      "spelunkery:collapsed_smelter",
+      "spelunkery:prospector_shaft"
     ]
   ],
   "has_precipitation": false,

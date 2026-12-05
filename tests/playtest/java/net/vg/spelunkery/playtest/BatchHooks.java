@@ -262,4 +262,80 @@ public final class BatchHooks {
         level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), tp);
         Playtest.note("camp at " + anvil.toShortString() + " runs " + along);
     }
+
+    /** "radius step y": the nearest sample of each Spelunkery cave biome around the player. */
+    public static void biomes(ServerPlayer player, String args) {
+        String[] a = args.trim().split("\\s+");
+        int r = Integer.parseInt(a[0]), step = Integer.parseInt(a[1]), y = Integer.parseInt(a[2]);
+        ServerLevel level = (ServerLevel) player.level();
+        BlockPos c = player.blockPosition();
+        Map<String, String> nearest = new TreeMap<>();
+        Map<String, Integer> dist = new TreeMap<>();
+        for (int dx = -r; dx <= r; dx += step) {
+            for (int dz = -r; dz <= r; dz += step) {
+                BlockPos p = new BlockPos(c.getX() + dx, y, c.getZ() + dz);
+                String b = level.getBiome(p).unwrapKey().map(k -> k.toString()).orElse("?");
+                if (!b.contains("spelunkery")) continue;
+                int d = dx * dx + dz * dz;
+                String key = b.replaceAll(".*spelunkery:", "").replace("]", "");
+                if (!dist.containsKey(key) || d < dist.get(key)) {
+                    dist.put(key, d);
+                    nearest.put(key, p.getX() + " " + p.getZ());
+                }
+            }
+        }
+        Playtest.note("biomes: " + nearest);
+    }
+
+    /** "radius": finds the cave structures around the player by a block only each one uses. */
+    public static void structs(ServerPlayer player, String args) {
+        int r = Integer.parseInt(args.trim());
+        ServerLevel level = (ServerLevel) player.level();
+        BlockPos c = player.blockPosition();
+        Map<String, String> found = new TreeMap<>();
+        Map<String, Integer> counts = new TreeMap<>();
+        for (BlockPos p : BlockPos.betweenClosed(c.getX() - r, -60, c.getZ() - r, c.getX() + r, 150, c.getZ() + r)) {
+            String id = id(level.getBlockState(p));
+            String kind = id.contains("lectern") && p.getY() < 50 ? "hut" : id.contains("lava_cauldron") ? "smelter" : id.contains("sea_pickle") && p.getY() < 50 ? "ruin"
+                    : id.contains("stripped_spruce_log") ? "shaft" : id.contains("damaged_invar_anvil") ? "camp" : null;
+            if (kind == null) continue;
+            String at = p.getX() + " " + p.getY() + " " + p.getZ();
+            if (kind.equals("shaft")) {
+                // count each shaft once by its column
+                String col = "shaft@" + (p.getX() >> 3) + "," + (p.getZ() >> 3);
+                if (found.containsKey(col)) continue;
+                found.put(col, at);
+                counts.merge(kind, 1, Integer::sum);
+                continue;
+            }
+            counts.merge(kind, 1, Integer::sum);
+            found.merge(kind, at, (o, n) -> o.length() > 120 ? o : o + " | " + n);
+        }
+        Playtest.note("structures within " + r + ": " + counts + " " + found);
+    }
+
+    /** "kind x y z ox oy oz": finds the structure's middle by its main block near x y z, then looks at it from that offset. */
+    public static void shot(ServerPlayer player, String args) {
+        String[] a = args.trim().split("\\s+");
+        ServerLevel level = (ServerLevel) player.level();
+        String sig = switch (a[0]) { case "hut" -> "mushroom_stem"; case "smelter" -> "cinder_bricks"; case "ruin" -> "spelunkery:marble_tiles"; default -> "spelunkery:rope"; };
+        int x = Integer.parseInt(a[1]), y = Integer.parseInt(a[2]), z = Integer.parseInt(a[3]);
+        int down = a[0].equals("shaft") ? 0 : 8, up = a[0].equals("shaft") ? 160 : 8;
+        boolean shaft = a[0].startsWith("shaft");
+        if (shaft) down = 90;
+        long sx = 0, sy = 0, sz = 0, n = 0;
+        int minY = 999, maxY = -999;
+        for (BlockPos p : BlockPos.betweenClosed(x - 8, y - down, z - 8, x + 8, shaft ? up : y + up, z + 8)) {
+            if (id(level.getBlockState(p)).contains(sig)) { sx += p.getX(); sy += p.getY(); sz += p.getZ(); n++; minY = Math.min(minY, p.getY()); maxY = Math.max(maxY, p.getY()); }
+        }
+        if (n == 0) { Playtest.note("shot: no " + sig + " near " + x + " " + y + " " + z); return; }
+        double cx = sx / (double) n + 0.5, cy = a[0].equals("shaft") ? (sy / (double) n) - 3 : sy / (double) n, cz = sz / (double) n + 0.5;
+        double ox = Double.parseDouble(a[4]), oy = Double.parseDouble(a[5]), oz = Double.parseDouble(a[6]);
+        double ex = cx + ox, ey = cy + oy, ez = cz + oz;
+        float yaw = (ox == 0 && oz == 0) ? 0 : (float) Math.toDegrees(Math.atan2(-(cx - ex), cz - ez));
+        float pitch = (ox == 0 && oz == 0) ? 15 : (float) Math.toDegrees(Math.atan2(ey - cy, Math.sqrt(ox * ox + oz * oz)));
+        String tp = String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f %.1f %.1f", ex, ey, ez, yaw, pitch);
+        level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), tp);
+        Playtest.note("shot " + a[0] + " centre " + String.format(java.util.Locale.ROOT, "%.1f %.1f %.1f", cx, cy, cz) + " (" + n + " blocks)");
+    }
 }
