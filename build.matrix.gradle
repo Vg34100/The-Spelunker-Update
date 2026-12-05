@@ -409,6 +409,8 @@ dependencies {
         modCompileOnly "mezz.jei:jei-${minecraftVersion}-common-api:${matrixValue('jei_version')}"
         modCompileOnly "mezz.jei:jei-${minecraftVersion}-forge-api:${matrixValue('jei_version')}"
         if (providers.gradleProperty('dev_integrations').getOrElse('true').toBoolean()) modLocalRuntime("mezz.jei:jei-${minecraftVersion}-forge:${matrixValue('jei_version')}") { transitive = false }
+        // JEI 15 on Forge needs its config library at dev runtime too (Fabric gets it above)
+        if (providers.gradleProperty('dev_integrations').getOrElse('true').toBoolean()) modLocalRuntime("net.mezzdev.config:mezz_config-${minecraftVersion}-forge:${matrixValue('jei_config_version')}") { transitive = false }
     } else {
         neoForge "net.neoforged:neoforge:${matrixValue('neoforge_version')}"
         implementation "dev.architectury:architectury-neoforge:${matrixValue('architectury_api_version')}"

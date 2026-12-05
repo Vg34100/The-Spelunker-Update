@@ -52,12 +52,15 @@ run fill -14 -60 -10 14 -45 14 minecraft:air
 run time set noon
 # growth: a lone budding ruby with fast random ticks
 run setblock 0 -54 -6 spelunkery:budding_ruby
+run gamemode creative
+run tp @s 0.5 -60 -9.5 0 0
 run gamerule randomTickSpeed 4000
 run gamerule random_tick_speed 4000
 wait 200
 run gamerule randomTickSpeed 3
 run gamerule random_tick_speed 3
 server net.vg.spelunkery.playtest.BatchHooks#around 0 -54 -6
+run gamemode spectator
 run tp @s 0.5 -54 -9.5 0 0
 wait 5
 screenshot b04_grown
