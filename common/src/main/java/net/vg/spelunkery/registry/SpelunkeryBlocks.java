@@ -356,11 +356,11 @@ public final class SpelunkeryBlocks {
     );
     public static final RegistrySupplier<Block> PEWTER_PLATE = registerBlock(
             "pewter_plate",
-            () -> new PewterDecorBlock(BlockBehaviour.Properties.of()
+            () -> new net.vg.spelunkery.block.PewterPlateBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_LIGHT_GRAY)
                     .strength(1.0F)
                     .noOcclusion()
-                    .sound(SoundType.METAL).setId(blockKey("pewter_plate")), PewterDecorBlock.PLATE)
+                    .sound(SoundType.METAL).setId(blockKey("pewter_plate")))
     );
     public static final RegistrySupplier<Block> PEWTER_TANKARD = registerBlock(
             "pewter_tankard",
@@ -369,6 +369,22 @@ public final class SpelunkeryBlocks {
                     .strength(1.0F)
                     .noOcclusion()
                     .sound(SoundType.METAL).setId(blockKey("pewter_tankard")), PewterDecorBlock.TANKARD)
+    );
+    public static final RegistrySupplier<Block> PEWTER_GOBLET = registerBlock(
+            "pewter_goblet",
+            () -> new PewterDecorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(1.0F)
+                    .noOcclusion()
+                    .sound(SoundType.METAL).setId(blockKey("pewter_goblet")), PewterDecorBlock.GOBLET)
+    );
+    public static final RegistrySupplier<Block> PEWTER_PITCHER = registerBlock(
+            "pewter_pitcher",
+            () -> new PewterDecorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(1.0F)
+                    .noOcclusion()
+                    .sound(SoundType.METAL).setId(blockKey("pewter_pitcher")), PewterDecorBlock.PITCHER)
     );
     public static final RegistrySupplier<Block> PEWTER_CANDLESTICK = registerBlock(
             "pewter_candlestick",

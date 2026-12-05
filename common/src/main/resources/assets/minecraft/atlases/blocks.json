@@ -1,0 +1,59 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/bread",
+      "sprite": "spelunkery:block/plate_food/bread"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/cooked_beef",
+      "sprite": "spelunkery:block/plate_food/cooked_beef"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/cooked_porkchop",
+      "sprite": "spelunkery:block/plate_food/cooked_porkchop"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/cooked_chicken",
+      "sprite": "spelunkery:block/plate_food/cooked_chicken"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/cooked_mutton",
+      "sprite": "spelunkery:block/plate_food/cooked_mutton"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/cooked_cod",
+      "sprite": "spelunkery:block/plate_food/cooked_cod"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/cooked_salmon",
+      "sprite": "spelunkery:block/plate_food/cooked_salmon"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/baked_potato",
+      "sprite": "spelunkery:block/plate_food/baked_potato"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/apple",
+      "sprite": "spelunkery:block/plate_food/apple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/cookie",
+      "sprite": "spelunkery:block/plate_food/cookie"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/pumpkin_pie",
+      "sprite": "spelunkery:block/plate_food/pumpkin_pie"
+    }
+  ]
+}

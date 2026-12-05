@@ -61,6 +61,8 @@ public final class SpelunkeryCreativeTabs {
                 SpelunkeryBlocks.PEWTER_BLOCK.get(),
                 SpelunkeryBlocks.PEWTER_PLATE.get(),
                 SpelunkeryBlocks.PEWTER_TANKARD.get(),
+                SpelunkeryBlocks.PEWTER_GOBLET.get(),
+                SpelunkeryBlocks.PEWTER_PITCHER.get(),
                 SpelunkeryBlocks.PEWTER_CANDLESTICK.get(),
                 SpelunkeryBlocks.BUDDING_RUBY.get(),
                 SpelunkeryBlocks.BUDDING_SAPPHIRE.get(),

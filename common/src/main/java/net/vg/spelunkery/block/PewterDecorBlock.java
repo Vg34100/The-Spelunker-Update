@@ -11,13 +11,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Pewter tableware (prototype): a plate, a tankard and a lit candlestick. Purely decorative. */
+/** Pewter tableware (prototype): tankard, goblet, pitcher and a lit candlestick. Plates are PewterPlateBlock. */
 public class PewterDecorBlock extends Block {
-    public static final int PLATE = 0, TANKARD = 1, CANDLESTICK = 2;
+    public static final int PLATE = 0, TANKARD = 1, CANDLESTICK = 2, GOBLET = 3, PITCHER = 4;
     private static final VoxelShape[] SHAPES = {
             Block.box(2, 0, 2, 14, 1.5, 14),
             Block.box(4.75, 0, 4.75, 13, 7, 11.25),
-            Block.box(4, 0, 4, 12, 14, 12)
+            Block.box(4, 0, 4, 12, 14, 12),
+            Block.box(5.75, 0, 5.75, 10.25, 7, 10.25),
+            Block.box(4, 0, 4, 13, 10, 11)
     };
     private final int kind;
 

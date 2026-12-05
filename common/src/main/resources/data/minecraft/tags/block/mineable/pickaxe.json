@@ -109,6 +109,8 @@
     "spelunkery:pewter_block",
     "spelunkery:pewter_plate",
     "spelunkery:pewter_tankard",
-    "spelunkery:pewter_candlestick"
+    "spelunkery:pewter_candlestick",
+    "spelunkery:pewter_goblet",
+    "spelunkery:pewter_pitcher"
   ]
 }

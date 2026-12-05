@@ -196,4 +196,9 @@ public final class BatchHooks {
         }
         Playtest.note(sb.toString());
     }
+
+    /** "x y z": logs the block state at x y z. */
+    public static void state(ServerPlayer player, String args) {
+        Playtest.note("state " + args.trim() + ": " + player.level().getBlockState(pos(args)));
+    }
 }

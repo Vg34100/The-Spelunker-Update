@@ -255,5 +255,7 @@
   "block.spelunkery.pewter_block": "Block of Pewter",
   "block.spelunkery.pewter_plate": "Pewter Plate",
   "block.spelunkery.pewter_tankard": "Pewter Tankard",
-  "block.spelunkery.pewter_candlestick": "Pewter Candlestick"
+  "block.spelunkery.pewter_candlestick": "Pewter Candlestick",
+  "block.spelunkery.pewter_goblet": "Pewter Goblet",
+  "block.spelunkery.pewter_pitcher": "Pewter Pitcher"
 }

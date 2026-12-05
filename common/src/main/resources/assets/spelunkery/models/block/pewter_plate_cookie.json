@@ -1,0 +1,389 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "ware": "spelunkery:block/pewter_ware",
+    "particle": "spelunkery:block/pewter_ware",
+    "food": "spelunkery:block/plate_food/cookie"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        0.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            15.5,
+            13,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "south": {
+          "uv": [
+            3,
+            15.5,
+            13,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "west": {
+          "uv": [
+            3,
+            15.5,
+            13,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "east": {
+          "uv": [
+            3,
+            15.5,
+            13,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#ware"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#ware"
+        }
+      }
+    },
+    {
+      "name": "rim_n",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        1.5,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            14.5,
+            14,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "south": {
+          "uv": [
+            2,
+            14.5,
+            14,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "west": {
+          "uv": [
+            2,
+            14.5,
+            3,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "east": {
+          "uv": [
+            13,
+            14.5,
+            14,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#ware"
+        },
+        "down": {
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ],
+          "texture": "#ware"
+        }
+      }
+    },
+    {
+      "name": "rim_s",
+      "from": [
+        2,
+        0,
+        13
+      ],
+      "to": [
+        14,
+        1.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            14.5,
+            14,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "south": {
+          "uv": [
+            2,
+            14.5,
+            14,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "west": {
+          "uv": [
+            13,
+            14.5,
+            14,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "east": {
+          "uv": [
+            2,
+            14.5,
+            3,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "up": {
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ],
+          "texture": "#ware"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#ware"
+        }
+      }
+    },
+    {
+      "name": "rim_w",
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        3,
+        1.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            14.5,
+            14,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "south": {
+          "uv": [
+            2,
+            14.5,
+            3,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "west": {
+          "uv": [
+            3,
+            14.5,
+            13,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "east": {
+          "uv": [
+            3,
+            14.5,
+            13,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "up": {
+          "uv": [
+            2,
+            3,
+            3,
+            13
+          ],
+          "texture": "#ware"
+        },
+        "down": {
+          "uv": [
+            2,
+            3,
+            3,
+            13
+          ],
+          "texture": "#ware"
+        }
+      }
+    },
+    {
+      "name": "rim_e",
+      "from": [
+        13,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        1.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            14.5,
+            3,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "south": {
+          "uv": [
+            13,
+            14.5,
+            14,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "west": {
+          "uv": [
+            3,
+            14.5,
+            13,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "east": {
+          "uv": [
+            3,
+            14.5,
+            13,
+            16
+          ],
+          "texture": "#ware"
+        },
+        "up": {
+          "uv": [
+            13,
+            3,
+            14,
+            13
+          ],
+          "texture": "#ware"
+        },
+        "down": {
+          "uv": [
+            13,
+            3,
+            14,
+            13
+          ],
+          "texture": "#ware"
+        }
+      }
+    },
+    {
+      "name": "food",
+      "from": [
+        3,
+        0.6,
+        3
+      ],
+      "to": [
+        13,
+        0.6,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#food"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#food"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}
