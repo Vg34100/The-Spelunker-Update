@@ -474,11 +474,15 @@ processResources {
     } else {
         inputs.property 'neoforge_version', matrixValue('neoforge_version')
         if (is263) inputs.property 'fml_language_version', matrixValue('fml_loader_version').tokenize('.')[0]
+        // Architectury 20 on NeoForge 26.1/26.1.1 needs the early-NeoForge event rename fix (see EarlyNeoForgeArchitecturyCompatPlugin)
+        def earlyNeoForge = minecraftVersion in ['26.1', '26.1.1']
+        if (!earlyNeoForge) exclude('spelunkery-neoforge-compat.mixins.json')
         filesMatching('META-INF/neoforge.mods.toml') {
             expand version: project.version,
                     minecraft_version: minecraftVersion,
                     neoforge_version: matrixValue('neoforge_version'),
                     architectury_api_version: matrixValue('architectury_api_version')
+            if (!earlyNeoForge) filter { line -> line.contains('# early-neoforge-compat') ? '' : line }
             if (minecraftVersion in ['26.2', '26.3']) {
                 filter { line ->
                     def adjusted = line.replace('logoFile =', 'iconFile =')
