@@ -324,6 +324,7 @@ public final class SpelunkeryCreativeTabs {
                 SpelunkeryItems.ELECTRUM_INGOT.get(),
                 SpelunkeryItems.BAT_WING.get(),
                 SpelunkeryItems.GLOW_MUCUS.get(),
+                SpelunkeryItems.EMBER.get(),
                 SpelunkeryItems.CAVE_OLM_BUCKET.get(),
                 SpelunkeryItems.NICKEL_PLATING.get(),
                 SpelunkeryItems.SILVER_LINING.get(),

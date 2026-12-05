@@ -36,7 +36,7 @@ public class GlowcapSnailRenderer extends MobRenderer<GlowcapSnail, GlowcapSnail
         this.addLayer(new RenderLayer<>(this) {
             @Override
             public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, State state, float yRot, float xRot) {
-                collector.order(1).submitModel(this.getParentModel(), state, poseStack, glows[state.variant], light, OverlayTexture.NO_OVERLAY, state.outlineColor);
+                collector.order(1).submitModel(this.getParentModel(), state, poseStack, glows[state.variant], light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
             }
         });
     }

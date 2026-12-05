@@ -322,6 +322,7 @@ if (minecraftVersion in ['26.2', '26.3']) {
             'net.minecraft.world.level.block.state.properties.DripstoneThickness': 'net.minecraft.world.level.block.state.properties.SpeleothemThickness',
             'DripstoneThickness': 'SpeleothemThickness',
             'net.minecraft.advancements.CriteriaTriggers': 'net.minecraft.advancements.triggers.CriteriaTriggers',
+            'net.minecraft.world.entity.animal.Bucketable': 'net.minecraft.world.entity.Bucketable',
             'foundry.getBlockPos().getCenter()': 'net.minecraft.world.phys.Vec3.atCenterOf(foundry.getBlockPos())',
             'livingAttacker.knockback(BASH_STRENGTH, xKnockback, zKnockback);': 'livingAttacker.knockback(BASH_STRENGTH, xKnockback, zKnockback, blocker.damageSources().mobAttack(blocker), 0.0F);'
     ]

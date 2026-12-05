@@ -60,8 +60,7 @@ public final class SpelunkeryEntities {
         SpawnPlacementsRegistry.register(CINDER_BEETLE, SpawnPlacementTypes.ON_GROUND, ground, Mob::checkMobSpawnRules);
         SpawnPlacementsRegistry.register(PRISM_CRAB, SpawnPlacementTypes.ON_GROUND, ground, Mob::checkMobSpawnRules);
         SpawnPlacementsRegistry.register(CAVE_OLM, SpawnPlacementTypes.IN_WATER, ground, GlowSquid::checkGlowSquidSpawnRules);
-        SpawnPlacementsRegistry.register(LUMEN_MOTH, SpawnPlacementTypes.ON_GROUND, ground,
-                (type, level, reason, pos, random) -> Bat.checkBatSpawnRules(net.minecraft.world.entity.EntityTypes.BAT, level, reason, pos, random));
+        SpawnPlacementsRegistry.register(LUMEN_MOTH, SpawnPlacementTypes.ON_GROUND, ground, Mob::checkMobSpawnRules);
         SpawnPlacementsRegistry.register(GLOOMCRAWLER, SpawnPlacementTypes.ON_GROUND, ground, Monster::checkMonsterSpawnRules);
         SpawnPlacementsRegistry.register(LOST_MINER, SpawnPlacementTypes.ON_GROUND, ground, Monster::checkMonsterSpawnRules);
     }

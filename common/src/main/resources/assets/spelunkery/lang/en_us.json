@@ -219,5 +219,6 @@
   "entity.spelunkery.lumen_moth": "Lumen Moth",
   "entity.spelunkery.gloomcrawler": "Gloomcrawler",
   "entity.spelunkery.lost_miner": "Lost Miner",
-  "item.spelunkery.cave_olm_bucket": "Bucket of Cave Olm"
+  "item.spelunkery.cave_olm_bucket": "Bucket of Cave Olm",
+  "item.spelunkery.ember": "Ember"
 }

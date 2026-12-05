@@ -58,6 +58,22 @@ public class CrucibleBlock extends Block {
             return InteractionResult.SUCCESS;
         }
 
+        if (stack.is(net.vg.spelunkery.registry.SpelunkeryItems.EMBER.get())) {
+            // an ember tops up one use; only lava fills it all the way
+            if (lavaLevel >= MAX_LAVA_USES) {
+                return InteractionResult.PASS;
+            }
+            if (!level.isClientSide()) {
+                level.setBlockAndUpdate(pos, state.setValue(LEVEL, lavaLevel + 1));
+                if (!player.hasInfiniteMaterials()) {
+                    stack.shrink(1);
+                }
+                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.FIRECHARGE_USE, net.minecraft.sounds.SoundSource.BLOCKS, 0.7F, 1.2F);
+                player.sendOverlayMessage(Component.literal("The ember melts in. The crucible has " + (lavaLevel + 1) + " lava uses left."));
+            }
+            return InteractionResult.SUCCESS;
+        }
+
         if (stack.is(Items.BUCKET) && lavaLevel >= MAX_LAVA_USES) {
             if (!level.isClientSide()) {
                 level.setBlockAndUpdate(pos, state.setValue(LEVEL, 0));

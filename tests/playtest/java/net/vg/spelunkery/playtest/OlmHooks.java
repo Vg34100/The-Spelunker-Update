@@ -11,7 +11,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.vg.playtest.Playtest;
 
-/** Cave olm bucket checks (test only, 26.3). */
+/** Cave olm bucket checks (test only). */
 public final class OlmHooks {
     private OlmHooks() {}
 
@@ -22,7 +22,11 @@ public final class OlmHooks {
             if (e.getType().toString().contains("cave_olm") && (olm == null || e.distanceToSqr(player) < olm.distanceToSqr(player))) olm = e;
         }
         if (olm == null) { Playtest.note("no cave olm found"); return; }
+        //#if >=26.1
         InteractionResult result = player.interactOn(olm, InteractionHand.MAIN_HAND, olm.position());
+        //#else
+        //InteractionResult result = player.interactOn(olm, InteractionHand.MAIN_HAND);
+        //#endif
         Playtest.note("scoop: " + result + ", now holding " + player.getMainHandItem().getItem() + ", olm removed: " + olm.isRemoved());
     }
 

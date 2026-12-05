@@ -16,6 +16,7 @@ def replaceRequired = { String text, String before, String after ->
                 def source = file.getText('UTF-8').replace('\r\n', '\n')
                 source = source.replace('target.invulnerableTime = 0;', 'target.setInvulnerableTime(0);')
                         .replace('.hurtMarked = true;', '.syncVelocity = true;')
+                        .replace('state.outlineColor, null);', 'state.outlineColor);')
                         .replace('inventory.placeItemBackInInventory(stack.copy(), false)', 'inventory.placeItemBackInInventory(stack.copy(), net.minecraft.util.Prediction.SERVER_ONLY)')
                         .replace('player.drop(bottle, false)', 'player.drop(bottle, false, net.minecraft.util.Prediction.SERVER_ONLY)')
                         .replace('serverPlayer.swing(player.getUsedItemHand(), true)', 'serverPlayer.swing(player.getUsedItemHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, true)')

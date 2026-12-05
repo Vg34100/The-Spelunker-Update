@@ -1,0 +1,15 @@
+world flat
+wait 100
+run time set noon
+run gamemode creative
+run fill -12 -61 -4 12 -61 12 minecraft:smooth_stone
+run summon spelunkery:cinder_beetle 0.5 -60 3.5 {PersistenceRequired:1b}
+server net.vg.spelunkery.playtest.LifeHooks#dropCoal 0 -60 0
+wait 100
+server net.vg.spelunkery.playtest.LifeHooks#items after
+run fillbiome -31 -64 -31 32 -57 32 spelunkery:magma_vaults
+run fillbiome -31 -56 -31 32 -49 32 spelunkery:magma_vaults
+run tp @s 0.5 -60 0.5
+wait 300
+server net.vg.spelunkery.playtest.LifeHooks#critters after
+quit

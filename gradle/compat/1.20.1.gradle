@@ -22,6 +22,25 @@ def loader = pins.loader
                         .replace('RecipeBookMenu<?, ?>', 'RecipeBookMenu<?>')
                         .replace('player.hasInfiniteMaterials()', 'player.getAbilities().instabuild')
                         .replace('getUseDuration(ItemStack stack, LivingEntity entity)', 'getUseDuration(ItemStack stack)')
+                if (file.path.contains('/entity/') || file.path.contains('\\entity\\')) {
+                    // pre-1.20.5 entity API: synced data defined in place, dimensions by pose, spawn data tag
+                    source = source.replace('protected void defineSynchedData(SynchedEntityData.Builder builder) {\n        super.defineSynchedData(builder);', 'protected void defineSynchedData() {\n        super.defineSynchedData();')
+                            .replace('builder.define(', 'this.entityData.define(')
+                            .replace('public EntityDimensions getDefaultDimensions(Pose pose) {', 'public EntityDimensions getDimensions(Pose pose) {')
+                            .replace('@Nullable SpawnGroupData groupData) {', '@Nullable SpawnGroupData groupData, @Nullable net.minecraft.nbt.CompoundTag spawnTag) {')
+                            .replace('super.finalizeSpawn(level, difficulty, reason, groupData)', 'super.finalizeSpawn(level, difficulty, reason, groupData, spawnTag)')
+                }
+                if (file.name == 'SpelunkeryEntities.java') {
+                    source = source.replace('import net.minecraft.world.entity.SpawnPlacementTypes;', 'import net.minecraft.world.entity.SpawnPlacements;')
+                            .replace('SpawnPlacementTypes.', 'SpawnPlacements.Type.')
+                            .replace('GlowSquid::checkGlowSquidSpawnRules', 'GlowSquid::checkGlowSquideSpawnRules')
+                }
+                if (file.name == 'GlowcapSnailRenderer.java') {
+                    source = source.replace('15728640, OverlayTexture.NO_OVERLAY)', '15728640, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F)')
+                }
+                if (file.name == 'SpelunkeryItems.java') {
+                    source = source.replace('new Item.Properties().stacksTo(1).component(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY)', 'new Item.Properties().stacksTo(1)')
+                }
                 if (file.name == 'MinerHelmetArmorTextureMixin.java') {
                     source = source.replace('OverlayTexture.NO_OVERLAY, -1)', 'OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F)')
                 }

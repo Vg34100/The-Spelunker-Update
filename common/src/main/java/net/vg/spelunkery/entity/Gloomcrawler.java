@@ -139,13 +139,14 @@ public class Gloomcrawler extends Monster {
                 return false;
             }
             BlockPos origin = this.mob.blockPosition();
-            for (BlockPos pos : BlockPos.withinManhattan(origin, 10)) {
-                if (isTorch(this.mob.level().getBlockState(pos))) {
-                    this.torch = pos.immutable();
-                    return true;
+            BlockPos nearest = null;
+            for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-10, -4, -10), origin.offset(10, 4, 10))) {
+                if (isTorch(this.mob.level().getBlockState(pos)) && (nearest == null || pos.distSqr(origin) < nearest.distSqr(origin))) {
+                    nearest = pos.immutable();
                 }
             }
-            return false;
+            this.torch = nearest;
+            return nearest != null;
         }
 
         private static boolean isTorch(BlockState state) {

@@ -28,6 +28,7 @@ public final class SpelunkeryGameplayHelper {
         if (player.level().isClientSide) {
             return;
         }
+        CaveLifeSpawner.tick(player);
 
         if (player.hasEffect(holder(SpelunkeryEffects.DANGER_SENSE.get()))) {
             for (LivingEntity entity : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(DANGER_SENSE_RADIUS), entity -> entity instanceof Monster && entity.isAlive())) {
