@@ -137,8 +137,7 @@ def inspect(matrix, artifact=None):
         for name in files:
             if name.startswith(('assets/', 'data/')) and not name.endswith('/'):
                 assert name in owned_resources, f'Bundled external resource/datapack: {name}'
-                if pins['minecraft_version'] in ('1.20.1', '26.3'):
-                    assert re.fullmatch(r'[a-z0-9_./-]+', name), f'Invalid resource path: {name}'
+                assert re.fullmatch(r'[a-z0-9_./-]+', name), f'Invalid resource path: {name}'
             if name.endswith('.json'):
                 read_json(name)
         for name in classes:
@@ -148,6 +147,10 @@ def inspect(matrix, artifact=None):
         expected_mixins = ['spelunkery.mixins.json']
         if pins['loader'] == 'fabric':
             expected_mixins.append('spelunkery.fabric.mixins.json')
+        # Architectury 20.0.x on NeoForge 26.1/26.1.1 needs the BreakBlockEvent rename shim; nowhere else ships it.
+        early_neoforge = pins['loader'] == 'neoforge' and pins['minecraft_version'] in ('26.1', '26.1.1')
+        if early_neoforge:
+            expected_mixins.append('spelunkery-neoforge-compat.mixins.json')
         assert {n for n in files if n.endswith('.mixins.json')} == set(expected_mixins), 'Unexpected mixin configuration'
         for name in expected_mixins:
             mixins = read_json(name)
@@ -214,7 +217,9 @@ def inspect(matrix, artifact=None):
                 assert quoted(meta, 'javaVersion') == '[17,)'
                 assert quoted(meta, 'loaderVersion') == '[47,)'
             else:
-                assert quoted(meta, 'config') == 'spelunkery.mixins.json'
+                configs = re.findall(r'^\s*config\s*=\s*"([^"\n]+)"', meta, re.MULTILINE)
+                assert configs == (['spelunkery.mixins.json', 'spelunkery-neoforge-compat.mixins.json'] if early_neoforge
+                                   else ['spelunkery.mixins.json']), 'Wrong NeoForge mixin registrations'
         for name in ('assets/spelunkery/lang/en_us.json', 'data/spelunkery/recipe/foundry.json',
                      'data/spelunkery/worldgen/biome/marble_caves.json',
                      'data/spelunkery/worldgen/biome/crystal_caverns.json',

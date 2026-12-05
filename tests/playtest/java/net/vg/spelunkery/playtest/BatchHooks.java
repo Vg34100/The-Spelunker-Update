@@ -257,7 +257,7 @@ public final class BatchHooks {
         Direction along = level.getBlockState(anvil).getValue(net.minecraft.world.level.block.AnvilBlock.FACING);
         if (a[3].equals("1")) along = along.getOpposite();
         BlockPos centre = anvil.relative(level.getBlockState(anvil).getValue(net.minecraft.world.level.block.AnvilBlock.FACING), 2);
-        BlockPos eye = centre.relative(along, -7);
+        BlockPos eye = a[3].equals("c") ? centre.relative(along, -1) : centre.relative(along, -7);
         String tp = "tp @s " + (eye.getX() + 0.5) + " " + (eye.getY() + 1) + " " + (eye.getZ() + 0.5) + " " + along.toYRot() + " 18";
         level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), tp);
         Playtest.note("camp at " + anvil.toShortString() + " runs " + along);
