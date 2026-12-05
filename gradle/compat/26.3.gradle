@@ -21,6 +21,9 @@ def replaceRequired = { String text, String before, String after ->
                         .replace('player.drop(bottle, false)', 'player.drop(bottle, false, net.minecraft.util.Prediction.SERVER_ONLY)')
                         .replace('serverPlayer.swing(player.getUsedItemHand(), true)', 'serverPlayer.swing(player.getUsedItemHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, true)')
                 if (file.name == 'SpelunkeryItems.java') {
+                    // 26.3 furnaces read fuel from the item's cooking_fuel component
+                    source = source.replace('public static final RegistrySupplier<Item> EMBER = registerSimpleItem("ember");',
+                            'public static final RegistrySupplier<Item> EMBER = ITEMS.register("ember", () -> new Item(props("ember").component(net.minecraft.core.component.DataComponents.COOKING_FUEL, new net.minecraft.world.item.component.CookingFuel(new net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt.Constant(2400), net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat.fromKey(net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER)))));')
                     ['Axe', 'Shovel', 'Hoe'].each { tool ->
                         source = source.replace("import net.minecraft.world.item.${tool}Item;", '')
                         def pattern = ~/new ${tool}Item\((SpelunkeryEquipmentMaterials\.[A-Z_]+), ([0-9.]+F), (-[0-9.]+F), (props\("[^"]+"\))\)/

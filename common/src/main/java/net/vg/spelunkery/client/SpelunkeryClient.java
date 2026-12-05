@@ -1,30 +1,61 @@
 package net.vg.spelunkery.client;
 
+import java.util.function.BiConsumer;
+import java.util.function.Supplier;
+import dev.architectury.registry.client.level.entity.EntityModelLayerRegistry;
+import dev.architectury.registry.client.level.entity.EntityRendererRegistry;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import dev.architectury.registry.client.gui.MenuScreenRegistry;
+import net.vg.spelunkery.client.model.CaveMobModels;
+import net.vg.spelunkery.client.model.GlowcapSnailModel;
 import net.vg.spelunkery.client.screen.FoundryScreen;
+import net.vg.spelunkery.registry.SpelunkeryEntities;
 import net.vg.spelunkery.registry.SpelunkeryMenuTypes;
 
 public final class SpelunkeryClient {
     private SpelunkeryClient() {
     }
 
+    /** Where entity renderers get registered (Architectury on Fabric, the renderer event on NeoForge/Forge). */
+    public interface RendererSink {
+        <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider);
+    }
+
+    /** Fabric entry point; NeoForge and Forge call the two register methods from their own client events. */
     public static void init() {
         MenuScreenRegistry.registerScreenFactory(SpelunkeryMenuTypes.FOUNDRY.get(), FoundryScreen::new);
-        dev.architectury.registry.client.level.entity.EntityModelLayerRegistry.register(net.vg.spelunkery.client.model.GlowcapSnailModel.LAYER, net.vg.spelunkery.client.model.GlowcapSnailModel::createBodyLayer);
-        dev.architectury.registry.client.level.entity.EntityRendererRegistry.register(net.vg.spelunkery.registry.SpelunkeryEntities.GLOWCAP_SNAIL, GlowcapSnailRenderer::new);
-        dev.architectury.registry.client.level.entity.EntityModelLayerRegistry.register(net.vg.spelunkery.client.model.GlowcapSnailModel.LAYER_TIDY, net.vg.spelunkery.client.model.GlowcapSnailModel::createTidyLayer);
-        dev.architectury.registry.client.level.entity.EntityModelLayerRegistry.register(net.vg.spelunkery.client.model.GlowcapSnailModel.LAYER_COILED, net.vg.spelunkery.client.model.GlowcapSnailModel::createCoiledLayer);
-        dev.architectury.registry.client.level.entity.EntityModelLayerRegistry.register(net.vg.spelunkery.client.model.GlowcapSnailModel.LAYER_PEBBLE, net.vg.spelunkery.client.model.GlowcapSnailModel::createPebbleLayer);
-        dev.architectury.registry.client.level.entity.EntityModelLayerRegistry.register(net.vg.spelunkery.client.model.CaveMobModels.CINDER_BEETLE, net.vg.spelunkery.client.model.CaveMobModels::createCinderBeetleLayer);
-        dev.architectury.registry.client.level.entity.EntityRendererRegistry.register(net.vg.spelunkery.registry.SpelunkeryEntities.CINDER_BEETLE, ctx -> new CaveMobRenderer<>(ctx, new net.vg.spelunkery.client.model.CaveMobModels.CinderBeetle(ctx.bakeLayer(net.vg.spelunkery.client.model.CaveMobModels.CINDER_BEETLE)), "cinder_beetle", 0.4F, true));
-        dev.architectury.registry.client.level.entity.EntityModelLayerRegistry.register(net.vg.spelunkery.client.model.CaveMobModels.PRISM_CRAB, net.vg.spelunkery.client.model.CaveMobModels::createPrismCrabLayer);
-        dev.architectury.registry.client.level.entity.EntityRendererRegistry.register(net.vg.spelunkery.registry.SpelunkeryEntities.PRISM_CRAB, ctx -> new CaveMobRenderer<>(ctx, new net.vg.spelunkery.client.model.CaveMobModels.PrismCrab(ctx.bakeLayer(net.vg.spelunkery.client.model.CaveMobModels.PRISM_CRAB)), "prism_crab", 0.35F, true));
-        dev.architectury.registry.client.level.entity.EntityModelLayerRegistry.register(net.vg.spelunkery.client.model.CaveMobModels.CAVE_OLM, net.vg.spelunkery.client.model.CaveMobModels::createCaveOlmLayer);
-        dev.architectury.registry.client.level.entity.EntityRendererRegistry.register(net.vg.spelunkery.registry.SpelunkeryEntities.CAVE_OLM, ctx -> new CaveMobRenderer<>(ctx, new net.vg.spelunkery.client.model.CaveMobModels.CaveOlm(ctx.bakeLayer(net.vg.spelunkery.client.model.CaveMobModels.CAVE_OLM)), "cave_olm", 0.3F, false));
-        dev.architectury.registry.client.level.entity.EntityModelLayerRegistry.register(net.vg.spelunkery.client.model.CaveMobModels.LUMEN_MOTH, net.vg.spelunkery.client.model.CaveMobModels::createLumenMothLayer);
-        dev.architectury.registry.client.level.entity.EntityRendererRegistry.register(net.vg.spelunkery.registry.SpelunkeryEntities.LUMEN_MOTH, ctx -> new CaveMobRenderer<>(ctx, new net.vg.spelunkery.client.model.CaveMobModels.LumenMoth(ctx.bakeLayer(net.vg.spelunkery.client.model.CaveMobModels.LUMEN_MOTH)), "lumen_moth", 0.2F, true));
-        dev.architectury.registry.client.level.entity.EntityModelLayerRegistry.register(net.vg.spelunkery.client.model.CaveMobModels.GLOOMCRAWLER, net.vg.spelunkery.client.model.CaveMobModels::createGloomcrawlerLayer);
-        dev.architectury.registry.client.level.entity.EntityRendererRegistry.register(net.vg.spelunkery.registry.SpelunkeryEntities.GLOOMCRAWLER, ctx -> new CaveMobRenderer<>(ctx, new net.vg.spelunkery.client.model.CaveMobModels.Gloomcrawler(ctx.bakeLayer(net.vg.spelunkery.client.model.CaveMobModels.GLOOMCRAWLER)), "gloomcrawler", 0.5F, true));
-        dev.architectury.registry.client.level.entity.EntityRendererRegistry.register(net.vg.spelunkery.registry.SpelunkeryEntities.LOST_MINER, LostMinerRenderer::new);
+        registerCaveLifeLayers((layer, definition) -> EntityModelLayerRegistry.register(layer, definition));
+        registerCaveLifeRenderers(new RendererSink() {
+            @Override
+            public <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
+                EntityRendererRegistry.register(() -> type, provider);
+            }
+        });
+    }
+
+    public static void registerCaveLifeLayers(BiConsumer<ModelLayerLocation, Supplier<LayerDefinition>> layers) {
+        layers.accept(GlowcapSnailModel.LAYER, GlowcapSnailModel::createBodyLayer);
+        layers.accept(GlowcapSnailModel.LAYER_TIDY, GlowcapSnailModel::createTidyLayer);
+        layers.accept(GlowcapSnailModel.LAYER_COILED, GlowcapSnailModel::createCoiledLayer);
+        layers.accept(GlowcapSnailModel.LAYER_PEBBLE, GlowcapSnailModel::createPebbleLayer);
+        layers.accept(CaveMobModels.CINDER_BEETLE, CaveMobModels::createCinderBeetleLayer);
+        layers.accept(CaveMobModels.PRISM_CRAB, CaveMobModels::createPrismCrabLayer);
+        layers.accept(CaveMobModels.CAVE_OLM, CaveMobModels::createCaveOlmLayer);
+        layers.accept(CaveMobModels.LUMEN_MOTH, CaveMobModels::createLumenMothLayer);
+        layers.accept(CaveMobModels.GLOOMCRAWLER, CaveMobModels::createGloomcrawlerLayer);
+    }
+
+    public static void registerCaveLifeRenderers(RendererSink renderers) {
+        renderers.register(SpelunkeryEntities.GLOWCAP_SNAIL.get(), GlowcapSnailRenderer::new);
+        renderers.register(SpelunkeryEntities.CINDER_BEETLE.get(), ctx -> new CaveMobRenderer<>(ctx, new CaveMobModels.CinderBeetle(ctx.bakeLayer(CaveMobModels.CINDER_BEETLE)), "cinder_beetle", 0.4F, true));
+        renderers.register(SpelunkeryEntities.PRISM_CRAB.get(), ctx -> new CaveMobRenderer<>(ctx, new CaveMobModels.PrismCrab(ctx.bakeLayer(CaveMobModels.PRISM_CRAB)), "prism_crab", 0.35F, true));
+        renderers.register(SpelunkeryEntities.CAVE_OLM.get(), ctx -> new CaveMobRenderer<>(ctx, new CaveMobModels.CaveOlm(ctx.bakeLayer(CaveMobModels.CAVE_OLM)), "cave_olm", 0.3F, false));
+        renderers.register(SpelunkeryEntities.LUMEN_MOTH.get(), ctx -> new CaveMobRenderer<>(ctx, new CaveMobModels.LumenMoth(ctx.bakeLayer(CaveMobModels.LUMEN_MOTH)), "lumen_moth", 0.2F, true));
+        renderers.register(SpelunkeryEntities.GLOOMCRAWLER.get(), ctx -> new CaveMobRenderer<>(ctx, new CaveMobModels.Gloomcrawler(ctx.bakeLayer(CaveMobModels.GLOOMCRAWLER)), "gloomcrawler", 0.5F, true));
+        renderers.register(SpelunkeryEntities.LOST_MINER.get(), LostMinerRenderer::new);
     }
 }

@@ -27,6 +27,21 @@ public final class SpelunkeryForgeClient {
     }
 
     @SubscribeEvent
+    public static void onRegisterLayers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions event) {
+        net.vg.spelunkery.client.SpelunkeryClient.registerCaveLifeLayers(event::registerLayerDefinition);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterRenderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        net.vg.spelunkery.client.SpelunkeryClient.registerCaveLifeRenderers(new net.vg.spelunkery.client.SpelunkeryClient.RendererSink() {
+            @Override
+            public <T extends net.minecraft.world.entity.Entity> void register(net.minecraft.world.entity.EntityType<? extends T> type, net.minecraft.client.renderer.entity.EntityRendererProvider<T> provider) {
+                event.registerEntityRenderer(type, provider);
+            }
+        });
+    }
+
+    @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.BRONZE_BARS.get(), RenderType.cutout());

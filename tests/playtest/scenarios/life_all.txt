@@ -53,6 +53,10 @@ wait 600
 server net.vg.spelunkery.playtest.LifeHooks#items after_30s
 screenshot l04_ember_dropped
 server net.vg.spelunkery.playtest.LifeHooks#fuel
+run setblock 8 -60 0 minecraft:furnace
+server net.vg.spelunkery.playtest.LifeHooks#loadFurnace 8 -60 0
+wait 220
+server net.vg.spelunkery.playtest.LifeHooks#checkFurnace 8 -60 0
 run gamemode survival
 run effect give @s minecraft:resistance infinite 4 true
 run setblock 6 -60 0 spelunkery:crucible

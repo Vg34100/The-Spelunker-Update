@@ -1,4 +1,6 @@
 package net.vg.spelunkery.playtest;
+/* 26.x-only hooks (used by the 26.x art and worldgen scenarios) */
+//#if >=26.1
 
 import com.mojang.datafixers.util.Pair;
 import java.util.Set;
@@ -56,3 +58,4 @@ public final class BiomeHooks {
         Playtest.note("biome " + id + " spot " + k + " at " + best + " facing " + dir + " score " + picked.get(k)[2]);
     }
 }
+//#endif

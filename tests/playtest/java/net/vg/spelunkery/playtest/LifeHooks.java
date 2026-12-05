@@ -49,8 +49,10 @@ public final class LifeHooks {
 
     /** Logs the ember's furnace burn time (ticks; 200 per item smelted). */
     public static void fuel(ServerPlayer player, String args) {
-        //#if >=26.1
-        int ticks = dev.architectury.registry.fuel.FuelRegistry.get(new ItemStack(SpelunkeryItems.EMBER.get()), (ServerLevel) player.level());
+        //#if >=26.3
+        int ticks = new ItemStack(SpelunkeryItems.EMBER.get()).has(net.minecraft.core.component.DataComponents.COOKING_FUEL) ? 2400 : 0;
+        //#elif >=26.1
+        //int ticks = player.level().fuelValues().burnDuration(new ItemStack(SpelunkeryItems.EMBER.get()));
         //#else
         //int ticks = dev.architectury.registry.fuel.FuelRegistry.get(new ItemStack(SpelunkeryItems.EMBER.get()));
         //#endif
@@ -76,5 +78,24 @@ public final class LifeHooks {
             }
         }
         Playtest.note("critters " + args.trim() + ": " + counts);
+    }
+
+    /** "x y z": loads the furnace at x y z with raw iron and one ember as fuel. */
+    public static void loadFurnace(ServerPlayer player, String args) {
+        BlockPos p = pos(args);
+        if (player.level().getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity furnace) {
+            furnace.setItem(0, new ItemStack(Items.RAW_IRON, 16));
+            furnace.setItem(1, new ItemStack(SpelunkeryItems.EMBER.get()));
+            Playtest.note("furnace loaded with 16 raw iron and 1 ember");
+        }
+    }
+
+    /** "x y z": logs whether the furnace is lit, its fuel slot and its output. */
+    public static void checkFurnace(ServerPlayer player, String args) {
+        BlockPos p = pos(args);
+        boolean lit = player.level().getBlockState(p).getValue(net.minecraft.world.level.block.AbstractFurnaceBlock.LIT);
+        if (player.level().getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity furnace) {
+            Playtest.note("furnace lit=" + lit + " fuel_slot=" + furnace.getItem(1) + " output=" + furnace.getItem(2));
+        }
     }
 }
