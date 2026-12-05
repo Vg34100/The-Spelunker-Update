@@ -41,6 +41,11 @@ def loader = pins.loader
                 }
                 if (file.name == 'SpelunkeryItems.java') {
                     source = source.replace('new Item.Properties().stacksTo(1).component(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY)', 'new Item.Properties().stacksTo(1)')
+                    if (loader == 'forge') {
+                        // Forge registers items before entity types: hand the bucket suppliers, not the type itself
+                        source = source.replace('SpelunkeryEntities.CAVE_OLM.get(), net.minecraft.world.level.material.Fluids.WATER, net.minecraft.sounds.SoundEvents.BUCKET_EMPTY_AXOLOTL,',
+                                'SpelunkeryEntities.CAVE_OLM, () -> net.minecraft.world.level.material.Fluids.WATER, () -> net.minecraft.sounds.SoundEvents.BUCKET_EMPTY_AXOLOTL,')
+                    }
                 }
                 if (file.name == 'MinerHelmetArmorTextureMixin.java') {
                     source = source.replace('OverlayTexture.NO_OVERLAY, -1)', 'OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F)')
