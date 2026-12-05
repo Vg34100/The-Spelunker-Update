@@ -55,6 +55,7 @@ public final class SpelunkeryItems {
             SpelunkeryEntities.CAVE_OLM.get(), net.minecraft.world.level.material.Fluids.WATER, net.minecraft.sounds.SoundEvents.BUCKET_EMPTY_AXOLOTL,
             new Item.Properties().stacksTo(1).component(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY)));
     public static final RegistrySupplier<Item> EMBER = registerSimpleItem("ember");
+    public static final RegistrySupplier<Item> PEWTER_INGOT = registerSimpleItem("pewter_ingot");
     public static final RegistrySupplier<Item> GLOWCAP_SNAIL_SPAWN_EGG = ITEMS.register("glowcap_snail_spawn_egg", () -> new dev.architectury.core.item.ArchitecturySpawnEggItem(SpelunkeryEntities.GLOWCAP_SNAIL, 0x37b3ad, 0x4a4884, new Item.Properties()));
     public static final RegistrySupplier<Item> CINDER_BEETLE_SPAWN_EGG = ITEMS.register("cinder_beetle_spawn_egg", () -> new dev.architectury.core.item.ArchitecturySpawnEggItem(SpelunkeryEntities.CINDER_BEETLE, 0x2a2420, 0xf07b22, new Item.Properties()));
     public static final RegistrySupplier<Item> PRISM_CRAB_SPAWN_EGG = ITEMS.register("prism_crab_spawn_egg", () -> new dev.architectury.core.item.ArchitecturySpawnEggItem(SpelunkeryEntities.PRISM_CRAB, 0xbab4c3, 0x3c7ce4, new Item.Properties()));

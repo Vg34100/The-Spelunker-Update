@@ -25,6 +25,7 @@ public final class SpelunkeryFabricClient implements ClientModInitializer {
                 SpelunkeryBlocks.ROPE.get(),
                 SpelunkeryBlocks.SCORCHED_DRIPSTONE.get(),
                 SpelunkeryBlocks.GLOWCAP.get(),
+                SpelunkeryBlocks.PEWTER_CANDLESTICK.get(),
                 SpelunkeryBlocks.SMALL_RUBY_BUD.get(),
                 SpelunkeryBlocks.MEDIUM_RUBY_BUD.get(),
                 SpelunkeryBlocks.LARGE_RUBY_BUD.get(),

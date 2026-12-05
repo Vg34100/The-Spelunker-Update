@@ -1,6 +1,7 @@
 package net.vg.spelunkery.registry;
 
 import net.vg.spelunkery.block.BuddingGemBlock;
+import net.vg.spelunkery.block.PewterDecorBlock;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -340,6 +341,41 @@ public final class SpelunkeryBlocks {
                     .requiresCorrectToolForDrops()
                     .pushReaction(PushReaction.DESTROY),
                     SMALL_TOPAZ_BUD, MEDIUM_TOPAZ_BUD, LARGE_TOPAZ_BUD, TOPAZ_CLUSTER)
+    );
+
+    // Pewter (prototype): tin + a little copper, made into tableware.
+    public static final RegistrySupplier<Block> PEWTER_BLOCK = registerBlock(
+            "pewter_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(4.0F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL))
+    );
+    public static final RegistrySupplier<Block> PEWTER_PLATE = registerBlock(
+            "pewter_plate",
+            () -> new PewterDecorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(1.0F)
+                    .noOcclusion()
+                    .sound(SoundType.METAL), PewterDecorBlock.PLATE)
+    );
+    public static final RegistrySupplier<Block> PEWTER_TANKARD = registerBlock(
+            "pewter_tankard",
+            () -> new PewterDecorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(1.0F)
+                    .noOcclusion()
+                    .sound(SoundType.METAL), PewterDecorBlock.TANKARD)
+    );
+    public static final RegistrySupplier<Block> PEWTER_CANDLESTICK = registerBlock(
+            "pewter_candlestick",
+            () -> new PewterDecorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(1.0F)
+                    .noOcclusion()
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> 12), PewterDecorBlock.CANDLESTICK)
     );
 
     public static final RegistrySupplier<Block> GEM_POCKET = registerBlock(

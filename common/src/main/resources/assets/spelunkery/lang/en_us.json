@@ -250,5 +250,10 @@
   "advancements.spelunkery.topping_up.title": "Topping Up",
   "advancements.spelunkery.topping_up.description": "Melt an Ember into a Crucible",
   "advancements.spelunkery.bright_writing.title": "Bright Writing",
-  "advancements.spelunkery.bright_writing.description": "Make a sign glow with Glow Mucus"
+  "advancements.spelunkery.bright_writing.description": "Make a sign glow with Glow Mucus",
+  "item.spelunkery.pewter_ingot": "Pewter Ingot",
+  "block.spelunkery.pewter_block": "Block of Pewter",
+  "block.spelunkery.pewter_plate": "Pewter Plate",
+  "block.spelunkery.pewter_tankard": "Pewter Tankard",
+  "block.spelunkery.pewter_candlestick": "Pewter Candlestick"
 }

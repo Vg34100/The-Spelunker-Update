@@ -105,6 +105,10 @@
     "spelunkery:medium_topaz_bud",
     "spelunkery:large_topaz_bud",
     "spelunkery:topaz_cluster",
-    "spelunkery:budding_topaz"
+    "spelunkery:budding_topaz",
+    "spelunkery:pewter_block",
+    "spelunkery:pewter_plate",
+    "spelunkery:pewter_tankard",
+    "spelunkery:pewter_candlestick"
   ]
 }
