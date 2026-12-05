@@ -38,11 +38,17 @@ public final class SpelunkeryGameplayHelper {
     }
 
     public static void onBlockMined(Player player, BlockPos pos, BlockState state) {
-        if (!player.hasEffect(holder(SpelunkeryEffects.MINERS_FOCUS.get())) || !isValuableMinedBlock(state)) {
+        if (!isValuableMinedBlock(state)) {
             return;
         }
-
-        ExperienceOrb.award((ServerLevel) player.level(), Vec3.atCenterOf(pos), 1);
+        // rose gold filigree: one extra experience per upgraded armor piece
+        int bonus = net.vg.spelunkery.item.ArmorUpgradeHelper.countPieces(player, net.vg.spelunkery.item.ArmorUpgrade.ROSE_GOLD);
+        if (player.hasEffect(holder(SpelunkeryEffects.MINERS_FOCUS.get()))) {
+            bonus++;
+        }
+        if (bonus > 0) {
+            ExperienceOrb.award((ServerLevel) player.level(), Vec3.atCenterOf(pos), bonus);
+        }
     }
 
     public static boolean shouldDropBatWing(LivingEntity entity) {

@@ -3,7 +3,7 @@ package net.vg.spelunkery.item;
 public enum ArmorUpgrade {
     NICKEL("nickel", 1, "Nickel Plating", "+20% durability"),
     SILVER("silver", 2, "Silver Lining", "Wither immunity"),
-    ROSE_GOLD("rose_gold", 3, "Rose Gold Filigree", "Arcane filigree");
+    ROSE_GOLD("rose_gold", 3, "Rose Gold Filigree", "More ore XP, better enchanting");
 
     private final String id;
     private final int modelData;

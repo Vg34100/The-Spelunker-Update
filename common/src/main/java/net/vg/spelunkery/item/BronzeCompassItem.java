@@ -19,15 +19,16 @@ public class BronzeCompassItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand usedHand) {
-        if (!level.isClientSide()) {
-            player.sendOverlayMessage(Component.literal("Depth: Y " + player.blockPosition().getY()));
+        if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            player.sendOverlayMessage(CompassReading.read(serverLevel, player));
+            player.getCooldowns().addCooldown(player.getItemInHand(usedHand), 40);
         }
         return InteractionResult.SUCCESS;
     }
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext tooltipContext, TooltipDisplay tooltipDisplay, Consumer<Component> consumer, TooltipFlag tooltipFlag) {
-        consumer.accept(Component.literal("Use to read your exact depth."));
-        consumer.accept(Component.literal("Built for cave surveying."));
+        consumer.accept(Component.literal("Use to read your depth and cave biome,"));
+        consumer.accept(Component.literal("and the way to the nearest other cave."));
     }
 }

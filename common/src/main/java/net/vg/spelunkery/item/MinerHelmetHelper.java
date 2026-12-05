@@ -116,11 +116,13 @@ public final class MinerHelmetHelper {
 
     public static void onBlockMined(ServerPlayer player, BlockPos pos, BlockState state) {
         ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
-        if (getGem(helmet) != MinerHelmetGem.EMERALD || !isValuableMinedBlock(state)) {
+        if (!isValuableMinedBlock(state)) {
             return;
         }
-
-        ExperienceOrb.award((ServerLevel) player.level(), net.minecraft.world.phys.Vec3.atCenterOf(pos), 1);
+        if (getGem(helmet) == MinerHelmetGem.EMERALD) {
+            ExperienceOrb.award((ServerLevel) player.level(), net.minecraft.world.phys.Vec3.atCenterOf(pos), 1);
+        }
+        // Miner's Focus and rose gold filigree pay out whatever helmet is worn
         SpelunkeryGameplayHelper.onBlockMined(player, pos, state);
     }
 
