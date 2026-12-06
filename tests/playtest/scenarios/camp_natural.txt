@@ -1,0 +1,30 @@
+# Naturally generated miner's camps (seed 4242)
+world normal 4242
+wait 160
+run gamerule advance_time false
+run gamerule doDaylightCycle false
+run gamemode spectator
+hud off
+run effect give @s minecraft:night_vision infinite 0 true
+run tp @s -26 -10 -77
+wait 200
+server net.vg.spelunkery.playtest.BatchHooks#survey -34 -16 -85 -18 -8 -69
+server net.vg.spelunkery.playtest.BatchHooks#campView -26 -13 -77 0
+wait 40
+screenshot n01_campA_end
+server net.vg.spelunkery.playtest.BatchHooks#campView -26 -13 -77 1
+wait 20
+screenshot n02_campA_other
+run tp @s -31 -33 54
+wait 200
+server net.vg.spelunkery.playtest.BatchHooks#survey -39 -39 46 -23 -31 62
+server net.vg.spelunkery.playtest.BatchHooks#campView -31 -36 54 0
+wait 40
+screenshot n03_campB_end
+server net.vg.spelunkery.playtest.BatchHooks#campView -31 -36 54 1
+wait 20
+screenshot n04_campB_other
+run effect clear @s minecraft:night_vision
+wait 20
+screenshot n05_campB_dark
+quit

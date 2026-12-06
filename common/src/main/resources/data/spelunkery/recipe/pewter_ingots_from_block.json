@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "spelunkery:pewter_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "spelunkery:pewter_ingot"
+  }
+}

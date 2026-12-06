@@ -5,7 +5,7 @@
       "alternate_inner_layer_provider": {
         "type": "minecraft:simple_state_provider",
         "state": {
-          "Name": "spelunkery:topaz_block"
+          "Name": "spelunkery:budding_topaz"
         }
       },
       "cannot_replace": "#minecraft:features_cannot_replace",
@@ -18,19 +18,44 @@
       "inner_layer_provider": {
         "type": "minecraft:simple_state_provider",
         "state": {
-          "Name": "spelunkery:topaz_block"
+          "Name": "minecraft:calcite"
         }
       },
       "inner_placements": [
         {
-          "Name": "spelunkery:topaz_block"
+          "Name": "spelunkery:small_topaz_bud",
+          "Properties": {
+            "facing": "up",
+            "waterlogged": "false"
+          }
+        },
+        {
+          "Name": "spelunkery:medium_topaz_bud",
+          "Properties": {
+            "facing": "up",
+            "waterlogged": "false"
+          }
+        },
+        {
+          "Name": "spelunkery:large_topaz_bud",
+          "Properties": {
+            "facing": "up",
+            "waterlogged": "false"
+          }
+        },
+        {
+          "Name": "spelunkery:topaz_cluster",
+          "Properties": {
+            "facing": "up",
+            "waterlogged": "false"
+          }
         }
       ],
       "invalid_blocks": "#minecraft:geode_invalid_blocks",
       "middle_layer_provider": {
         "type": "minecraft:simple_state_provider",
         "state": {
-          "Name": "minecraft:calcite"
+          "Name": "spelunkery:prismatic_stone"
         }
       },
       "outer_layer_provider": {
@@ -65,13 +90,13 @@
       "max_inclusive": 6,
       "min_inclusive": 4
     },
-    "placements_require_layer0_alternate": false,
+    "placements_require_layer0_alternate": true,
     "point_offset": {
       "type": "minecraft:uniform",
       "max_inclusive": 2,
       "min_inclusive": 1
     },
-    "use_alternate_layer0_chance": 0.0,
-    "use_potential_placements_chance": 0.2
+    "use_alternate_layer0_chance": 0.12,
+    "use_potential_placements_chance": 0.35
   }
 }

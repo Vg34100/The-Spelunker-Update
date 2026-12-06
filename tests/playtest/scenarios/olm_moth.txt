@@ -1,0 +1,52 @@
+world flat
+wait 100
+run difficulty normal
+run time set noon
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+run fill -10 -61 -10 10 -61 10 minecraft:smooth_stone
+run fill -4 -61 -2 -1 -62 2 minecraft:water
+run fill 2 -61 -2 5 -62 2 minecraft:water
+run fill -5 -63 -3 6 -63 3 minecraft:smooth_stone
+run summon spelunkery:cave_olm -2.5 -62 0.5 {Rotation:[90f,0f]}
+run clear @s
+run item replace entity @s weapon.mainhand with minecraft:water_bucket
+run tp @s -2.5 -60 -3.5 0 40
+hud on
+wait 20
+screenshot o01_before_scoop
+server net.vg.spelunkery.playtest.OlmHooks#scoop
+wait 10
+screenshot o02_after_scoop
+screen inventory
+wait 10
+screenshot o03_inventory
+screen close
+run tp @s 3.5 -60 -3.5 0 50
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#release
+wait 5
+record o04_released 100 1
+run execute if entity @e[type=spelunkery:cave_olm] run say OLM_IS_BACK
+run kill @e[type=spelunkery:cave_olm]
+# --- moths and light
+run gamemode creative
+hud off
+run fill -10 -60 -10 10 -54 10 minecraft:deepslate_bricks hollow
+run fill -9 -61 -9 9 -61 9 minecraft:deepslate_tiles
+run time set midnight
+run setblock 0 -60 4 minecraft:deepslate_brick_wall
+run setblock 0 -59 4 minecraft:lantern
+run summon spelunkery:lumen_moth -6.5 -57 -5.5
+run summon spelunkery:lumen_moth 6.5 -56 -6.5
+run summon spelunkery:lumen_moth -6.5 -56 7.5
+run summon spelunkery:lumen_moth 6.5 -57 7.5
+run tp @s 0.5 -58.5 -7.5 0 5
+wait 5
+screenshot o05_moths_start
+record o06_moths_to_light 300 2
+screenshot o07_moths_circling
+record o08_moths_circling_close 120 1
+quit

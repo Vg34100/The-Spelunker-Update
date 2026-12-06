@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "spelunkery:block/small_ruby_bud",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "spelunkery:block/small_ruby_bud",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "spelunkery:block/small_ruby_bud",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "spelunkery:block/small_ruby_bud",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "spelunkery:block/small_ruby_bud"
+    },
+    "facing=west": {
+      "model": "spelunkery:block/small_ruby_bud",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

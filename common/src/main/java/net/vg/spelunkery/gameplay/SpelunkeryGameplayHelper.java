@@ -28,6 +28,7 @@ public final class SpelunkeryGameplayHelper {
         if (player.level().isClientSide()) {
             return;
         }
+        CaveLifeSpawner.tick(player);
 
         if (player.hasEffect(holder(SpelunkeryEffects.DANGER_SENSE.get()))) {
             for (LivingEntity entity : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(DANGER_SENSE_RADIUS), entity -> entity instanceof Monster && entity.isAlive())) {
@@ -37,11 +38,17 @@ public final class SpelunkeryGameplayHelper {
     }
 
     public static void onBlockMined(Player player, BlockPos pos, BlockState state) {
-        if (!player.hasEffect(holder(SpelunkeryEffects.MINERS_FOCUS.get())) || !isValuableMinedBlock(state)) {
+        if (!isValuableMinedBlock(state)) {
             return;
         }
-
-        ExperienceOrb.award((ServerLevel) player.level(), Vec3.atCenterOf(pos), 1);
+        // rose gold filigree: one extra experience per upgraded armor piece
+        int bonus = net.vg.spelunkery.item.ArmorUpgradeHelper.countPieces(player, net.vg.spelunkery.item.ArmorUpgrade.ROSE_GOLD);
+        if (player.hasEffect(holder(SpelunkeryEffects.MINERS_FOCUS.get()))) {
+            bonus++;
+        }
+        if (bonus > 0) {
+            ExperienceOrb.award((ServerLevel) player.level(), Vec3.atCenterOf(pos), bonus);
+        }
     }
 
     public static boolean shouldDropBatWing(LivingEntity entity) {
@@ -51,9 +58,9 @@ public final class SpelunkeryGameplayHelper {
     private static boolean isValuableMinedBlock(BlockState state) {
         String path = state.getBlock().builtInRegistryHolder().unwrapKey().map(key -> key.identifier().getPath()).orElse("");
         return path.endsWith("_ore")
-                || path.equals("topaz_block")
-                || path.equals("ruby_block")
-                || path.equals("sapphire_block");
+                || path.equals("ruby_cluster")
+                || path.equals("sapphire_cluster")
+                || path.equals("topaz_cluster");
     }
 
     public static Holder<MobEffect> holder(MobEffect effect) {

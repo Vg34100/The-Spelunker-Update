@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "spelunkery:tin_ingot",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "T T",
+    "TST",
+    "T T"
+  ],
+  "result": {
+    "count": 12,
+    "id": "minecraft:rail"
+  }
+}

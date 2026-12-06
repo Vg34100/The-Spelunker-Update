@@ -1,4 +1,6 @@
 package net.vg.spelunkery.playtest;
+/* 26.x-only hooks (used by the 26.x art and worldgen scenarios) */
+//#if >=26.3
 
 import com.mojang.datafixers.util.Pair;
 import java.util.ArrayDeque;
@@ -44,7 +46,7 @@ public final class CavernHooks {
         Pair<BlockPos, Holder<Biome>> found = level.findClosestBiome3d(h -> h.is(id), new BlockPos(ox, 0, oz), 6400, 32, 32);
         if (found == null) { Playtest.note("biome " + id + " not found"); return; }
         BlockPos c = found.getFirst();
-        // walk to the middle of the patch: centroid of in-biome noise samples, twice
+        /* walk to the middle of the patch: centroid of in-biome noise samples, twice */
         for (int pass = 0; pass < 3; pass++) {
             long sx = 0, sy = 0, sz = 0, n = 0;
             for (int dx = -128; dx <= 128; dx += 8) for (int dz = -128; dz <= 128; dz += 8) for (int dy = -40; dy <= 40; dy += 8) {
@@ -119,7 +121,7 @@ public final class CavernHooks {
         for (int i = 0; i < 1500; i++) {
             BlockPos p = cavern.get(r.nextInt(cavern.size()));
             Vec3 eye = Vec3.atCenterOf(p);
-            // look past the middle, a little downwards
+            /* look past the middle, a little downwards */
             Vec3 dir = mid.subtract(eye); dir = new Vec3(dir.x, 0, dir.z);
             if (dir.lengthSqr() < 1) continue;
             dir = dir.normalize();
@@ -177,3 +179,4 @@ public final class CavernHooks {
         mc.options.fov().set(Integer.parseInt(args.trim()));
     }
 }
+//#endif

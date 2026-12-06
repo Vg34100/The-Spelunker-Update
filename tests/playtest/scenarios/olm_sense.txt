@@ -1,0 +1,93 @@
+world flat
+wait 100
+run difficulty normal
+run time set midnight
+run gamerule advance_time false
+run gamerule spawn_mobs false
+run gamemode spectator
+run effect give @s minecraft:night_vision infinite 0 true
+hud off
+# --- light-shy: long dark pool, light one end
+run fill -12 -61 -6 12 -46 6 minecraft:deepslate_bricks hollow
+run fill -11 -61 -5 11 -61 5 minecraft:deepslate_tiles
+run fill -9 -61 -1 9 -62 1 minecraft:water
+run fill -10 -63 -2 10 -63 2 minecraft:deepslate_tiles
+run summon spelunkery:cave_olm -7.5 -62 0.5
+run summon spelunkery:cave_olm -6.5 -62 -0.5
+run summon spelunkery:cave_olm -5.5 -62 0.5
+run tp @s 0.5 -53 -3.5 0 65
+wait 40
+server net.vg.spelunkery.playtest.OlmHooks#olms dark
+screenshot s01_olms_in_dark
+run setblock -10 -60 -2 minecraft:glowstone
+run setblock -10 -60 2 minecraft:glowstone
+run setblock -10 -60 0 minecraft:glowstone
+record s02_light_on_olms_flee 240 2
+server net.vg.spelunkery.playtest.OlmHooks#olms after_light
+screenshot s03_olms_in_dark_end
+run kill @e[type=spelunkery:cave_olm]
+# --- mob alarm: olm tank + sculk sensor + lamp, zombie walks 13 blocks away (out of sculk range)
+run fill -12 -61 -6 12 -46 6 minecraft:air
+run fill -16 -61 -16 16 -48 8 minecraft:deepslate_bricks hollow
+run fill -15 -61 -15 15 -61 7 minecraft:deepslate_tiles
+run fill -2 -60 -1 2 -57 1 minecraft:glass hollow
+run fill -1 -60 0 1 -58 0 minecraft:water
+run setblock 3 -60 0 minecraft:sculk_sensor
+run setblock 4 -60 0 minecraft:redstone_wire
+run setblock 5 -60 0 minecraft:redstone_lamp
+run summon spelunkery:cave_olm 0.5 -59.5 0.5
+run kill @e[type=minecraft:zombie]
+run summon minecraft:zombie -8.5 -60 -13.5 {PersistenceRequired:1b}
+run tp @s 0.5 -53 6.5 180 32
+wait 60
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+screenshot s04_alarm_idle
+server net.vg.spelunkery.playtest.OlmHooks#walk 8.5 -60 -13.5
+wait 15
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+record s05_zombie_walks_lamp_flashes 200 1
+server net.vg.spelunkery.playtest.OlmHooks#walk -8.5 -60 -13.5
+wait 15
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+screenshot s06_lamp_on
+run tp @s 1.5 -58 3.8 180 15
+wait 5
+record s07_olm_close 120 1
+run kill @e[type=minecraft:zombie,distance=20..]
+# control: no olm, zombie walks the same lane, lamp should stay off
+run kill @e[type=spelunkery:cave_olm]
+wait 60
+server net.vg.spelunkery.playtest.OlmHooks#walk 8.5 -60 -13.5
+wait 15
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+server net.vg.spelunkery.playtest.OlmHooks#lamp 5 -60 0
+wait 10
+quit

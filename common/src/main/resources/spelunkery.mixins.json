@@ -9,7 +9,8 @@
     "client.TorchLauncherArmPoseMixin"
   ],
   "mixins": [
-    "PlayerMixin"
+    "PlayerMixin",
+    "EnvironmentAttributeSamplerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

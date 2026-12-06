@@ -1,4 +1,6 @@
 package net.vg.spelunkery.playtest;
+/* 26.x-only hooks (used by the 26.x art and worldgen scenarios) */
+//#if >=26.1
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -49,7 +51,7 @@ public final class ShowHooks {
         ServerLevel level = (ServerLevel) player.level();
         for (int i = 4; i < a.length; i++) {
             int n = i - 4;
-            // player looks south (+z); frames face north; left on screen = +x
+            /* player looks south (+z); frames face north; left on screen = +x */
             BlockPos pos = new BlockPos(x - (n % per), y - (n / per), z);
             ItemFrame frame = new ItemFrame(level, pos, Direction.NORTH);
             frame.setItem(stack(a[i]), false);
@@ -129,3 +131,4 @@ public final class ShowHooks {
         Playtest.note("tab " + tab.getDisplayName().getString() + " items " + tab.getDisplayItems().size());
     }
 }
+//#endif

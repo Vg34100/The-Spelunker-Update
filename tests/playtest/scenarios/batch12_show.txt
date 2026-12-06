@@ -1,0 +1,43 @@
+# Videos for the gem / pewter batch (26.3)
+world normal 4242
+wait 160
+run gamerule advance_time false
+run gamerule doDaylightCycle false
+run time set noon
+run gamemode spectator
+hud off
+run effect give @s minecraft:night_vision infinite 0 true
+# buds growing on a budding ruby and sapphire (fast random ticks)
+run fill -10 180 -10 10 200 10 minecraft:air
+run setblock -2 190 0 spelunkery:budding_ruby
+run setblock 2 190 0 spelunkery:budding_sapphire
+run tp @s 0.5 190.5 -6.5 0 0
+wait 20
+run gamerule randomTickSpeed 600
+run gamerule random_tick_speed 600
+record v01_buds_growing 200 2
+run gamerule randomTickSpeed 3
+run gamerule random_tick_speed 3
+screenshot v02_buds_grown
+# geodes
+run fill 0 140 40 20 160 60 minecraft:stone
+run place feature spelunkery:ruby_pocket 10 150 50
+server net.vg.spelunkery.playtest.BatchHooks#cutGeode 0 140 40 20 160 60
+wait 20
+record v03_ruby_geode 80 1
+run fill 30 140 40 50 160 60 minecraft:stone
+run place feature spelunkery:topaz_geode 40 150 50
+server net.vg.spelunkery.playtest.BatchHooks#cutGeode 30 140 40 50 160 60
+wait 20
+record v04_topaz_geode 80 1
+# pewter at night
+run time set midnight
+run fill -4 200 -4 4 200 4 minecraft:dark_oak_planks
+run setblock -2 201 0 spelunkery:pewter_plate
+run setblock 0 201 0 spelunkery:pewter_candlestick
+run setblock 2 201 0 spelunkery:pewter_tankard
+run effect clear @s minecraft:night_vision
+run tp @s 0.5 202.5 -3 0 30
+wait 20
+record v05_pewter_candle 100 1
+quit

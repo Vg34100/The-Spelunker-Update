@@ -1,0 +1,20 @@
+# Natural cave structures, filmed from open cave air (seed 4242)
+world normal 4242
+wait 160
+run gamerule advance_time false
+run gamerule doDaylightCycle false
+run time set noon
+run gamemode spectator
+hud off
+run effect give @s minecraft:night_vision infinite 0 true
+run tp @s -168 75 -41
+wait 260
+server net.vg.spelunkery.playtest.BatchHooks#shot shaft -166 60 -41 auto 0 0
+wait 30
+screenshot n_shaft_a
+record v_shaft_a 90 1 0.4
+server net.vg.spelunkery.playtest.BatchHooks#shot shaft -166 60 -41 auto 1 0
+wait 30
+screenshot n_shaft_b
+record v_shaft_b 90 1 0.4
+quit

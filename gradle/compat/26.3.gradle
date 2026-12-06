@@ -16,10 +16,16 @@ def replaceRequired = { String text, String before, String after ->
                 def source = file.getText('UTF-8').replace('\r\n', '\n')
                 source = source.replace('target.invulnerableTime = 0;', 'target.setInvulnerableTime(0);')
                         .replace('.hurtMarked = true;', '.syncVelocity = true;')
+                        .replace('state.outlineColor, null);', 'state.outlineColor);')
+                        .replace('PushReaction.DESTROY', 'PushReaction.POPPED')
+                        .replace('SignBlockEntity sign, boolean front, ItemStack stack', 'SignBlockEntity sign, net.minecraft.world.level.block.entity.SignTextSlot front, ItemStack stack')
                         .replace('inventory.placeItemBackInInventory(stack.copy(), false)', 'inventory.placeItemBackInInventory(stack.copy(), net.minecraft.util.Prediction.SERVER_ONLY)')
                         .replace('player.drop(bottle, false)', 'player.drop(bottle, false, net.minecraft.util.Prediction.SERVER_ONLY)')
                         .replace('serverPlayer.swing(player.getUsedItemHand(), true)', 'serverPlayer.swing(player.getUsedItemHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, true)')
                 if (file.name == 'SpelunkeryItems.java') {
+                    // 26.3 furnaces read fuel from the item's cooking_fuel component
+                    source = source.replace('public static final RegistrySupplier<Item> EMBER = registerSimpleItem("ember");',
+                            'public static final RegistrySupplier<Item> EMBER = ITEMS.register("ember", () -> new Item(props("ember").component(net.minecraft.core.component.DataComponents.COOKING_FUEL, new net.minecraft.world.item.component.CookingFuel(new net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt.Constant(2400), net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat.fromKey(net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER)))));')
                     ['Axe', 'Shovel', 'Hoe'].each { tool ->
                         source = source.replace("import net.minecraft.world.item.${tool}Item;", '')
                         def pattern = ~/new ${tool}Item\((SpelunkeryEquipmentMaterials\.[A-Z_]+), ([0-9.]+F), (-[0-9.]+F), (props\("[^"]+"\))\)/
@@ -38,7 +44,7 @@ def replaceRequired = { String text, String before, String after ->
                             .replace('performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state)', 'performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source)')
                             .replace('(GiantMushroomFeature) SpelunkeryFeatures.GIANT_BLUE_MUSHROOM.get()', 'new GiantMushroomFeature(SpelunkeryBlocks.BLUE_MUSHROOM_BLOCK, GiantMushroomFeature.CapShape.BLUE)')
                 }
-                def simpleFeatures = ['CrystalSpikesFeature', 'ScorchedDripstoneFeature', 'FungalOvergrowthFeature']
+                def simpleFeatures = ['CrystalSpikesFeature', 'ScorchedDripstoneFeature', 'FungalOvergrowthFeature', 'MinerCampFeature', 'MycologistHutFeature', 'CollapsedSmelterFeature', 'FloodedRuinFeature', 'ProspectorShaftFeature']
                 def featureName = file.name - '.java'
                 if (featureName in simpleFeatures || featureName in ['GiantMushroomFeature', 'BlobReplaceFeature']) {
                     source = source.replace('import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;', '')

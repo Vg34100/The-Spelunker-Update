@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "key": {
+    "#": "spelunkery:pewter_ingot"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 2,
+    "id": "spelunkery:pewter_plate"
+  }
+}

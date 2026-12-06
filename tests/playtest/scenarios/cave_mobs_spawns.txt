@@ -1,0 +1,46 @@
+world normal 12345
+wait 200
+run time set noon
+run gamerule doDaylightCycle false
+run effect give @s minecraft:night_vision infinite 0 true
+run gamemode creative
+run effect give @s minecraft:invisibility infinite 0 true
+run effect give @s minecraft:resistance infinite 4 true
+hud off
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:magma_vaults
+wait 900
+run execute if entity @e[type=spelunkery:cinder_beetle,distance=..96] run say FOUND_cinder_beetle
+run execute at @e[type=spelunkery:cinder_beetle,limit=1,sort=nearest] run tp @s ~2.5 ~1.2 ~2.5 135 25
+wait 40
+screenshot 01_wild_beetle
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:crystal_caverns
+wait 900
+run execute if entity @e[type=spelunkery:prism_crab,distance=..96] run say FOUND_prism_crab
+run execute at @e[type=spelunkery:prism_crab,limit=1,sort=nearest] run tp @s ~2 ~1.2 ~2 135 25
+wait 40
+screenshot 02_wild_crab
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:fungal_grottos
+wait 900
+run execute if entity @e[type=spelunkery:glowcap_snail,distance=..96] run say FOUND_glowcap_snail
+run execute if entity @e[type=spelunkery:lumen_moth,distance=..96] run say FOUND_lumen_moth
+run execute at @e[type=spelunkery:glowcap_snail,limit=1,sort=nearest] run tp @s ~2 ~1 ~2 135 25
+wait 40
+screenshot 03_wild_snail
+run execute at @e[type=spelunkery:lumen_moth,limit=1,sort=nearest] run tp @s ~2 ~0.5 ~2 135 10
+wait 20
+screenshot 04_wild_moth
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:marble_caves
+wait 900
+run execute if entity @e[type=spelunkery:cave_olm,distance=..96] run say FOUND_cave_olm
+run execute if entity @e[type=spelunkery:gloomcrawler,distance=..96] run say FOUND_gloomcrawler
+run execute if entity @e[type=spelunkery:lost_miner,distance=..96] run say FOUND_lost_miner
+run execute at @e[type=spelunkery:cave_olm,limit=1,sort=nearest] run tp @s ~2 ~1 ~2 135 35
+wait 40
+screenshot 05_wild_olm
+run execute at @e[type=spelunkery:gloomcrawler,limit=1,sort=nearest] run tp @s ~2 ~1.5 ~2 135 35
+wait 20
+screenshot 06_wild_crawler
+run execute at @e[type=spelunkery:lost_miner,limit=1,sort=nearest] run tp @s ~2.5 ~1.5 ~2.5 135 15
+wait 20
+screenshot 07_wild_miner
+quit

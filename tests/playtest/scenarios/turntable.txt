@@ -1,0 +1,428 @@
+world flat
+wait 100
+run time set noon
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run gamemode spectator
+hud off
+run fill -4 -61 -4 4 -61 4 minecraft:smooth_stone
+run summon spelunkery:glowcap_snail 0.5 -60 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Variant:0}
+run fill 12 -61 -4 20 -61 4 minecraft:smooth_stone
+run summon spelunkery:glowcap_snail 16.5 -60 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Variant:1}
+run fill 28 -61 -4 36 -61 4 minecraft:smooth_stone
+run summon spelunkery:glowcap_snail 32.5 -60 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Variant:2}
+run fill 44 -61 -4 52 -61 4 minecraft:smooth_stone
+run summon spelunkery:glowcap_snail 48.5 -60 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f],Variant:3}
+run fill 60 -61 -4 68 -61 4 minecraft:smooth_stone
+run summon spelunkery:cinder_beetle 64.5 -60 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f]}
+run fill 76 -61 -4 84 -61 4 minecraft:smooth_stone
+run summon spelunkery:prism_crab 80.5 -60 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f]}
+run fill 92 -61 -4 100 -61 4 minecraft:smooth_stone
+run summon spelunkery:cave_olm 96.5 -60 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f]}
+run fill 108 -61 -4 116 -61 4 minecraft:smooth_stone
+run summon spelunkery:lumen_moth 112.5 -59.4 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f]}
+run fill 124 -61 -4 132 -61 4 minecraft:smooth_stone
+run summon spelunkery:gloomcrawler 128.5 -60 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f]}
+run fill 140 -61 -4 148 -61 4 minecraft:smooth_stone
+run summon spelunkery:lost_miner 144.5 -60 0.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[0f,0f]}
+run tp @s 0.5 -57.919999999999995 -2.6 0 30
+wait 30
+run tp @s 0.500 -60.920 1.600 -180.0 22.2
+wait 4
+screenshot snail_classic_00
+run tp @s 1.050 -60.920 1.453 150.0 22.2
+wait 4
+screenshot snail_classic_01
+run tp @s 1.453 -60.920 1.050 120.0 22.2
+wait 4
+screenshot snail_classic_02
+run tp @s 1.600 -60.920 0.500 90.0 22.2
+wait 4
+screenshot snail_classic_03
+run tp @s 1.453 -60.920 -0.050 60.0 22.2
+wait 4
+screenshot snail_classic_04
+run tp @s 1.050 -60.920 -0.453 30.0 22.2
+wait 4
+screenshot snail_classic_05
+run tp @s 0.500 -60.920 -0.600 0.0 22.2
+wait 4
+screenshot snail_classic_06
+run tp @s -0.050 -60.920 -0.453 -30.0 22.2
+wait 4
+screenshot snail_classic_07
+run tp @s -0.453 -60.920 -0.050 -60.0 22.2
+wait 4
+screenshot snail_classic_08
+run tp @s -0.600 -60.920 0.500 -90.0 22.2
+wait 4
+screenshot snail_classic_09
+run tp @s -0.453 -60.920 1.050 -120.0 22.2
+wait 4
+screenshot snail_classic_10
+run tp @s -0.050 -60.920 1.453 -150.0 22.2
+wait 4
+screenshot snail_classic_11
+run tp @s 16.5 -58.0 -2.5 0 30
+wait 30
+run tp @s 16.500 -61.000 1.500 -180.0 21.8
+wait 4
+screenshot snail_tidy_00
+run tp @s 17.000 -61.000 1.366 150.0 21.8
+wait 4
+screenshot snail_tidy_01
+run tp @s 17.366 -61.000 1.000 120.0 21.8
+wait 4
+screenshot snail_tidy_02
+run tp @s 17.500 -61.000 0.500 90.0 21.8
+wait 4
+screenshot snail_tidy_03
+run tp @s 17.366 -61.000 0.000 60.0 21.8
+wait 4
+screenshot snail_tidy_04
+run tp @s 17.000 -61.000 -0.366 30.0 21.8
+wait 4
+screenshot snail_tidy_05
+run tp @s 16.500 -61.000 -0.500 -0.0 21.8
+wait 4
+screenshot snail_tidy_06
+run tp @s 16.000 -61.000 -0.366 -30.0 21.8
+wait 4
+screenshot snail_tidy_07
+run tp @s 15.634 -61.000 -0.000 -60.0 21.8
+wait 4
+screenshot snail_tidy_08
+run tp @s 15.500 -61.000 0.500 -90.0 21.8
+wait 4
+screenshot snail_tidy_09
+run tp @s 15.634 -61.000 1.000 -120.0 21.8
+wait 4
+screenshot snail_tidy_10
+run tp @s 16.000 -61.000 1.366 -150.0 21.8
+wait 4
+screenshot snail_tidy_11
+run tp @s 32.5 -57.92 -2.6 0 30
+wait 30
+run tp @s 32.500 -60.920 1.600 -180.0 20.0
+wait 4
+screenshot snail_coiled_00
+run tp @s 33.050 -60.920 1.453 150.0 20.0
+wait 4
+screenshot snail_coiled_01
+run tp @s 33.453 -60.920 1.050 120.0 20.0
+wait 4
+screenshot snail_coiled_02
+run tp @s 33.600 -60.920 0.500 90.0 20.0
+wait 4
+screenshot snail_coiled_03
+run tp @s 33.453 -60.920 -0.050 60.0 20.0
+wait 4
+screenshot snail_coiled_04
+run tp @s 33.050 -60.920 -0.453 30.0 20.0
+wait 4
+screenshot snail_coiled_05
+run tp @s 32.500 -60.920 -0.600 -0.0 20.0
+wait 4
+screenshot snail_coiled_06
+run tp @s 31.950 -60.920 -0.453 -30.0 20.0
+wait 4
+screenshot snail_coiled_07
+run tp @s 31.547 -60.920 -0.050 -60.0 20.0
+wait 4
+screenshot snail_coiled_08
+run tp @s 31.400 -60.920 0.500 -90.0 20.0
+wait 4
+screenshot snail_coiled_09
+run tp @s 31.547 -60.920 1.050 -120.0 20.0
+wait 4
+screenshot snail_coiled_10
+run tp @s 31.950 -60.920 1.453 -150.0 20.0
+wait 4
+screenshot snail_coiled_11
+run time set midnight
+wait 4
+screenshot snail_coiled_night
+run time set noon
+run tp @s 48.5 -58.12 -2.3 0 30
+wait 30
+run tp @s 48.500 -61.120 1.300 -180.0 23.6
+wait 4
+screenshot snail_pebble_00
+run tp @s 48.900 -61.120 1.193 150.0 23.6
+wait 4
+screenshot snail_pebble_01
+run tp @s 49.193 -61.120 0.900 120.0 23.6
+wait 4
+screenshot snail_pebble_02
+run tp @s 49.300 -61.120 0.500 90.0 23.6
+wait 4
+screenshot snail_pebble_03
+run tp @s 49.193 -61.120 0.100 60.0 23.6
+wait 4
+screenshot snail_pebble_04
+run tp @s 48.900 -61.120 -0.193 30.0 23.6
+wait 4
+screenshot snail_pebble_05
+run tp @s 48.500 -61.120 -0.300 -0.0 23.6
+wait 4
+screenshot snail_pebble_06
+run tp @s 48.100 -61.120 -0.193 -30.0 23.6
+wait 4
+screenshot snail_pebble_07
+run tp @s 47.807 -61.120 0.100 -60.0 23.6
+wait 4
+screenshot snail_pebble_08
+run tp @s 47.700 -61.120 0.500 -90.0 23.6
+wait 4
+screenshot snail_pebble_09
+run tp @s 47.807 -61.120 0.900 -120.0 23.6
+wait 4
+screenshot snail_pebble_10
+run tp @s 48.100 -61.120 1.193 -150.0 23.6
+wait 4
+screenshot snail_pebble_11
+run tp @s 64.5 -57.769999999999996 -3.0 0 30
+wait 30
+run tp @s 64.500 -60.770 2.000 -180.0 21.8
+wait 4
+screenshot cinder_beetle_00
+run tp @s 65.250 -60.770 1.799 150.0 21.8
+wait 4
+screenshot cinder_beetle_01
+run tp @s 65.799 -60.770 1.250 120.0 21.8
+wait 4
+screenshot cinder_beetle_02
+run tp @s 66.000 -60.770 0.500 90.0 21.8
+wait 4
+screenshot cinder_beetle_03
+run tp @s 65.799 -60.770 -0.250 60.0 21.8
+wait 4
+screenshot cinder_beetle_04
+run tp @s 65.250 -60.770 -0.799 30.0 21.8
+wait 4
+screenshot cinder_beetle_05
+run tp @s 64.500 -60.770 -1.000 -0.0 21.8
+wait 4
+screenshot cinder_beetle_06
+run tp @s 63.750 -60.770 -0.799 -30.0 21.8
+wait 4
+screenshot cinder_beetle_07
+run tp @s 63.201 -60.770 -0.250 -60.0 21.8
+wait 4
+screenshot cinder_beetle_08
+run tp @s 63.000 -60.770 0.500 -90.0 21.8
+wait 4
+screenshot cinder_beetle_09
+run tp @s 63.201 -60.770 1.250 -120.0 21.8
+wait 4
+screenshot cinder_beetle_10
+run tp @s 63.750 -60.770 1.799 -150.0 21.8
+wait 4
+screenshot cinder_beetle_11
+run time set midnight
+wait 4
+screenshot cinder_beetle_night
+run time set noon
+run tp @s 80.5 -57.87 -2.8 0 30
+wait 30
+run tp @s 80.500 -60.870 1.800 -180.0 21.0
+wait 4
+screenshot prism_crab_00
+run tp @s 81.150 -60.870 1.626 150.0 21.0
+wait 4
+screenshot prism_crab_01
+run tp @s 81.626 -60.870 1.150 120.0 21.0
+wait 4
+screenshot prism_crab_02
+run tp @s 81.800 -60.870 0.500 90.0 21.0
+wait 4
+screenshot prism_crab_03
+run tp @s 81.626 -60.870 -0.150 60.0 21.0
+wait 4
+screenshot prism_crab_04
+run tp @s 81.150 -60.870 -0.626 30.0 21.0
+wait 4
+screenshot prism_crab_05
+run tp @s 80.500 -60.870 -0.800 -0.0 21.0
+wait 4
+screenshot prism_crab_06
+run tp @s 79.850 -60.870 -0.626 -30.0 21.0
+wait 4
+screenshot prism_crab_07
+run tp @s 79.374 -60.870 -0.150 -60.0 21.0
+wait 4
+screenshot prism_crab_08
+run tp @s 79.200 -60.870 0.500 -90.0 21.0
+wait 4
+screenshot prism_crab_09
+run tp @s 79.374 -60.870 1.150 -120.0 21.0
+wait 4
+screenshot prism_crab_10
+run tp @s 79.850 -60.870 1.626 -150.0 21.0
+wait 4
+screenshot prism_crab_11
+run time set midnight
+wait 4
+screenshot prism_crab_night
+run time set noon
+run tp @s 96.5 -57.97 -2.7 0 30
+wait 30
+run tp @s 96.500 -60.970 1.700 -180.0 22.6
+wait 4
+screenshot cave_olm_00
+run tp @s 97.100 -60.970 1.539 150.0 22.6
+wait 4
+screenshot cave_olm_01
+run tp @s 97.539 -60.970 1.100 120.0 22.6
+wait 4
+screenshot cave_olm_02
+run tp @s 97.700 -60.970 0.500 90.0 22.6
+wait 4
+screenshot cave_olm_03
+run tp @s 97.539 -60.970 -0.100 60.0 22.6
+wait 4
+screenshot cave_olm_04
+run tp @s 97.100 -60.970 -0.539 30.0 22.6
+wait 4
+screenshot cave_olm_05
+run tp @s 96.500 -60.970 -0.700 -0.0 22.6
+wait 4
+screenshot cave_olm_06
+run tp @s 95.900 -60.970 -0.539 -30.0 22.6
+wait 4
+screenshot cave_olm_07
+run tp @s 95.461 -60.970 -0.100 -60.0 22.6
+wait 4
+screenshot cave_olm_08
+run tp @s 95.300 -60.970 0.500 -90.0 22.6
+wait 4
+screenshot cave_olm_09
+run tp @s 95.461 -60.970 1.100 -120.0 22.6
+wait 4
+screenshot cave_olm_10
+run tp @s 95.900 -60.970 1.539 -150.0 22.6
+wait 4
+screenshot cave_olm_11
+run tp @s 112.5 -57.31999999999999 -2.6 0 30
+wait 30
+run tp @s 112.500 -60.320 1.600 -180.0 17.7
+wait 4
+screenshot lumen_moth_00
+run tp @s 113.050 -60.320 1.453 150.0 17.7
+wait 4
+screenshot lumen_moth_01
+run tp @s 113.453 -60.320 1.050 120.0 17.7
+wait 4
+screenshot lumen_moth_02
+run tp @s 113.600 -60.320 0.500 90.0 17.7
+wait 4
+screenshot lumen_moth_03
+run tp @s 113.453 -60.320 -0.050 60.0 17.7
+wait 4
+screenshot lumen_moth_04
+run tp @s 113.050 -60.320 -0.453 30.0 17.7
+wait 4
+screenshot lumen_moth_05
+run tp @s 112.500 -60.320 -0.600 -0.0 17.7
+wait 4
+screenshot lumen_moth_06
+run tp @s 111.950 -60.320 -0.453 -30.0 17.7
+wait 4
+screenshot lumen_moth_07
+run tp @s 111.547 -60.320 -0.050 -60.0 17.7
+wait 4
+screenshot lumen_moth_08
+run tp @s 111.400 -60.320 0.500 -90.0 17.7
+wait 4
+screenshot lumen_moth_09
+run tp @s 111.547 -60.320 1.050 -120.0 17.7
+wait 4
+screenshot lumen_moth_10
+run tp @s 111.950 -60.320 1.453 -150.0 17.7
+wait 4
+screenshot lumen_moth_11
+run time set midnight
+wait 4
+screenshot lumen_moth_night
+run time set noon
+run tp @s 128.5 -57.62 -3.5 0 30
+wait 30
+run tp @s 128.500 -60.620 2.500 -180.0 21.8
+wait 4
+screenshot gloomcrawler_00
+run tp @s 129.500 -60.620 2.232 150.0 21.8
+wait 4
+screenshot gloomcrawler_01
+run tp @s 130.232 -60.620 1.500 120.0 21.8
+wait 4
+screenshot gloomcrawler_02
+run tp @s 130.500 -60.620 0.500 90.0 21.8
+wait 4
+screenshot gloomcrawler_03
+run tp @s 130.232 -60.620 -0.500 60.0 21.8
+wait 4
+screenshot gloomcrawler_04
+run tp @s 129.500 -60.620 -1.232 30.0 21.8
+wait 4
+screenshot gloomcrawler_05
+run tp @s 128.500 -60.620 -1.500 -0.0 21.8
+wait 4
+screenshot gloomcrawler_06
+run tp @s 127.500 -60.620 -1.232 -30.0 21.8
+wait 4
+screenshot gloomcrawler_07
+run tp @s 126.768 -60.620 -0.500 -60.0 21.8
+wait 4
+screenshot gloomcrawler_08
+run tp @s 126.500 -60.620 0.500 -90.0 21.8
+wait 4
+screenshot gloomcrawler_09
+run tp @s 126.768 -60.620 1.500 -120.0 21.8
+wait 4
+screenshot gloomcrawler_10
+run tp @s 127.500 -60.620 2.232 -150.0 21.8
+wait 4
+screenshot gloomcrawler_11
+run time set midnight
+wait 4
+screenshot gloomcrawler_night
+run time set noon
+run tp @s 144.5 -57.32 -4.7 0 30
+wait 30
+run tp @s 144.500 -60.320 3.700 -180.0 5.4
+wait 4
+screenshot lost_miner_00
+run tp @s 146.100 -60.320 3.271 150.0 5.4
+wait 4
+screenshot lost_miner_01
+run tp @s 147.271 -60.320 2.100 120.0 5.4
+wait 4
+screenshot lost_miner_02
+run tp @s 147.700 -60.320 0.500 90.0 5.4
+wait 4
+screenshot lost_miner_03
+run tp @s 147.271 -60.320 -1.100 60.0 5.4
+wait 4
+screenshot lost_miner_04
+run tp @s 146.100 -60.320 -2.271 30.0 5.4
+wait 4
+screenshot lost_miner_05
+run tp @s 144.500 -60.320 -2.700 -0.0 5.4
+wait 4
+screenshot lost_miner_06
+run tp @s 142.900 -60.320 -2.271 -30.0 5.4
+wait 4
+screenshot lost_miner_07
+run tp @s 141.729 -60.320 -1.100 -60.0 5.4
+wait 4
+screenshot lost_miner_08
+run tp @s 141.300 -60.320 0.500 -90.0 5.4
+wait 4
+screenshot lost_miner_09
+run tp @s 141.729 -60.320 2.100 -120.0 5.4
+wait 4
+screenshot lost_miner_10
+run tp @s 142.900 -60.320 3.271 -150.0 5.4
+wait 4
+screenshot lost_miner_11
+quit

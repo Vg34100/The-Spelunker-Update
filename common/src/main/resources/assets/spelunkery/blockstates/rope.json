@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "coiled=false": {
+      "model": "spelunkery:block/rope"
+    },
+    "coiled=true": {
       "model": "spelunkery:block/rope"
     }
   }

@@ -1,4 +1,6 @@
 package net.vg.spelunkery.playtest;
+/* 26.x-only hooks (used by the 26.x art and worldgen scenarios) */
+//#if >=26.1
 
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.client.Minecraft;
@@ -41,3 +43,4 @@ public final class AdvHooks {
         }
     }
 }
+//#endif

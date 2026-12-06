@@ -1,0 +1,56 @@
+world flat
+wait 100
+run difficulty normal
+run time set noon
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run gamemode creative
+run effect give @s minecraft:resistance infinite 3 true
+run effect give @s minecraft:regeneration infinite 2 true
+run effect give @s minecraft:saturation infinite 0 true
+hud off
+run fill -10 -61 -10 10 -61 10 minecraft:smooth_stone
+run fill -10 -60 10 10 -57 10 minecraft:deepslate_bricks
+run fill -10 -60 -10 10 -57 -10 minecraft:deepslate_bricks
+run fill 10 -60 -10 10 -57 10 minecraft:deepslate_bricks
+run fill -10 -60 -10 -10 -57 10 minecraft:deepslate_bricks
+# --- glow mucus: dropped item, then a wall sign it is used on
+run summon minecraft:item 0.5 -59.9 2.5 {Item:{id:"spelunkery:glow_mucus",count:1},NoGravity:1b,PickupDelay:32767,Age:-32768}
+run tp @s 0.5 -60 1.2 0 50
+wait 20
+screenshot m01_item_dropped
+run time set midnight
+wait 5
+screenshot m02_item_dropped_night
+run time set noon
+run kill @e[type=minecraft:item]
+run setblock -1 -58 9 minecraft:oak_wall_sign[facing=north]{front_text:{messages:["","Plain","sign",""]}}
+run setblock 2 -58 9 minecraft:oak_wall_sign[facing=north]{front_text:{messages:["","Glow","Mucus",""]}}
+run clear @s
+run item replace entity @s weapon.mainhand with spelunkery:glow_mucus 16
+run tp @s 2.5 -60 7.5 0 0
+hud on
+wait 10
+server net.vg.spelunkery.playtest.MucusHooks#useOnSign 2 -58 9
+wait 10
+screenshot m03_applied_day
+run time set midnight
+run tp @s 0.5 -60 6 0 0
+wait 10
+screenshot m04_signs_night
+run time set noon
+run summon minecraft:glow_item_frame -0.5 -57 9.9 {Facing:2,Item:{id:"spelunkery:glow_mucus",count:1}}
+run summon minecraft:item_frame 3.5 -57 9.9 {Facing:2,Item:{id:"spelunkery:glow_mucus",count:1}}
+run tp @s 1.5 -60 6 0 -10
+hud off
+wait 10
+screenshot m05_frames_night
+chat clear
+hud on
+run recipe give @s spelunkery:glow_item_frame_from_glow_mucus
+wait 5
+screen inventory
+wait 10
+screenshot m06_inventory
+screen close
+quit

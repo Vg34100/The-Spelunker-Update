@@ -322,6 +322,7 @@ if (minecraftVersion in ['26.2', '26.3']) {
             'net.minecraft.world.level.block.state.properties.DripstoneThickness': 'net.minecraft.world.level.block.state.properties.SpeleothemThickness',
             'DripstoneThickness': 'SpeleothemThickness',
             'net.minecraft.advancements.CriteriaTriggers': 'net.minecraft.advancements.triggers.CriteriaTriggers',
+            'net.minecraft.world.entity.animal.Bucketable': 'net.minecraft.world.entity.Bucketable',
             'foundry.getBlockPos().getCenter()': 'net.minecraft.world.phys.Vec3.atCenterOf(foundry.getBlockPos())',
             'livingAttacker.knockback(BASH_STRENGTH, xKnockback, zKnockback);': 'livingAttacker.knockback(BASH_STRENGTH, xKnockback, zKnockback, blocker.damageSources().mobAttack(blocker), 0.0F);'
     ]
@@ -408,6 +409,8 @@ dependencies {
         modCompileOnly "mezz.jei:jei-${minecraftVersion}-common-api:${matrixValue('jei_version')}"
         modCompileOnly "mezz.jei:jei-${minecraftVersion}-forge-api:${matrixValue('jei_version')}"
         if (providers.gradleProperty('dev_integrations').getOrElse('true').toBoolean()) modLocalRuntime("mezz.jei:jei-${minecraftVersion}-forge:${matrixValue('jei_version')}") { transitive = false }
+        // JEI 15 on Forge needs its config library at dev runtime too (Fabric gets it above)
+        if (providers.gradleProperty('dev_integrations').getOrElse('true').toBoolean()) modLocalRuntime("net.mezzdev.config:mezz_config-${minecraftVersion}-forge:${matrixValue('jei_config_version')}") { transitive = false }
     } else {
         neoForge "net.neoforged:neoforge:${matrixValue('neoforge_version')}"
         implementation "dev.architectury:architectury-neoforge:${matrixValue('architectury_api_version')}"
@@ -471,11 +474,15 @@ processResources {
     } else {
         inputs.property 'neoforge_version', matrixValue('neoforge_version')
         if (is263) inputs.property 'fml_language_version', matrixValue('fml_loader_version').tokenize('.')[0]
+        // Architectury 20 on NeoForge 26.1/26.1.1 needs the early-NeoForge event rename fix (see EarlyNeoForgeArchitecturyCompatPlugin)
+        def earlyNeoForge = minecraftVersion in ['26.1', '26.1.1']
+        if (!earlyNeoForge) exclude('spelunkery-neoforge-compat.mixins.json')
         filesMatching('META-INF/neoforge.mods.toml') {
             expand version: project.version,
                     minecraft_version: minecraftVersion,
                     neoforge_version: matrixValue('neoforge_version'),
                     architectury_api_version: matrixValue('architectury_api_version')
+            if (!earlyNeoForge) filter { line -> line.contains('# early-neoforge-compat') ? '' : line }
             if (minecraftVersion in ['26.2', '26.3']) {
                 filter { line ->
                     def adjusted = line.replace('logoFile =', 'iconFile =')

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:item_frame",
+    "spelunkery:glow_mucus"
+  ],
+  "result": {
+    "id": "minecraft:glow_item_frame",
+    "count": 1
+  }
+}

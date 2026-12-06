@@ -52,7 +52,7 @@ public final class TorchLauncherItem extends Item {
             // start the trail a little ahead of the eyes so it does not fill the first-person view
             spawnTrail(serverLevel, start.add(player.getLookAngle().scale(1.5D)), hitResult.getLocation());
         }
-        level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 0.8F, 1.15F);
+        level.playSound(null, player.blockPosition(), net.vg.spelunkery.registry.SpelunkerySounds.TORCH_LAUNCHER_SHOOT.get(), SoundSource.PLAYERS, 0.9F, 0.9F + level.getRandom().nextFloat() * 0.2F);
 
         if (tryPlaceTorch(level, player, launcher, anchorPos.relative(hitDirection), hitDirection)
                 || tryPlaceTorch(level, player, launcher, anchorPos.above(), Direction.UP)) {

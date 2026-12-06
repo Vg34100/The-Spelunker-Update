@@ -1,0 +1,18 @@
+world flat
+wait 100
+run time set noon
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run gamemode creative
+run difficulty normal
+hud off
+run fill -6 -61 -6 6 -61 8 minecraft:deepslate
+run fill -6 -56 -6 6 -56 8 minecraft:sea_lantern
+run fill -6 -60 8 6 -57 8 minecraft:deepslate_bricks
+run summon minecraft:zombie -0.5 -60 4.5 {Rotation:[180f,0f],NoAI:1b}
+run summon spelunkery:lost_miner 1.5 -60 4.5 {Rotation:[180f,0f],NoAI:1b}
+run summon minecraft:zombie 3.5 -60 4.5 {Rotation:[180f,0f],NoAI:1b}
+run tp @s 1.5 -58.6 0.5 0 8
+wait 40
+screenshot 01_miner_vs_zombies
+quit

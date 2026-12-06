@@ -32,8 +32,8 @@
       "minecraft:lake_lava_surface"
     ],
     [
-      "spelunkery:crystal_cavern_topaz_geode",
-      "minecraft:large_dripstone"
+      "minecraft:large_dripstone",
+      "spelunkery:marble_caves_sapphire_geode"
     ],
     [
       "minecraft:monster_room",
@@ -68,8 +68,6 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper_large",
       "spelunkery:crystal_cavern_marble",
-      "spelunkery:crystal_cavern_ruby_pocket",
-      "spelunkery:crystal_cavern_sapphire_pocket",
       "minecraft:underwater_magma",
       "minecraft:disk_sand",
       "minecraft:disk_clay",
@@ -90,7 +88,10 @@
       "minecraft:red_mushroom_normal"
     ],
     [
-      "minecraft:freeze_top_layer"
+      "minecraft:freeze_top_layer",
+      "spelunkery:miner_camp",
+      "spelunkery:flooded_ruin",
+      "spelunkery:prospector_shaft"
     ]
   ],
   "has_precipitation": true,
@@ -149,6 +150,18 @@
         "maxCount": 1,
         "minCount": 1,
         "weight": 4
+      },
+      {
+        "type": "spelunkery:gloomcrawler",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "spelunkery:lost_miner",
+        "weight": 30,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "underground_water_creature": [
@@ -157,6 +170,12 @@
         "maxCount": 6,
         "minCount": 4,
         "weight": 8
+      },
+      {
+        "type": "spelunkery:cave_olm",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "water_ambient": [],

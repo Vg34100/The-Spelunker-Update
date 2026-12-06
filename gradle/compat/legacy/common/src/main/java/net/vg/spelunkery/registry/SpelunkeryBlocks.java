@@ -1,5 +1,10 @@
 package net.vg.spelunkery.registry;
 
+import net.vg.spelunkery.block.BuddingGemBlock;
+import net.vg.spelunkery.block.PewterDecorBlock;
+import net.minecraft.world.level.block.AmethystClusterBlock;
+import net.minecraft.world.level.material.PushReaction;
+
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
@@ -169,6 +174,224 @@ public final class SpelunkeryBlocks {
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.AMETHYST)
                     .lightLevel(state -> 5))
+    );
+
+    // Geode gems: budding blocks grow buds into clusters, like amethyst.
+    public static final RegistrySupplier<Block> SMALL_RUBY_BUD = registerBlock(
+            "small_ruby_bud",
+            () -> new AmethystClusterBlock(3, 4, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.SMALL_AMETHYST_BUD)
+                    .strength(1.5F)
+                    .lightLevel(state -> 1)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+    public static final RegistrySupplier<Block> MEDIUM_RUBY_BUD = registerBlock(
+            "medium_ruby_bud",
+            () -> new AmethystClusterBlock(4, 3, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.MEDIUM_AMETHYST_BUD)
+                    .strength(1.5F)
+                    .lightLevel(state -> 2)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+    public static final RegistrySupplier<Block> LARGE_RUBY_BUD = registerBlock(
+            "large_ruby_bud",
+            () -> new AmethystClusterBlock(5, 3, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.LARGE_AMETHYST_BUD)
+                    .strength(1.5F)
+                    .lightLevel(state -> 4)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+    public static final RegistrySupplier<Block> RUBY_CLUSTER = registerBlock(
+            "ruby_cluster",
+            () -> new AmethystClusterBlock(7, 3, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F)
+                    .lightLevel(state -> 5)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+    public static final RegistrySupplier<Block> BUDDING_RUBY = registerBlock(
+            "budding_ruby",
+            () -> new BuddingGemBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .randomTicks()
+                    .strength(1.5F)
+                    .sound(SoundType.AMETHYST)
+                    .requiresCorrectToolForDrops()
+                    .pushReaction(PushReaction.DESTROY),
+                    SMALL_RUBY_BUD, MEDIUM_RUBY_BUD, LARGE_RUBY_BUD, RUBY_CLUSTER)
+    );
+    public static final RegistrySupplier<Block> SMALL_SAPPHIRE_BUD = registerBlock(
+            "small_sapphire_bud",
+            () -> new AmethystClusterBlock(3, 4, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.SMALL_AMETHYST_BUD)
+                    .strength(1.5F)
+                    .lightLevel(state -> 1)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+    public static final RegistrySupplier<Block> MEDIUM_SAPPHIRE_BUD = registerBlock(
+            "medium_sapphire_bud",
+            () -> new AmethystClusterBlock(4, 3, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.MEDIUM_AMETHYST_BUD)
+                    .strength(1.5F)
+                    .lightLevel(state -> 2)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+    public static final RegistrySupplier<Block> LARGE_SAPPHIRE_BUD = registerBlock(
+            "large_sapphire_bud",
+            () -> new AmethystClusterBlock(5, 3, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.LARGE_AMETHYST_BUD)
+                    .strength(1.5F)
+                    .lightLevel(state -> 4)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+    public static final RegistrySupplier<Block> SAPPHIRE_CLUSTER = registerBlock(
+            "sapphire_cluster",
+            () -> new AmethystClusterBlock(7, 3, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F)
+                    .lightLevel(state -> 5)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+    public static final RegistrySupplier<Block> BUDDING_SAPPHIRE = registerBlock(
+            "budding_sapphire",
+            () -> new BuddingGemBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .randomTicks()
+                    .strength(1.5F)
+                    .sound(SoundType.AMETHYST)
+                    .requiresCorrectToolForDrops()
+                    .pushReaction(PushReaction.DESTROY),
+                    SMALL_SAPPHIRE_BUD, MEDIUM_SAPPHIRE_BUD, LARGE_SAPPHIRE_BUD, SAPPHIRE_CLUSTER)
+    );
+    public static final RegistrySupplier<Block> SMALL_TOPAZ_BUD = registerBlock(
+            "small_topaz_bud",
+            () -> new AmethystClusterBlock(3, 4, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.SMALL_AMETHYST_BUD)
+                    .strength(1.5F)
+                    .lightLevel(state -> 1)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+    public static final RegistrySupplier<Block> MEDIUM_TOPAZ_BUD = registerBlock(
+            "medium_topaz_bud",
+            () -> new AmethystClusterBlock(4, 3, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.MEDIUM_AMETHYST_BUD)
+                    .strength(1.5F)
+                    .lightLevel(state -> 2)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+    public static final RegistrySupplier<Block> LARGE_TOPAZ_BUD = registerBlock(
+            "large_topaz_bud",
+            () -> new AmethystClusterBlock(5, 3, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.LARGE_AMETHYST_BUD)
+                    .strength(1.5F)
+                    .lightLevel(state -> 4)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+    public static final RegistrySupplier<Block> TOPAZ_CLUSTER = registerBlock(
+            "topaz_cluster",
+            () -> new AmethystClusterBlock(7, 3, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .forceSolidOn()
+                    .noOcclusion()
+                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .strength(1.5F)
+                    .lightLevel(state -> 5)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+    public static final RegistrySupplier<Block> BUDDING_TOPAZ = registerBlock(
+            "budding_topaz",
+            () -> new BuddingGemBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .randomTicks()
+                    .strength(1.5F)
+                    .sound(SoundType.AMETHYST)
+                    .requiresCorrectToolForDrops()
+                    .pushReaction(PushReaction.DESTROY),
+                    SMALL_TOPAZ_BUD, MEDIUM_TOPAZ_BUD, LARGE_TOPAZ_BUD, TOPAZ_CLUSTER)
+    );
+
+    // Pewter (prototype): tin + a little copper, made into tableware.
+    public static final RegistrySupplier<Block> PEWTER_BLOCK = registerBlock(
+            "pewter_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(4.0F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL))
+    );
+    public static final RegistrySupplier<Block> PEWTER_PLATE = registerBlock(
+            "pewter_plate",
+            () -> new net.vg.spelunkery.block.PewterPlateBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(1.0F)
+                    .noOcclusion()
+                    .sound(SoundType.METAL))
+    );
+    public static final RegistrySupplier<Block> PEWTER_TANKARD = registerBlock(
+            "pewter_tankard",
+            () -> new PewterDecorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(1.0F)
+                    .noOcclusion()
+                    .sound(SoundType.METAL), PewterDecorBlock.TANKARD)
+    );
+    public static final RegistrySupplier<Block> PEWTER_GOBLET = registerBlock(
+            "pewter_goblet",
+            () -> new PewterDecorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(1.0F)
+                    .noOcclusion()
+                    .sound(SoundType.METAL), PewterDecorBlock.GOBLET)
+    );
+    public static final RegistrySupplier<Block> PEWTER_PITCHER = registerBlock(
+            "pewter_pitcher",
+            () -> new PewterDecorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(1.0F)
+                    .noOcclusion()
+                    .sound(SoundType.METAL), PewterDecorBlock.PITCHER)
+    );
+    public static final RegistrySupplier<Block> PEWTER_CANDLESTICK = registerBlock(
+            "pewter_candlestick",
+            () -> new PewterDecorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(1.0F)
+                    .noOcclusion()
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> 12), PewterDecorBlock.CANDLESTICK)
     );
 
     public static final RegistrySupplier<Block> GEM_POCKET = registerBlock(

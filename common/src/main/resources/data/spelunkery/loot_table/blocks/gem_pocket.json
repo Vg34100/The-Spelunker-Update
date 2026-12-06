@@ -52,14 +52,14 @@
         {
           "type": "minecraft:item",
           "name": "spelunkery:ruby",
-          "weight": 5,
+          "weight": 8,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2.0
               }
             },
             {
@@ -75,14 +75,14 @@
         {
           "type": "minecraft:item",
           "name": "spelunkery:sapphire",
-          "weight": 5,
+          "weight": 8,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2.0
               }
             },
             {
@@ -98,14 +98,14 @@
         {
           "type": "minecraft:item",
           "name": "spelunkery:topaz_shard",
-          "weight": 5,
+          "weight": 8,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2.0
               }
             },
             {
@@ -121,14 +121,14 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:amethyst_shard",
-          "weight": 5,
+          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1.0,
-                "max": 3.0
+                "max": 2.0
               }
             },
             {
@@ -148,11 +148,7 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 2.0
-              }
+              "count": 1.0
             },
             {
               "function": "minecraft:apply_bonus",
@@ -171,11 +167,7 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 2.0
-              }
+              "count": 1.0
             },
             {
               "function": "minecraft:apply_bonus",

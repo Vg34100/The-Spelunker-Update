@@ -32,8 +32,8 @@
       "minecraft:lake_lava_surface"
     ],
     [
-      "spelunkery:crystal_cavern_topaz_geode",
-      "spelunkery:crystal_spikes"
+      "spelunkery:crystal_spikes",
+      "spelunkery:crystal_caverns_topaz_geode"
     ],
     [
       "minecraft:monster_room",
@@ -89,7 +89,9 @@
       "minecraft:red_mushroom_normal"
     ],
     [
-      "minecraft:freeze_top_layer"
+      "minecraft:freeze_top_layer",
+      "spelunkery:miner_camp",
+      "spelunkery:prospector_shaft"
     ]
   ],
   "has_precipitation": true,
@@ -148,6 +150,18 @@
         "maxCount": 1,
         "minCount": 1,
         "weight": 4
+      },
+      {
+        "type": "spelunkery:gloomcrawler",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "spelunkery:lost_miner",
+        "weight": 30,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "underground_water_creature": [

@@ -1,0 +1,40 @@
+world flat
+wait 100
+run time set noon
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run gamemode creative
+run fill -8 -61 -8 8 -61 8 spelunkery:mycelium_mud
+run fill -8 -60 6 8 -56 6 spelunkery:mycelium_mud_bricks
+run setblock 3 -60 3 spelunkery:glowcap
+run setblock -3 -60 4 minecraft:brown_mushroom
+hud off
+run summon spelunkery:glowcap_snail 0.5 -60 1.5 {NoAI:1b,Rotation:[150f,0f]}
+run tp @s 0.5 -59.2 -1.8 -20 28
+wait 40
+screenshot 01_snail_day
+run time set midnight
+wait 20
+screenshot 02_snail_night
+run time set noon
+run tp @s 3.6 -59.4 1.5 90 22
+wait 20
+screenshot 03_side
+run kill @e[type=spelunkery:glowcap_snail]
+run summon spelunkery:glowcap_snail -2.5 -60 2.5
+run summon spelunkery:glowcap_snail 1.5 -60 3.5
+run summon spelunkery:glowcap_snail -0.5 -60 0.5
+run tp @s 0.5 -57.5 -4.5 0 35
+wait 20
+record 04_crawl 120 2
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:fungal_grottos
+run effect give @s minecraft:night_vision infinite 0 true
+wait 200
+run execute if entity @e[type=spelunkery:glowcap_snail,distance=..96]
+screenshot 05_grotto
+record 06_grotto 80 2 1
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:crystal_caverns
+wait 200
+screenshot 07_crystal
+record 08_crystal 80 2 1
+quit

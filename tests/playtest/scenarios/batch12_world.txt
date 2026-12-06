@@ -1,0 +1,32 @@
+# Gem geodes cut open, and the Bronze Compass in a generated world (every version)
+world normal 4242
+wait 160
+run gamerule advance_time false
+run gamerule doDaylightCycle false
+run time set noon
+run gamemode spectator
+hud off
+run effect give @s minecraft:night_vision infinite 0 true
+run fill 0 140 0 20 160 20 minecraft:stone
+run place feature spelunkery:ruby_pocket 10 150 10
+run fill 30 140 0 50 160 20 minecraft:stone
+run place feature spelunkery:sapphire_pocket 40 150 10
+run fill 60 140 0 80 160 20 minecraft:stone
+run place feature spelunkery:topaz_geode 70 150 10
+server net.vg.spelunkery.playtest.BatchHooks#cutGeode 0 140 0 20 160 20
+wait 40
+screenshot g01_ruby_geode
+server net.vg.spelunkery.playtest.BatchHooks#cutGeode 30 140 0 50 160 20
+wait 20
+screenshot g02_sapphire_geode
+server net.vg.spelunkery.playtest.BatchHooks#cutGeode 60 140 0 80 160 20
+wait 20
+screenshot g03_topaz_geode
+server net.vg.spelunkery.playtest.BatchHooks#compass
+run tp @s 0 -20 0
+wait 20
+server net.vg.spelunkery.playtest.BatchHooks#compass
+run tp @s 300 -30 300
+wait 40
+server net.vg.spelunkery.playtest.BatchHooks#compass
+quit

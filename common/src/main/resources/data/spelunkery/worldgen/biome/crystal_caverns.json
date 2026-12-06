@@ -13,11 +13,23 @@
         "offset": 2.0,
         "sound": "minecraft:ambient.cave",
         "tick_delay": 6000
+      },
+      "additions": {
+        "sound": "spelunkery:ambient.crystal_caverns.additions",
+        "tick_chance": 0.008
       }
     },
     "minecraft:visual/fog_color": "#90891e",
     "minecraft:visual/sky_color": "#718aff",
-    "minecraft:visual/water_fog_color": "#04040b"
+    "minecraft:visual/water_fog_color": "#04040b",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:end_rod"
+        },
+        "probability": 0.002
+      }
+    ]
   },
   "carvers": [
     "minecraft:cave",
@@ -35,8 +47,8 @@
       "minecraft:lake_lava_surface"
     ],
     [
-      "spelunkery:crystal_cavern_topaz_geode",
-      "spelunkery:crystal_spikes"
+      "spelunkery:crystal_spikes",
+      "spelunkery:crystal_caverns_topaz_geode"
     ],
     [
       "minecraft:monster_room",
@@ -92,7 +104,9 @@
       "minecraft:red_mushroom_normal"
     ],
     [
-      "minecraft:freeze_top_layer"
+      "minecraft:freeze_top_layer",
+      "spelunkery:miner_camp",
+      "spelunkery:prospector_shaft"
     ]
   ],
   "has_precipitation": true,
@@ -151,6 +165,18 @@
         "maxCount": 1,
         "minCount": 1,
         "weight": 4
+      },
+      {
+        "type": "spelunkery:gloomcrawler",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "spelunkery:lost_miner",
+        "weight": 30,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "underground_water_creature": [
