@@ -38,10 +38,10 @@ public class FloodedRuinFeature extends Feature<NoneFeatureConfiguration> {
         RandomSource random = context.random();
         BlockPos origin = context.origin();
         BlockPos floor = null;
-        for (int i = 0; i < 24 && floor == null; i++) {
+        for (int i = 0; i < 32 && floor == null; i++) {
             BlockPos column = i == 0 ? origin : origin.offset(random.nextInt(9) - 4, 0, random.nextInt(9) - 4);
             BlockPos candidate = findFloor(level, column, 64);
-            if (candidate != null && roomy(level, candidate, 4, 3, 1) && mostlyOpen(level, candidate, 5.5F, 4, 0.35F)) floor = candidate;
+            if (candidate != null && roomy(level, candidate, 4, 3, 1) && mostlyOpen(level, candidate, 5.5F, 4, 0.45F) && clearOfOthers(level, candidate, 12, 8, 10)) floor = candidate;
         }
         if (floor == null) return false;
         Direction along = randomHorizontal(random);

@@ -42,7 +42,7 @@ public class CollapsedSmelterFeature extends Feature<NoneFeatureConfiguration> {
         for (int i = 0; i < 24 && floor == null; i++) {
             BlockPos column = i == 0 ? origin : origin.offset(random.nextInt(9) - 4, 0, random.nextInt(9) - 4);
             BlockPos candidate = findFloor(level, column, 64);
-            if (candidate != null && roomy(level, candidate, 3, 3, 1) && mostlyOpen(level, candidate, 4.5F, 4, 0.5F)) floor = candidate;
+            if (candidate != null && roomy(level, candidate, 3, 3, 1) && mostlyOpen(level, candidate, 4.5F, 4, 0.5F) && clearOfOthers(level, candidate, 12, 6, 10)) floor = candidate;
         }
         if (floor == null) return false;
         Direction along = randomHorizontal(random);

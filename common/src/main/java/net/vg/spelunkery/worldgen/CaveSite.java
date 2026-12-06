@@ -200,5 +200,20 @@ final class CaveSite {
         }
         return rock <= total * maxRock;
     }
+
+    /**
+     * No other structure nearby: no chest, barrel, campfire or other block entity within r blocks, so two structures never
+     * build into each other (the later one would dig away the ground and leave the first one's furniture floating).
+     */
+    static boolean clearOfOthers(WorldGenLevel level, BlockPos floor, int r, int below, int above) {
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                for (int y = -below; y <= above; y++) {
+                    if (level.getBlockState(floor.offset(dx, y, dz)).hasBlockEntity()) return false;
+                }
+            }
+        }
+        return true;
+    }
 }
 

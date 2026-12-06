@@ -1,0 +1,10 @@
+# Marble Caves: where the flooded ruins generate (seed 4242)
+world normal 4242
+wait 160
+run gamemode spectator
+hud off
+run tp @s -40 0 -60
+wait 450
+server net.vg.spelunkery.playtest.BatchHooks#structs 160
+server net.vg.spelunkery.playtest.BatchHooks#biomes 600 16 -20
+quit

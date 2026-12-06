@@ -45,7 +45,8 @@ public class ProspectorShaftFeature extends Feature<NoneFeatureConfiguration> {
             BlockPos candidate = findFloor(level, column, 64);
             if (candidate == null || !roomy(level, candidate, 1, 3, 1)) continue;
             int top = groundLevel(level, candidate);
-            if (top - candidate.getY() >= MIN_DEPTH && dry(level, candidate, top)) {
+            if (top - candidate.getY() >= MIN_DEPTH && dry(level, candidate, top) && CaveSite.clearOfOthers(level, candidate, 10, 4, 8)
+                    && CaveSite.clearOfOthers(level, new BlockPos(candidate.getX(), top, candidate.getZ()), 10, 4, 8)) {
                 floor = candidate;
                 surface = top;
             }

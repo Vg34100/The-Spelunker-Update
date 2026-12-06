@@ -40,7 +40,7 @@ public class MycologistHutFeature extends Feature<NoneFeatureConfiguration> {
         for (int i = 0; i < 24 && floor == null; i++) {
             BlockPos column = i == 0 ? origin : origin.offset(random.nextInt(9) - 4, 0, random.nextInt(9) - 4);
             BlockPos candidate = findFloor(level, column, 64);
-            if (candidate != null && roomy(level, candidate, 3, 3, 2) && mostlyOpen(level, candidate, 6.0F, TOP + 2, 0.3F)) floor = candidate;
+            if (candidate != null && roomy(level, candidate, 3, 3, 2) && mostlyOpen(level, candidate, 6.0F, TOP + 2, 0.3F) && clearOfOthers(level, candidate, 12, 6, 12)) floor = candidate;
         }
         if (floor == null) return false;
         Direction front = randomHorizontal(random);

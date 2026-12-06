@@ -44,7 +44,7 @@ public class MinerCampFeature extends Feature<NoneFeatureConfiguration> {
             if (candidate == null) continue;
             Direction first = random.nextBoolean() ? Direction.EAST : Direction.SOUTH;
             for (Direction d : new Direction[] {first, first.getClockWise()}) {
-                if (roomy(level, candidate, d)) {
+                if (roomy(level, candidate, d) && CaveSite.clearOfOthers(level, candidate, 10, 6, 10)) {
                     floor = candidate;
                     along = d;
                     break;
