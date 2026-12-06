@@ -38,10 +38,10 @@ public class FloodedRuinFeature extends Feature<NoneFeatureConfiguration> {
         RandomSource random = context.random();
         BlockPos origin = context.origin();
         BlockPos floor = null;
-        for (int i = 0; i < 20 && floor == null; i++) {
+        for (int i = 0; i < 24 && floor == null; i++) {
             BlockPos column = i == 0 ? origin : origin.offset(random.nextInt(9) - 4, 0, random.nextInt(9) - 4);
             BlockPos candidate = findFloor(level, column, 64);
-            if (candidate != null && roomy(level, candidate, 4, 3, 1)) floor = candidate;
+            if (candidate != null && roomy(level, candidate, 4, 3, 1) && mostlyOpen(level, candidate, 5.5F, 4, 0.35F)) floor = candidate;
         }
         if (floor == null) return false;
         Direction along = randomHorizontal(random);
@@ -52,13 +52,10 @@ public class FloodedRuinFeature extends Feature<NoneFeatureConfiguration> {
         BlockState bricks = SpelunkeryBlocks.MARBLE_BRICKS.get().defaultBlockState();
         BlockState marble = SpelunkeryBlocks.MARBLE.get().defaultBlockState();
 
-        // clear the site above the court
-        for (int a = -POOL - 2; a <= POOL + 2; a++) {
-            for (int b = -POOL - 2; b <= POOL + 2; b++) {
-                BlockPos column = at(floor, along, a, side, b);
-                for (int y = 0; y <= 6; y++) dig(level, column.above(y));
-            }
-        }
+        // make room the natural way: an uneven dome cleared over the court and a mound of the local ground under it
+        BlockState earth = groundNear(level, floor, 6);
+        clearDome(level, floor, random, 7.5F, 7);
+        foundation(level, floor, 6.5F, 3, earth);
         // the sunken court: a basin of marble with a checked tile floor, then flooded
         for (int a = -POOL - 1; a <= POOL + 1; a++) {
             for (int b = -POOL - 1; b <= POOL + 1; b++) {
@@ -77,6 +74,7 @@ public class FloodedRuinFeature extends Feature<NoneFeatureConfiguration> {
         for (int a = -POOL - 2; a <= POOL + 2; a++) {
             for (int b = -POOL - 2; b <= POOL + 2; b++) {
                 if (Math.abs(a) <= POOL + 1 && Math.abs(b) <= POOL + 1) continue;
+                if (a * a + b * b > (POOL + 2) * (POOL + 2) + 2) continue;
                 BlockPos ground = at(floor, along, a, side, b).below();
                 if (random.nextInt(3) != 0) set(level, ground, random.nextInt(4) == 0 ? marble : tiles);
             }

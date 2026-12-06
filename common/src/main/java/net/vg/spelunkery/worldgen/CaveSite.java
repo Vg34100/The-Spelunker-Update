@@ -104,4 +104,101 @@ final class CaveSite {
     static Direction randomHorizontal(RandomSource random) {
         return Direction.from2DDataValue(random.nextInt(4));
     }
+
+    /** Twelve radius multipliers round the circle, so a cleared outline wobbles like a real cave instead of a circle. */
+    private static float[] wobble(RandomSource random) {
+        float[] w = new float[12];
+        for (int i = 0; i < w.length; i++) w[i] = 0.8F + random.nextFloat() * 0.4F;
+        return w;
+    }
+
+    private static double edge(float[] w, int dx, int dz) {
+        double t = (Math.atan2(dz, dx) / (2 * Math.PI) + 1.0) % 1.0 * w.length;
+        int i = (int) t;
+        double f = t - i;
+        return w[i % w.length] * (1 - f) + w[(i + 1) % w.length] * f;
+    }
+
+    /**
+     * Clears an uneven dome of cave around the site: tallest in the middle, falling away to a wobbly edge, so the space
+     * blends into the cave. Only rock in the way is dug; fluids, block entities and anything outside the dome are left.
+     */
+    static void clearDome(WorldGenLevel level, BlockPos floor, RandomSource random, float radius, int height) {
+        float[] w = wobble(random);
+        int r = (int) Math.ceil(radius * 1.2F);
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                double d = Math.sqrt(dx * dx + dz * dz) / (radius * edge(w, dx, dz));
+                if (d > 1) continue;
+                int h = (int) Math.round(height * Math.sqrt(1 - d * d)) + random.nextInt(2);
+                for (int y = 0; y < h; y++) dig(level, floor.offset(dx, y, dz));
+            }
+        }
+    }
+
+    /**
+     * Fills the gaps under the structure down to the ground with the local ground block, and around it a skirt that steps
+     * down one block per block out, so the structure sits on a natural mound instead of stilts or a hole.
+     */
+    static void foundation(WorldGenLevel level, BlockPos floor, float radius, int skirt, BlockState ground) {
+        foundation(level, floor, radius, skirt, ground, ground);
+    }
+
+    /** As above, with a different block (grass, say) for the top of each filled column. */
+    static void foundation(WorldGenLevel level, BlockPos floor, float radius, int skirt, BlockState ground, BlockState top) {
+        int r = (int) Math.ceil(radius) + skirt;
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                double d = Math.sqrt(dx * dx + dz * dz);
+                if (d > radius + skirt) continue;
+                int start = d <= radius ? -1 : -1 - (int) Math.ceil(d - radius);
+                for (int y = start; y > start - 10; y--) {
+                    BlockPos p = floor.offset(dx, y, dz);
+                    if (solid(level, p) || fluid(level, p) || level.getBlockState(p).hasBlockEntity()) break;
+                    set(level, p, y == start && level.getBlockState(p.above()).isAir() ? top : ground);
+                }
+            }
+        }
+    }
+
+    /** The most common natural ground block under the site, to build foundations from. */
+    static BlockState groundNear(WorldGenLevel level, BlockPos floor, int r) {
+        java.util.Map<BlockState, Integer> counts = new java.util.HashMap<>();
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                for (int y = -1; y >= -3; y--) {
+                    BlockPos p = floor.offset(dx, y, dz);
+                    BlockState state = level.getBlockState(p);
+                    if (state.isAir() || !solid(level, p)) continue;
+                    if (state.isCollisionShapeFullBlock(level, p) && !state.hasBlockEntity()) counts.merge(state, 1, Integer::sum);
+                    break;
+                }
+            }
+        }
+        BlockState best = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        int most = 0;
+        for (java.util.Map.Entry<BlockState, Integer> e : counts.entrySet()) {
+            if (e.getValue() > most) { most = e.getValue(); best = e.getKey(); }
+        }
+        return best;
+    }
+
+    /** At most this share of the dome is rock, so the structure goes where the cave is already open. */
+    static boolean mostlyOpen(WorldGenLevel level, BlockPos floor, float radius, int height, float maxRock) {
+        int rock = 0, total = 0;
+        int r = (int) Math.ceil(radius);
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                double d = Math.sqrt(dx * dx + dz * dz) / radius;
+                if (d > 1) continue;
+                int h = (int) Math.round(height * Math.sqrt(1 - d * d));
+                for (int y = 0; y < h; y++) {
+                    total++;
+                    if (!clearable(level, floor.offset(dx, y, dz))) rock++;
+                }
+            }
+        }
+        return rock <= total * maxRock;
+    }
 }
+

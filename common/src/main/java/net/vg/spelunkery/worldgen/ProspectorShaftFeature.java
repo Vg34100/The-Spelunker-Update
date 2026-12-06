@@ -101,6 +101,7 @@ public class ProspectorShaftFeature extends Feature<NoneFeatureConfiguration> {
         set(level, at(floor, along, -1, side, 1), Blocks.BARREL.defaultBlockState());
         set(level, at(floor, along, -1, side, 1).above(), SpelunkeryBlocks.BRONZE_LANTERN.get().defaultBlockState());
 
+        BlockState turf = level.getBlockState(mouth.below()).hasBlockEntity() || !level.getBlockState(mouth.below()).isCollisionShapeFullBlock(level, mouth.below()) ? Blocks.GRASS_BLOCK.defaultBlockState() : level.getBlockState(mouth.below());
         // on the surface: clear trees and plants, lay a stone collar round the mouth
         for (int a = -3; a <= 7; a++) {
             for (int b = -3; b <= 3; b++) {
@@ -113,6 +114,13 @@ public class ProspectorShaftFeature extends Feature<NoneFeatureConfiguration> {
                 }
             }
         }
+        // level the spot the natural way: a shallow uneven bowl cut into any slope, a mound of the local ground under any dip
+        BlockPos shed = at(mouth, along, 5, side, 0);
+        BlockState earth = groundNear(level, mouth, 4);
+        clearDome(level, mouth, random, 4.5F, 4);
+        clearDome(level, shed, random, 3.0F, 4);
+        foundation(level, mouth, 3.5F, 3, earth, turf);
+        foundation(level, shed, 2.0F, 3, earth, turf);
         for (int a = -3; a <= 3; a++) {
             for (int b = -3; b <= 3; b++) {
                 if (Math.abs(a) <= 1 && Math.abs(b) <= 1) continue;
@@ -157,7 +165,6 @@ public class ProspectorShaftFeature extends Feature<NoneFeatureConfiguration> {
         // a lean-to beside it: posts, a slab roof, a barrel of supplies, a crafting table and a pile of ore
         for (int a = 4; a <= 6; a++) {
             for (int b = -1; b <= 1; b++) {
-                fillDown(level, at(mouth, along, a, side, b).below(), Blocks.COBBLESTONE.defaultBlockState());
                 if (b == -1 || a == 4 || a == 6) {
                     if (Math.abs(b) == 1 && (a == 4 || a == 6)) {
                         set(level, at(mouth, along, a, side, b), Blocks.SPRUCE_FENCE.defaultBlockState());

@@ -37,24 +37,19 @@ public class MycologistHutFeature extends Feature<NoneFeatureConfiguration> {
         RandomSource random = context.random();
         BlockPos origin = context.origin();
         BlockPos floor = null;
-        for (int i = 0; i < 20 && floor == null; i++) {
+        for (int i = 0; i < 24 && floor == null; i++) {
             BlockPos column = i == 0 ? origin : origin.offset(random.nextInt(9) - 4, 0, random.nextInt(9) - 4);
             BlockPos candidate = findFloor(level, column, 64);
-            if (candidate != null && roomy(level, candidate, 3, 3, 2)) floor = candidate;
+            if (candidate != null && roomy(level, candidate, 3, 3, 2) && mostlyOpen(level, candidate, 6.0F, TOP + 2, 0.3F)) floor = candidate;
         }
         if (floor == null) return false;
         Direction front = randomHorizontal(random);
         Direction side = front.getClockWise();
 
-        // clear the site up to the top of the cap and give it a mud floor
-        for (int a = -5; a <= 5; a++) {
-            for (int b = -5; b <= 5; b++) {
-                BlockPos column = at(floor, front, a, side, b);
-                for (int y = 0; y <= TOP + 3; y++) dig(level, column.above(y));
-                BlockPos ground = column.below();
-                if (!solid(level, ground) && diggable(level, ground) || air(level, ground)) set(level, ground, SpelunkeryBlocks.MYCELIUM_MUD.get().defaultBlockState());
-            }
-        }
+        // make room in the cave the natural way: an uneven dome cleared round the hut, and a mound of the local ground under it
+        BlockState ground = groundNear(level, floor, 5);
+        clearDome(level, floor, random, 6.5F, TOP + 4);
+        foundation(level, floor, 4.5F, 3, ground);
 
         // the hollow stem: a round wall with the room inside
         BlockState stem = Blocks.MUSHROOM_STEM.defaultBlockState();
@@ -65,7 +60,7 @@ public class MycologistHutFeature extends Feature<NoneFeatureConfiguration> {
                 BlockPos column = at(floor, front, a, side, b);
                 set(level, column.below(), wall ? stem : Blocks.SPRUCE_PLANKS.defaultBlockState());
                 for (int y = 0; y < TOP; y++) {
-                    if (wall) set(level, column.above(y), stem);
+                    set(level, column.above(y), wall ? stem : Blocks.AIR.defaultBlockState());
                 }
                 // the loft floor, with a hole for the ladder at the back
                 if (!wall && !(a == -2 && b == 0)) set(level, column.above(4), Blocks.SPRUCE_PLANKS.defaultBlockState());

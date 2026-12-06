@@ -39,10 +39,10 @@ public class CollapsedSmelterFeature extends Feature<NoneFeatureConfiguration> {
         RandomSource random = context.random();
         BlockPos origin = context.origin();
         BlockPos floor = null;
-        for (int i = 0; i < 20 && floor == null; i++) {
+        for (int i = 0; i < 24 && floor == null; i++) {
             BlockPos column = i == 0 ? origin : origin.offset(random.nextInt(9) - 4, 0, random.nextInt(9) - 4);
             BlockPos candidate = findFloor(level, column, 64);
-            if (candidate != null && roomy(level, candidate, 3, 3, 1)) floor = candidate;
+            if (candidate != null && roomy(level, candidate, 3, 3, 1) && mostlyOpen(level, candidate, 4.5F, 4, 0.5F)) floor = candidate;
         }
         if (floor == null) return false;
         Direction along = randomHorizontal(random);
@@ -50,20 +50,19 @@ public class CollapsedSmelterFeature extends Feature<NoneFeatureConfiguration> {
 
         BlockState bricks = SpelunkeryBlocks.CINDER_BRICKS.get().defaultBlockState();
         BlockState rock = SpelunkeryBlocks.CINDER_ROCK.get().defaultBlockState();
-        // clear the site and lay a cracked tile floor with magma seeping through
-        for (int a = -LONG - 1; a <= LONG + 1; a++) {
-            for (int b = -WIDE - 1; b <= WIDE + 1; b++) {
+        // make room the natural way: an uneven dome cleared round it and a mound of the local ground under it
+        BlockState ground = groundNear(level, floor, 5);
+        clearDome(level, floor, random, 6.5F, HIGH + 3);
+        foundation(level, floor, 5.0F, 3, ground);
+        // a cracked tile floor with magma seeping through, and the inside cleared to the roof
+        for (int a = -LONG; a <= LONG; a++) {
+            for (int b = -WIDE; b <= WIDE; b++) {
                 BlockPos column = at(floor, along, a, side, b);
-                for (int y = 0; y <= HIGH + 4; y++) dig(level, column.above(y));
-                BlockPos ground = column.below();
-                if (Math.abs(a) <= LONG && Math.abs(b) <= WIDE) {
-                    int roll = random.nextInt(10);
-                    set(level, ground, roll == 0 ? Blocks.MAGMA_BLOCK.defaultBlockState()
-                            : roll < 4 ? SpelunkeryBlocks.POLISHED_CINDER.get().defaultBlockState()
-                            : SpelunkeryBlocks.CINDER_TILES.get().defaultBlockState());
-                } else if (!solid(level, ground) && (air(level, ground) || diggable(level, ground))) {
-                    set(level, ground, rock);
-                }
+                int roll = random.nextInt(10);
+                set(level, column.below(), roll == 0 ? Blocks.MAGMA_BLOCK.defaultBlockState()
+                        : roll < 4 ? SpelunkeryBlocks.POLISHED_CINDER.get().defaultBlockState()
+                        : SpelunkeryBlocks.CINDER_TILES.get().defaultBlockState());
+                for (int y = 0; y < HIGH; y++) set(level, column.above(y), Blocks.AIR.defaultBlockState());
             }
         }
 

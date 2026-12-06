@@ -318,7 +318,7 @@ public final class BatchHooks {
     public static void shot(ServerPlayer player, String args) {
         String[] a = args.trim().split("\\s+");
         ServerLevel level = (ServerLevel) player.level();
-        String sig = switch (a[0]) { case "hut" -> "mushroom_stem"; case "smelter" -> "cinder_bricks"; case "ruin" -> "spelunkery:marble_tiles"; default -> "spelunkery:rope"; };
+        String sig = switch (a[0]) { case "hut" -> "mushroom_stem"; case "smelter" -> "cinder_bricks"; case "ruin" -> "spelunkery:marble_tiles"; case "shaftb" -> "spelunkery:rope"; default -> "minecraft:stripped_spruce_log"; };
         int x = Integer.parseInt(a[1]), y = Integer.parseInt(a[2]), z = Integer.parseInt(a[3]);
         int down = a[0].equals("shaft") ? 0 : 8, up = a[0].equals("shaft") ? 160 : 8;
         boolean shaft = a[0].startsWith("shaft");
@@ -329,13 +329,47 @@ public final class BatchHooks {
             if (id(level.getBlockState(p)).contains(sig)) { sx += p.getX(); sy += p.getY(); sz += p.getZ(); n++; minY = Math.min(minY, p.getY()); maxY = Math.max(maxY, p.getY()); }
         }
         if (n == 0) { Playtest.note("shot: no " + sig + " near " + x + " " + y + " " + z); return; }
-        double cx = sx / (double) n + 0.5, cy = a[0].equals("shaft") ? (sy / (double) n) - 3 : sy / (double) n, cz = sz / (double) n + 0.5;
-        double ox = Double.parseDouble(a[4]), oy = Double.parseDouble(a[5]), oz = Double.parseDouble(a[6]);
+        double cx = sx / (double) n + 0.5, cy = a[0].equals("shaft") ? maxY + 3 : a[0].equals("shaftb") ? minY : sy / (double) n, cz = sz / (double) n + 0.5;
+        double ox, oy, oz;
+        Playtest.note("shot " + a[0] + " y " + minY + ".." + maxY + String.format(java.util.Locale.ROOT, " middle %.1f %.1f %.1f", cx, cy, cz) + " (" + n + ")");
+        if (a[4].equals("auto")) {
+            // a camera spot in open cave air that can see the middle: the farthest one, or the farthest well round from it
+            int k = Integer.parseInt(a[5]);
+            Vec3 centre = new Vec3(cx, cy + 1.5, cz);
+            java.util.List<double[]> spots = new java.util.ArrayList<>();
+            for (int ang = 0; ang < 360; ang += 15) {
+                double rad = Math.toRadians(ang);
+                search:
+                for (int dist : new int[] {13, 11, 9, 7, 5}) {
+                    for (int h : new int[] {4, 6, 2, 8, 1}) {
+                        Vec3 eye = new Vec3(cx + Math.cos(rad) * dist, cy + h, cz + Math.sin(rad) * dist);
+                        BlockPos at = BlockPos.containing(eye);
+                        if (!level.getBlockState(at).isAir() || !level.getBlockState(at.above()).isAir() || !level.getBlockState(at.below()).isAir()) continue;
+                        BlockHitResult hit = level.clip(new net.minecraft.world.level.ClipContext(eye, centre, net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, player));
+                        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS && hit.getLocation().distanceTo(centre) > 4.5) continue;
+                        spots.add(new double[] {ang, dist, eye.x - cx, eye.y - cy, eye.z - cz});
+                        break search;
+                    }
+                }
+            }
+            if (spots.isEmpty()) { Playtest.note("shot: no open view of " + a[0]); return; }
+            spots.sort((p1, p2) -> Double.compare(p2[1], p1[1]));
+            double[] pick = spots.get(0);
+            if (k == 1) {
+                for (double[] sp : spots) {
+                    double diff = Math.abs(((sp[0] - spots.get(0)[0]) % 360 + 540) % 360 - 180);
+                    if (diff >= 100) { pick = sp; break; }
+                }
+            }
+            ox = pick[2]; oy = pick[3]; oz = pick[4];
+        } else {
+            ox = Double.parseDouble(a[4]); oy = Double.parseDouble(a[5]); oz = Double.parseDouble(a[6]);
+        }
         double ex = cx + ox, ey = cy + oy, ez = cz + oz;
         float yaw = (ox == 0 && oz == 0) ? 0 : (float) Math.toDegrees(Math.atan2(-(cx - ex), cz - ez));
-        float pitch = (ox == 0 && oz == 0) ? 15 : (float) Math.toDegrees(Math.atan2(ey - cy, Math.sqrt(ox * ox + oz * oz)));
+        float pitch = (ox == 0 && oz == 0) ? 15 : (float) Math.toDegrees(Math.atan2(ey - cy - 1, Math.sqrt(ox * ox + oz * oz)));
         String tp = String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f %.1f %.1f", ex, ey, ez, yaw, pitch);
         level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), tp);
-        Playtest.note("shot " + a[0] + " centre " + String.format(java.util.Locale.ROOT, "%.1f %.1f %.1f", cx, cy, cz) + " (" + n + " blocks)");
+        Playtest.note("shot " + a[0] + " y " + minY + ".." + maxY + " centre " + String.format(java.util.Locale.ROOT, "%.1f %.1f %.1f", cx, cy, cz) + " (" + n + " blocks)");
     }
 }
