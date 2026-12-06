@@ -50,6 +50,15 @@ final class CaveSite {
         if (diggable(level, pos)) set(level, pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
     }
 
+    /** Digs out the block unless water or lava touches it, so a clearing never opens a pool or lava lake into the site. */
+    static void digDry(WorldGenLevel level, BlockPos pos) {
+        if (!diggable(level, pos)) return;
+        for (Direction d : Direction.values()) {
+            if (fluid(level, pos.relative(d))) return;
+        }
+        set(level, pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+    }
+
     /** Sets the block where the old one may be dug or is air. */
     static void build(WorldGenLevel level, BlockPos pos, BlockState state) {
         if (air(level, pos) || diggable(level, pos)) set(level, pos, state);
@@ -131,7 +140,7 @@ final class CaveSite {
                 double d = Math.sqrt(dx * dx + dz * dz) / (radius * edge(w, dx, dz));
                 if (d > 1) continue;
                 int h = (int) Math.round(height * Math.sqrt(1 - d * d)) + random.nextInt(2);
-                for (int y = 0; y < h; y++) dig(level, floor.offset(dx, y, dz));
+                for (int y = 0; y < h; y++) digDry(level, floor.offset(dx, y, dz));
             }
         }
     }

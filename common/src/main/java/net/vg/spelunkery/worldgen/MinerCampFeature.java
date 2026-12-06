@@ -19,7 +19,7 @@ import net.vg.spelunkery.block.RopeBlock;
 import net.vg.spelunkery.registry.SpelunkeryBlocks;
 
 /**
- * An abandoned miner's camp dug level into a cave floor (it clears spikes, dripstone and mushrooms around it): plank ground, two mine supports with cobwebs and a lantern, a broken
+ * An abandoned miner's camp in a cave clearing that blends into the cave (it clears spikes, dripstone and mushrooms around it): plank ground, two mine supports with cobwebs and a lantern, a broken
  * foundry on its crucible, a cold campfire, a barrel, a supply chest, a rail line that trails off, a cave-in and a rope left hanging.
  */
 public class MinerCampFeature extends Feature<NoneFeatureConfiguration> {
@@ -56,14 +56,14 @@ public class MinerCampFeature extends Feature<NoneFeatureConfiguration> {
         }
         Direction across = along.getClockWise();
 
-        // the miners dug their spot level: carve the camp three blocks high and patch holes in the floor
+        // make room the natural way: an uneven dome cleared round the camp and a mound of the local ground under it
+        BlockState earth = CaveSite.groundNear(level, floor, 5);
+        CaveSite.clearDome(level, floor, random, 6.5F, 6);
+        CaveSite.foundation(level, floor, 5.0F, 3, earth);
+        // the camp itself always gets its three blocks of headroom
         for (int a = -4; a <= 4; a++) {
             for (int b = -2; b <= 2; b++) {
-                BlockPos p = at(floor, along, a, across, b);
-                for (int y = 0; y < 3; y++) {
-                    if (diggable(level, p.above(y))) set(level, p.above(y), Blocks.AIR.defaultBlockState());
-                }
-                if (!solid(level, p.below()) && diggable(level, p.below())) set(level, p.below(), Blocks.COBBLESTONE.defaultBlockState());
+                for (int y = 0; y < 3; y++) CaveSite.digDry(level, at(floor, along, a, across, b).above(y));
             }
         }
         // and knocked out spikes, dripstone and mushrooms around it, never the cave walls
