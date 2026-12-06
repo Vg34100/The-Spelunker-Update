@@ -1,0 +1,51 @@
+{
+  "parent": "spelunkery:root",
+  "display": {
+    "icon": {
+      "id": "spelunkery:miners_tonic"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.liquid_courage.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.liquid_courage.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "spelunkers_brew": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "spelunkery:spelunkers_brew"
+        }
+      }
+    },
+    "dangersense_tonic": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "spelunkery:dangersense_tonic"
+        }
+      }
+    },
+    "miners_tonic": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "spelunkery:miners_tonic"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "spelunkers_brew",
+      "dangersense_tonic",
+      "miners_tonic"
+    ]
+  ]
+}

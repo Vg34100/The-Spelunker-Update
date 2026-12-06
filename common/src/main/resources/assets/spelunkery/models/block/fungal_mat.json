@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/carpet",
   "textures": {
-    "wool": "spelunkery:block/fungal_mat"
+    "wool": "spelunkery:block/bioluminescent_moss"
   }
 }

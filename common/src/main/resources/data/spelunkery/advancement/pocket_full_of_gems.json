@@ -1,0 +1,57 @@
+{
+  "parent": "spelunkery:root",
+  "display": {
+    "icon": {
+      "id": "spelunkery:ruby"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.pocket_full_of_gems.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.pocket_full_of_gems.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ruby": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:ruby"
+          }
+        ]
+      }
+    },
+    "sapphire": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:sapphire"
+          }
+        ]
+      }
+    },
+    "topaz_shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:topaz_shard"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ruby",
+      "sapphire",
+      "topaz_shard"
+    ]
+  ]
+}

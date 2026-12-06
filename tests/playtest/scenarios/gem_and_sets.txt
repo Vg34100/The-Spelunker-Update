@@ -1,0 +1,93 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run effect give @s minecraft:night_vision infinite 0 true
+hud off
+chat clear
+run gamemode spectator
+run fill -24 -61 16 24 -52 16 minecraft:smooth_stone
+run fill 9 -60 15 17 -53 15 spelunkery:marble
+run setblock 15 -58 15 spelunkery:tin_block
+run setblock 12 -56 15 spelunkery:tin_block
+run setblock 11 -56 15 spelunkery:tin_block
+run setblock 14 -54 15 spelunkery:tin_block
+run fill -2 -60 15 6 -53 15 spelunkery:marble
+run setblock 4 -58 15 spelunkery:nickel_block
+run setblock 1 -56 15 spelunkery:nickel_block
+run setblock 0 -56 15 spelunkery:nickel_block
+run setblock 3 -54 15 spelunkery:nickel_block
+run fill -13 -60 15 -5 -53 15 spelunkery:marble
+run setblock -7 -58 15 spelunkery:silver_block
+run setblock -10 -56 15 spelunkery:silver_block
+run setblock -11 -56 15 spelunkery:silver_block
+run setblock -8 -54 15 spelunkery:silver_block
+run fill -24 -60 15 -16 -53 15 spelunkery:marble
+run setblock -18 -58 15 spelunkery:bronze_block
+run setblock -21 -56 15 spelunkery:bronze_block
+run setblock -22 -56 15 spelunkery:bronze_block
+run setblock -19 -54 15 spelunkery:bronze_block
+run tp @s -3.5 -56.5 -1 0 4
+wait 60
+chat clear
+screenshot 01_gem_pockets_1_2_3_4
+run tp @s 12.5 -56 9 0 4
+wait 40
+screenshot 02_gem_pockets_1_2_close
+run tp @s -9.5 -56 9 0 4
+wait 40
+screenshot 03_gem_pockets_3_4_close
+run fill 180 -61 0 220 -61 20 minecraft:smooth_stone
+run setblock 210 -60 12 spelunkery:marble
+run setblock 210 -59 12 spelunkery:marble
+run setblock 210 -60 9 spelunkery:marble_stairs[facing=south]
+run setblock 210 -60 6 spelunkery:marble_slab
+run setblock 210 -60 3 spelunkery:marble_wall
+run setblock 207 -60 12 spelunkery:polished_marble
+run setblock 207 -59 12 spelunkery:polished_marble
+run setblock 207 -60 9 spelunkery:polished_marble_stairs[facing=south]
+run setblock 207 -60 6 spelunkery:polished_marble_slab
+run setblock 207 -60 3 spelunkery:polished_marble_wall
+run setblock 204 -60 12 spelunkery:marble_bricks
+run setblock 204 -59 12 spelunkery:marble_bricks
+run setblock 204 -60 9 spelunkery:marble_brick_stairs[facing=south]
+run setblock 204 -60 6 spelunkery:marble_brick_slab
+run setblock 204 -60 3 spelunkery:marble_brick_wall
+run setblock 201 -60 12 spelunkery:marble_tiles
+run setblock 201 -59 12 spelunkery:marble_tiles
+run setblock 201 -60 9 spelunkery:marble_tile_stairs[facing=south]
+run setblock 201 -60 6 spelunkery:marble_tile_slab
+run setblock 201 -60 3 spelunkery:marble_tile_wall
+run setblock 196 -60 12 spelunkery:prismatic_stone
+run setblock 196 -59 12 spelunkery:prismatic_stone
+run setblock 196 -60 9 spelunkery:prismatic_stone_stairs[facing=south]
+run setblock 196 -60 6 spelunkery:prismatic_stone_slab
+run setblock 196 -60 3 spelunkery:prismatic_stone_wall
+run setblock 193 -60 12 spelunkery:polished_prismatic_stone
+run setblock 193 -59 12 spelunkery:polished_prismatic_stone
+run setblock 193 -60 9 spelunkery:polished_prismatic_stone_stairs[facing=south]
+run setblock 193 -60 6 spelunkery:polished_prismatic_stone_slab
+run setblock 193 -60 3 spelunkery:polished_prismatic_stone_wall
+run setblock 190 -60 12 spelunkery:prismatic_bricks
+run setblock 190 -59 12 spelunkery:prismatic_bricks
+run setblock 190 -60 9 spelunkery:prismatic_brick_stairs[facing=south]
+run setblock 190 -60 6 spelunkery:prismatic_brick_slab
+run setblock 190 -60 3 spelunkery:prismatic_brick_wall
+run setblock 187 -60 12 spelunkery:prismatic_tiles
+run setblock 187 -59 12 spelunkery:prismatic_tiles
+run setblock 187 -60 9 spelunkery:prismatic_tile_stairs[facing=south]
+run setblock 187 -60 6 spelunkery:prismatic_tile_slab
+run setblock 187 -60 3 spelunkery:prismatic_tile_wall
+run fill 211 -60 15 186 -55 15 spelunkery:marble
+run fill 211 -60 15 199 -55 15 spelunkery:marble
+run fill 198 -60 15 186 -55 15 spelunkery:prismatic_stone
+run tp @s 198.5 -54 -5 0 30
+wait 60
+chat clear
+screenshot 04_block_sets_marble_left_prismatic_right
+run tp @s 205.5 -57 1 0 20
+wait 40
+screenshot 05_marble_set_close
+run tp @s 191.5 -57 1 0 20
+wait 40
+screenshot 06_prismatic_set_close

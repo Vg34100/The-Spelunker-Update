@@ -1,0 +1,50 @@
+world normal 12345
+wait 200
+run time set noon
+run gamerule doDaylightCycle false
+run effect give @s minecraft:night_vision infinite 0 true
+run gamemode creative
+hud on
+chat clear
+toasts clear
+run give @s spelunkery:raw_tin
+wait 40
+screenshot 01_root_toast
+run give @s spelunkery:foundry
+run give @s spelunkery:bronze_ingot
+run give @s spelunkery:invar_ingot
+run give @s spelunkery:rose_gold_ingot
+run give @s spelunkery:electrum_ingot
+run give @s spelunkery:ruby
+run give @s spelunkery:rope
+run give @s spelunkery:torch_launcher
+wait 60
+screenshot 02_toasts
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:fungal_grottos
+wait 120
+screenshot 03_grotto_toast
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:magma_vaults
+wait 120
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:marble_caves
+wait 120
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:crystal_caverns
+wait 100
+screenshot 04_tourist_toast
+toasts clear
+client net.vg.spelunkery.playtest.AdvHooks#open spelunkery:root
+wait 40
+screenshot 05_tab
+screen close
+run tp @s 0 200 0
+wait 40
+run fill 0 199 2 7 199 2 minecraft:chest
+server net.vg.spelunkery.playtest.AdvHooks#fill 0 199 2 minecraft:chests/abandoned_mineshaft 1
+server net.vg.spelunkery.playtest.AdvHooks#fill 1 199 2 minecraft:chests/abandoned_mineshaft 2
+server net.vg.spelunkery.playtest.AdvHooks#fill 2 199 2 minecraft:chests/abandoned_mineshaft 3
+server net.vg.spelunkery.playtest.AdvHooks#fill 3 199 2 minecraft:chests/simple_dungeon 4
+server net.vg.spelunkery.playtest.AdvHooks#fill 4 199 2 minecraft:chests/simple_dungeon 5
+server net.vg.spelunkery.playtest.AdvHooks#fill 5 199 2 minecraft:chests/stronghold_corridor 6
+server net.vg.spelunkery.playtest.AdvHooks#fill 6 199 2 minecraft:chests/ancient_city 7
+server net.vg.spelunkery.playtest.AdvHooks#fill 7 199 2 minecraft:chests/ancient_city 8
+wait 20
+quit

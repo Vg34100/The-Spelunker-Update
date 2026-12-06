@@ -1,17 +1,19 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "pattern": [
-    "SLS",
-    "S S",
-    "SLS"
+  "ingredients": [
+    "spelunkery:rope",
+    "spelunkery:rope",
+    "spelunkery:rope",
+    "spelunkery:rope",
+    "spelunkery:rope",
+    "spelunkery:rope",
+    "spelunkery:rope",
+    "spelunkery:rope",
+    "minecraft:leather"
   ],
-  "key": {
-    "S": "minecraft:string",
-    "L": "minecraft:leather"
-  },
   "result": {
-    "id": "spelunkery:rope_bundle",
-    "count": 1
+    "count": 1,
+    "id": "spelunkery:rope_bundle"
   }
 }

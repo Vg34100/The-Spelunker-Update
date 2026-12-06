@@ -24,6 +24,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.vg.spelunkery.gameplay.SpelunkeryGameplayHelper;
+import net.vg.spelunkery.gameplay.SpelunkeryLoot;
 import net.vg.spelunkery.item.ArmorUpgradeHelper;
 import net.vg.spelunkery.item.BronzeShieldItem;
 import net.vg.spelunkery.item.MinerHelmetHelper;
@@ -42,6 +43,7 @@ public final class SpelunkeryForge {
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerTick);
         MinecraftForge.EVENT_BUS.addListener(this::onBlockBreak);
         MinecraftForge.EVENT_BUS.addListener(this::onLivingDrops);
+        MinecraftForge.EVENT_BUS.addListener(this::onLootTableLoad);
     }
 
     private void onShieldBlock(ShieldBlockEvent event) {
@@ -67,6 +69,14 @@ public final class SpelunkeryForge {
     private void onBlockBreak(BlockEvent.BreakEvent event) {
         if (event.getPlayer() instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
             MinerHelmetHelper.onBlockMined(serverPlayer, event.getPos(), event.getState());
+        }
+    }
+
+    private void onLootTableLoad(net.minecraftforge.event.LootTableLoadEvent event) {
+        String inject = SpelunkeryLoot.injectFor(event.getName().getNamespace(), event.getName().getPath());
+        if (inject != null) {
+            event.getTable().addPool(net.minecraft.world.level.storage.loot.LootPool.lootPool().name("spelunkery_inject")
+                    .add(net.minecraft.world.level.storage.loot.entries.LootTableReference.lootTableReference(Spelunkery.id(inject))).build());
         }
     }
 

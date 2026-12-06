@@ -27,6 +27,21 @@ public final class SpelunkeryNeoForgeClient {
     }
 
     @SubscribeEvent
+    public static void onRegisterLayers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions event) {
+        net.vg.spelunkery.client.SpelunkeryClient.registerCaveLifeLayers(event::registerLayerDefinition);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        net.vg.spelunkery.client.SpelunkeryClient.registerCaveLifeRenderers(new net.vg.spelunkery.client.SpelunkeryClient.RendererSink() {
+            @Override
+            public <T extends net.minecraft.world.entity.Entity> void register(net.minecraft.world.entity.EntityType<? extends T> type, net.minecraft.client.renderer.entity.EntityRendererProvider<T> provider) {
+                event.registerEntityRenderer(type, provider);
+            }
+        });
+    }
+
+    @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.BRONZE_BARS.get(), RenderType.cutout());
@@ -39,6 +54,20 @@ public final class SpelunkeryNeoForgeClient {
             ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.YELLOW_CRYSTAL.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.SCORCHED_DRIPSTONE.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.GLOWCAP.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.PEWTER_CANDLESTICK.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.PEWTER_PLATE.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.SMALL_RUBY_BUD.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.MEDIUM_RUBY_BUD.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.LARGE_RUBY_BUD.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.SMALL_SAPPHIRE_BUD.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.MEDIUM_SAPPHIRE_BUD.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.LARGE_SAPPHIRE_BUD.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.SMALL_TOPAZ_BUD.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.MEDIUM_TOPAZ_BUD.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.LARGE_TOPAZ_BUD.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.RUBY_CLUSTER.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.SAPPHIRE_CLUSTER.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(SpelunkeryBlocks.TOPAZ_CLUSTER.get(), RenderType.cutout());
             registerBowPredicates();
             registerShieldPredicates();
             registerMinerHelmetPredicates();

@@ -148,6 +148,9 @@ if (legacy) {
                     }
                 }
                 project.delete(new File(resourceRoot, 'assets/spelunkery/items'))
+                // The 3D torch launcher is 26.x-only (item definitions) and tilts its grip by 15 degrees, which older model loaders reject.
+                ['held', 'loaded', 'empty', 'fired'].each { project.delete(new File(resourceRoot, "assets/spelunkery/models/item/torch_launcher_${it}.json")) }
+                project.delete(new File(resourceRoot, 'assets/spelunkery/textures/item/torch_launcher_model.png'))
                 project.delete(new File(resourceRoot, 'assets/spelunkery/equipment'))
                 project.delete(new File(resourceRoot, 'spelunkery.accesswidener'))
 
@@ -228,6 +231,10 @@ if (legacy) {
                     source = source.replaceAll(/\.setId\(blockKey\("[^"]+"\)\)/, '')
                     source = source.replaceAll(/\.setId\(itemKey\("[^"]+"\)\)/, '')
                     source = source.replace('.setId(itemKey(name))', '')
+                    if (!isNeoForge) {
+                        // Mixins that hook NeoForge-only overloads; elsewhere Mixin would bind them to the vanilla method and fail.
+                        source = source.replaceAll(/(?s)\n[ \t]*\/\/ neoforge-only:start.*?\/\/ neoforge-only:end[^\n]*/, '')
+                    }
                     if (sourceFile.name == 'SpelunkeryNeoForge.java' || sourceFile.name == 'SpelunkeryNeoForgeClient.java') {
                         source = source.replace(
                                 '@EventBusSubscriber(modid = Spelunkery.MOD_ID)',
@@ -315,6 +322,7 @@ if (minecraftVersion in ['26.2', '26.3']) {
             'net.minecraft.world.level.block.state.properties.DripstoneThickness': 'net.minecraft.world.level.block.state.properties.SpeleothemThickness',
             'DripstoneThickness': 'SpeleothemThickness',
             'net.minecraft.advancements.CriteriaTriggers': 'net.minecraft.advancements.triggers.CriteriaTriggers',
+            'net.minecraft.world.entity.animal.Bucketable': 'net.minecraft.world.entity.Bucketable',
             'foundry.getBlockPos().getCenter()': 'net.minecraft.world.phys.Vec3.atCenterOf(foundry.getBlockPos())',
             'livingAttacker.knockback(BASH_STRENGTH, xKnockback, zKnockback);': 'livingAttacker.knockback(BASH_STRENGTH, xKnockback, zKnockback, blocker.damageSources().mobAttack(blocker), 0.0F);'
     ]
@@ -358,6 +366,15 @@ if (is263) {
                         criterion.conditions.recipes = [criterion.conditions.remove('recipe')]
                         changed = true
                     }
+                    // 26.3 entity checks: one object, `type` instead of `condition`, namespaced sub-predicates.
+                    def player = criterion.conditions?.player
+                    if (player instanceof List && player.size() == 1 && player[0].condition == 'minecraft:entity_properties') {
+                        def check = player[0]
+                        check.type = check.remove('condition')
+                        if (check.predicate?.location != null) check.predicate['minecraft:location'] = check.predicate.remove('location')
+                        criterion.conditions.player = check
+                        changed = true
+                    }
                 }
                 if (changed) file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(advancement)) + '\n', 'UTF-8')
             }
@@ -392,6 +409,8 @@ dependencies {
         modCompileOnly "mezz.jei:jei-${minecraftVersion}-common-api:${matrixValue('jei_version')}"
         modCompileOnly "mezz.jei:jei-${minecraftVersion}-forge-api:${matrixValue('jei_version')}"
         if (providers.gradleProperty('dev_integrations').getOrElse('true').toBoolean()) modLocalRuntime("mezz.jei:jei-${minecraftVersion}-forge:${matrixValue('jei_version')}") { transitive = false }
+        // JEI 15 on Forge needs its config library at dev runtime too (Fabric gets it above)
+        if (providers.gradleProperty('dev_integrations').getOrElse('true').toBoolean()) modLocalRuntime("net.mezzdev.config:mezz_config-${minecraftVersion}-forge:${matrixValue('jei_config_version')}") { transitive = false }
     } else {
         neoForge "net.neoforged:neoforge:${matrixValue('neoforge_version')}"
         implementation "dev.architectury:architectury-neoforge:${matrixValue('architectury_api_version')}"
@@ -426,6 +445,16 @@ processResources {
     inputs.property 'minecraft_version', minecraftVersion
     inputs.property 'java_version', javaVersion
     inputs.property 'architectury_api_version', matrixValue('architectury_api_version')
+    // Advancements are written in the 26.1 shape; adjust the few keys that differ per version.
+    filesMatching(['data/spelunkery/advancement/**/*.json', 'data/spelunkery/advancements/**/*.json']) {
+        filter { line ->
+            def adjusted = line
+            if (legacy) adjusted = adjusted.replaceAll(/("background": ")([a-z_]+):([^"]+)"/, '$1$2:textures/$3.png"')
+            if (is120) adjusted = adjusted.replace('"biomes":', '"biome":').replace('"id":', '"item":')
+            if (minecraftVersion == '26.2') adjusted = adjusted.replace('"location":', '"minecraft:location":')
+            adjusted
+        }
+    }
     if (isFabric) {
         inputs.property 'fabric_loader_version', matrixValue('fabric_loader_version')
         filesMatching('fabric.mod.json') {
@@ -445,11 +474,15 @@ processResources {
     } else {
         inputs.property 'neoforge_version', matrixValue('neoforge_version')
         if (is263) inputs.property 'fml_language_version', matrixValue('fml_loader_version').tokenize('.')[0]
+        // Architectury 20 on NeoForge 26.1/26.1.1 needs the early-NeoForge event rename fix (see EarlyNeoForgeArchitecturyCompatPlugin)
+        def earlyNeoForge = minecraftVersion in ['26.1', '26.1.1']
+        if (!earlyNeoForge) exclude('spelunkery-neoforge-compat.mixins.json')
         filesMatching('META-INF/neoforge.mods.toml') {
             expand version: project.version,
                     minecraft_version: minecraftVersion,
                     neoforge_version: matrixValue('neoforge_version'),
                     architectury_api_version: matrixValue('architectury_api_version')
+            if (!earlyNeoForge) filter { line -> line.contains('# early-neoforge-compat') ? '' : line }
             if (minecraftVersion in ['26.2', '26.3']) {
                 filter { line ->
                     def adjusted = line.replace('logoFile =', 'iconFile =')

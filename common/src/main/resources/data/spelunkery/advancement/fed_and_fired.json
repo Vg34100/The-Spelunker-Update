@@ -1,0 +1,35 @@
+{
+  "parent": "spelunkery:root",
+  "display": {
+    "icon": {
+      "id": "spelunkery:ember"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.fed_and_fired.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.fed_and_fired.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fed_and_fired": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:ember"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fed_and_fired"
+    ]
+  ]
+}

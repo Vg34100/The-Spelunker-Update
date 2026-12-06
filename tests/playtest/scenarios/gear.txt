@@ -1,0 +1,33 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run effect give @s minecraft:night_vision infinite 0 true
+hud off
+chat clear
+run gamemode spectator
+run fill -8 -60 12 8 -54 12 minecraft:smooth_stone
+server net.vg.spelunkery.playtest.ShowHooks#frames 2 -57 11 4 spelunkery:prospector_lens spelunkery:torch_launcher spelunkery:rope_bundle spelunkery:bronze_shield
+server net.vg.spelunkery.playtest.ShowHooks#frames 3 -58 11 6 minecraft:spyglass minecraft:crossbow spelunkery:rope minecraft:shield spelunkery:bronze_ingot spelunkery:rose_gold_ingot
+run tp @s 1.0 -57.4 8.2 0 0
+wait 40
+screenshot 01_frames
+server net.vg.spelunkery.playtest.ShowHooks#stand 3.5 -60 9.5 180 - - - - spelunkery:torch_launcher spelunkery:bronze_shield
+server net.vg.spelunkery.playtest.ShowHooks#stand 0.5 -60 9.5 180 - - - - spelunkery:prospector_lens spelunkery:rope_bundle
+run tp @s 1.5 -58.6 5.5 0 12
+wait 40
+screenshot 02_held
+run gamemode creative
+run clear @s
+run give @s spelunkery:prospector_lens
+run give @s spelunkery:torch_launcher
+run give @s spelunkery:rope_bundle
+run give @s spelunkery:bronze_shield
+run give @s spelunkery:rope
+run give @s minecraft:spyglass
+run give @s minecraft:shield
+hud on
+chat clear
+run tp @s 1.0 -59 6.5 0 10
+wait 40
+screenshot 03_hotbar

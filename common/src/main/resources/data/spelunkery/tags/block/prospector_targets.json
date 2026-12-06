@@ -22,6 +22,9 @@
     "spelunkery:silver_ore",
     "spelunkery:deepslate_silver_ore",
     "spelunkery:nickel_ore",
-    "spelunkery:deepslate_nickel_ore"
+    "spelunkery:deepslate_nickel_ore",
+    "spelunkery:budding_ruby",
+    "spelunkery:budding_sapphire",
+    "spelunkery:budding_topaz"
   ]
 }

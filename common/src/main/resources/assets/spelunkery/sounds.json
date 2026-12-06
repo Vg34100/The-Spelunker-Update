@@ -1,0 +1,58 @@
+{
+  "ambient.fungal_grottos.additions": {
+    "subtitle": "subtitles.spelunkery.ambient.fungal_grottos",
+    "sounds": [
+      "spelunkery:fungal_puff1",
+      "spelunkery:fungal_puff2",
+      "spelunkery:fungal_puff3"
+    ]
+  },
+  "ambient.magma_vaults.additions": {
+    "subtitle": "subtitles.spelunkery.ambient.magma_vaults",
+    "sounds": [
+      "spelunkery:magma_rumble1",
+      "spelunkery:magma_rumble2"
+    ]
+  },
+  "ambient.crystal_caverns.additions": {
+    "subtitle": "subtitles.spelunkery.ambient.crystal_caverns",
+    "sounds": [
+      "spelunkery:crystal_chime1",
+      "spelunkery:crystal_chime2",
+      "spelunkery:crystal_chime3"
+    ]
+  },
+  "ambient.marble_caves.additions": {
+    "subtitle": "subtitles.spelunkery.ambient.marble_caves",
+    "sounds": [
+      "spelunkery:marble_drip1",
+      "spelunkery:marble_drip2",
+      "spelunkery:marble_drip3"
+    ]
+  },
+  "item.torch_launcher.shoot": {
+    "subtitle": "subtitles.spelunkery.item.torch_launcher.shoot",
+    "sounds": [
+      "spelunkery:torch_launcher_shoot"
+    ]
+  },
+  "entity.glowcap_snail.ambient": {
+    "subtitle": "subtitles.spelunkery.entity.glowcap_snail.ambient",
+    "sounds": [
+      "spelunkery:snail_ambient1",
+      "spelunkery:snail_ambient2"
+    ]
+  },
+  "entity.glowcap_snail.hurt": {
+    "subtitle": "subtitles.spelunkery.entity.glowcap_snail.hurt",
+    "sounds": [
+      "spelunkery:snail_hurt"
+    ]
+  },
+  "entity.glowcap_snail.death": {
+    "subtitle": "subtitles.spelunkery.entity.glowcap_snail.death",
+    "sounds": [
+      "spelunkery:snail_death"
+    ]
+  }
+}

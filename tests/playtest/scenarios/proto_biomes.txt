@@ -1,0 +1,21 @@
+world normal 12345
+wait 200
+run time set noon
+run gamerule doDaylightCycle false
+run effect give @s minecraft:night_vision infinite 0 true
+run gamemode spectator
+hud off
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:fungal_grottos
+wait 300
+run execute if entity @e[type=spelunkery:glowcap_snail,distance=..96]
+screenshot 01_grotto
+record 02_grotto 100 2 1
+run execute at @e[type=spelunkery:glowcap_snail,limit=1,sort=nearest] run tp @s ~2 ~1 ~2 135 25
+wait 40
+screenshot 03_wild_snail
+record 04_wild_snail 80 2
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:crystal_caverns
+wait 200
+screenshot 05_crystal
+record 06_crystal 100 2 1
+quit

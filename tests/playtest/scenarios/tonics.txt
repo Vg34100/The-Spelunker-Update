@@ -1,0 +1,25 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run effect give @s minecraft:night_vision infinite 0 true
+hud off
+chat clear
+run gamemode spectator
+run fill -8 -60 12 8 -54 12 minecraft:smooth_stone
+server net.vg.spelunkery.playtest.ShowHooks#frames 2 -57 11 4 spelunkery:spelunkers_brew spelunkery:dangersense_tonic spelunkery:miners_tonic minecraft:potion
+run tp @s 1.0 -57.4 8.2 0 0
+wait 40
+screenshot 01_frames
+run gamemode creative
+run clear @s
+run give @s spelunkery:dangersense_tonic
+run give @s spelunkery:miners_tonic
+run give @s spelunkery:spelunkers_brew
+run give @s minecraft:potion
+run give @s minecraft:honey_bottle
+hud on
+chat clear
+run tp @s 1.0 -59 6.5 0 10
+wait 40
+screenshot 02_hotbar

@@ -3,9 +3,14 @@
   "package": "net.vg.spelunkery.mixin",
   "compatibilityLevel": "JAVA_25",
   "minVersion": "0.8",
-  "client": [],
+  "client": [
+    "client.ArmorUpgradeOverlayMixin",
+    "client.ConditionalItemModelPropertiesMixin",
+    "client.TorchLauncherArmPoseMixin"
+  ],
   "mixins": [
-    "PlayerMixin"
+    "PlayerMixin",
+    "EnvironmentAttributeSamplerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

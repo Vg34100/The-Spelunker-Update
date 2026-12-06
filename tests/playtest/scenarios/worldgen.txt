@@ -1,0 +1,136 @@
+world normal 12345
+wait 200
+run time set noon
+run effect give @s minecraft:night_vision infinite 0 true
+server net.vg.spelunkery.playtest.ShowHooks#fly
+hud off
+chat clear
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:crystal_caverns 0 0 0
+wait 120
+chat clear
+screenshot crystal_caverns_00
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:crystal_caverns 1 0 0
+wait 120
+chat clear
+screenshot crystal_caverns_01
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:crystal_caverns 2 0 0
+wait 120
+chat clear
+screenshot crystal_caverns_02
+run tp @s ~ ~ ~ ~180 20
+wait 40
+chat clear
+screenshot crystal_caverns_0r
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:crystal_caverns 0 1500 -1500
+wait 120
+chat clear
+screenshot crystal_caverns_10
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:crystal_caverns 1 1500 -1500
+wait 120
+chat clear
+screenshot crystal_caverns_11
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:crystal_caverns 2 1500 -1500
+wait 120
+chat clear
+screenshot crystal_caverns_12
+run tp @s ~ ~ ~ ~180 20
+wait 40
+chat clear
+screenshot crystal_caverns_1r
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:marble_caves 0 0 0
+wait 120
+chat clear
+screenshot marble_caves_00
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:marble_caves 1 0 0
+wait 120
+chat clear
+screenshot marble_caves_01
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:marble_caves 2 0 0
+wait 120
+chat clear
+screenshot marble_caves_02
+run tp @s ~ ~ ~ ~180 20
+wait 40
+chat clear
+screenshot marble_caves_0r
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:marble_caves 0 1500 -1500
+wait 120
+chat clear
+screenshot marble_caves_10
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:marble_caves 1 1500 -1500
+wait 120
+chat clear
+screenshot marble_caves_11
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:marble_caves 2 1500 -1500
+wait 120
+chat clear
+screenshot marble_caves_12
+run tp @s ~ ~ ~ ~180 20
+wait 40
+chat clear
+screenshot marble_caves_1r
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:magma_vaults 0 0 0
+wait 120
+chat clear
+screenshot magma_vaults_00
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:magma_vaults 1 0 0
+wait 120
+chat clear
+screenshot magma_vaults_01
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:magma_vaults 2 0 0
+wait 120
+chat clear
+screenshot magma_vaults_02
+run tp @s ~ ~ ~ ~180 20
+wait 40
+chat clear
+screenshot magma_vaults_0r
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:magma_vaults 0 1500 -1500
+wait 120
+chat clear
+screenshot magma_vaults_10
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:magma_vaults 1 1500 -1500
+wait 120
+chat clear
+screenshot magma_vaults_11
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:magma_vaults 2 1500 -1500
+wait 120
+chat clear
+screenshot magma_vaults_12
+run tp @s ~ ~ ~ ~180 20
+wait 40
+chat clear
+screenshot magma_vaults_1r
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:fungal_grottos 0 0 0
+wait 120
+chat clear
+screenshot fungal_grottos_00
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:fungal_grottos 1 0 0
+wait 120
+chat clear
+screenshot fungal_grottos_01
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:fungal_grottos 2 0 0
+wait 120
+chat clear
+screenshot fungal_grottos_02
+run tp @s ~ ~ ~ ~180 20
+wait 40
+chat clear
+screenshot fungal_grottos_0r
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:fungal_grottos 0 1500 -1500
+wait 120
+chat clear
+screenshot fungal_grottos_10
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:fungal_grottos 1 1500 -1500
+wait 120
+chat clear
+screenshot fungal_grottos_11
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:fungal_grottos 2 1500 -1500
+wait 120
+chat clear
+screenshot fungal_grottos_12
+run tp @s ~ ~ ~ ~180 20
+wait 40
+chat clear
+screenshot fungal_grottos_1r
+quit

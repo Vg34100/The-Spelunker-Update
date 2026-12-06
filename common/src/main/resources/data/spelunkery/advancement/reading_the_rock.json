@@ -1,0 +1,35 @@
+{
+  "parent": "spelunkery:pocket_full_of_gems",
+  "display": {
+    "icon": {
+      "id": "spelunkery:prospector_lens"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.reading_the_rock.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.reading_the_rock.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "prospector_lens": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:prospector_lens"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "prospector_lens"
+    ]
+  ]
+}

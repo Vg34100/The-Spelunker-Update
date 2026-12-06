@@ -15,6 +15,7 @@ import net.minecraft.world.item.Items;
 import net.vg.spelunkery.Spelunkery;
 
 public final class ArmorUpgradeHelper {
+    public static final int ENCHANTABILITY_BONUS = 8;
     private static final String UPGRADE_KEY = "spelunkery_armor_upgrade";
     private static final ResourceLocation NICKEL_TOUGHNESS_ID = Spelunkery.id("nickel_plating_toughness");
     private static final ResourceLocation ROSE_GOLD_LUCK_ID = Spelunkery.id("rose_gold_filigree_luck");
@@ -53,7 +54,6 @@ public final class ArmorUpgradeHelper {
             applyNickelDurability(result, original);
             addAttributeModifier(result, Attributes.ARMOR_TOUGHNESS, NICKEL_TOUGHNESS_ID, 1.0D);
         } else if (upgrade == ArmorUpgrade.ROSE_GOLD) {
-            addAttributeModifier(result, Attributes.LUCK, ROSE_GOLD_LUCK_ID, 1.0D);
         }
 
         return result;
@@ -65,7 +65,7 @@ public final class ArmorUpgradeHelper {
         }
     }
 
-    private static int countPieces(Player player, ArmorUpgrade upgrade) {
+    public static int countPieces(Player player, ArmorUpgrade upgrade) {
         int count = 0;
         for (ItemStack armor : player.getArmorSlots()) {
             if (hasUpgrade(armor, upgrade)) {
@@ -108,4 +108,9 @@ public final class ArmorUpgradeHelper {
                 || stack.is(Items.IRON_BOOTS);
     }
 
+
+    /** Extra enchantability from rose gold filigree (read by EnchantmentHelperMixin). */
+    public static int enchantabilityBonus(ItemStack stack) {
+        return stack != null && hasUpgrade(stack, ArmorUpgrade.ROSE_GOLD) ? ENCHANTABILITY_BONUS : 0;
+    }
 }

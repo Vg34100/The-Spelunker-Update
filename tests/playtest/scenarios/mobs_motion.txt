@@ -1,0 +1,125 @@
+world flat
+wait 100
+run difficulty normal
+run time set noon
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run gamemode creative
+run effect give @s minecraft:resistance infinite 3 true
+run effect give @s minecraft:regeneration infinite 2 true
+run effect give @s minecraft:saturation infinite 0 true
+hud off
+run fill -10 -61 -10 10 -61 10 minecraft:smooth_stone
+run fill -10 -60 10 10 -57 10 minecraft:deepslate_bricks
+run fill -10 -60 -10 10 -57 -10 minecraft:deepslate_bricks
+run fill 10 -60 -10 10 -57 10 minecraft:deepslate_bricks
+run fill -10 -60 -10 -10 -57 10 minecraft:deepslate_bricks
+# --- glow mucus: dropped item, then a wall sign it is used on
+run summon minecraft:item 0.5 -59.9 2.5 {Item:{id:"spelunkery:glow_mucus",count:1},NoGravity:1b,PickupDelay:32767,Age:-32768}
+run tp @s 0.5 -60 1.2 0 50
+wait 20
+screenshot m01_item_dropped
+run time set midnight
+wait 5
+screenshot m02_item_dropped_night
+run time set noon
+run kill @e[type=minecraft:item]
+run setblock -1 -58 9 minecraft:oak_wall_sign[facing=north]{front_text:{messages:["","Plain","sign",""]}}
+run setblock 2 -58 9 minecraft:oak_wall_sign[facing=north]{front_text:{messages:["","Glow","Mucus",""]}}
+run clear @s
+run item replace entity @s weapon.mainhand with spelunkery:glow_mucus 16
+run tp @s 2.5 -60 7.5 0 0
+hud on
+wait 10
+tap key.use
+wait 10
+screenshot m03_applied_day
+run time set midnight
+run tp @s 0.5 -60 6 0 0
+wait 10
+screenshot m04_signs_night
+run time set noon
+run setblock -1 -58 9 minecraft:air
+run setblock 2 -58 9 minecraft:air
+# --- snails crawling
+hud off
+run summon spelunkery:glowcap_snail -1 -60 0 {Variant:1}
+run summon spelunkery:glowcap_snail 1.5 -60 1 {Variant:2}
+run summon spelunkery:glowcap_snail 0 -60 -1.5 {Variant:3}
+run summon spelunkery:glowcap_snail 2 -60 -1 {Variant:0}
+run tp @s 0.5 -58.6 -4 0 30
+wait 10
+record v01_snails 160 1
+run kill @e[type=spelunkery:glowcap_snail]
+# --- beetles wander, then get hit
+run summon spelunkery:cinder_beetle 0 -60 2
+run summon spelunkery:cinder_beetle 2 -60 3
+run tp @s 1 -58.6 -2 0 25
+wait 10
+record v02_beetles_walk 120 1
+run gamemode survival
+run tp @s 1 -60 0.5 0 20
+run tp @e[type=spelunkery:cinder_beetle,limit=1,sort=nearest] 1 -60 2.5
+wait 5
+run damage @e[type=spelunkery:cinder_beetle,limit=1,sort=nearest] 1 minecraft:player_attack by @s
+record v03_beetle_hit 120 1
+run gamemode creative
+run effect clear @s minecraft:blindness
+run kill @e[type=spelunkery:cinder_beetle]
+# --- crab: player walks toward it, it scuttles off
+run summon spelunkery:prism_crab 0.5 -60 4.5 {Rotation:[90f,0f]}
+run gamemode survival
+run tp @s 0.5 -60 -6 0 15
+wait 30
+key key.forward down
+record v04_crab_flees 120 1
+key key.forward up
+run gamemode creative
+run kill @e[type=spelunkery:prism_crab]
+# --- olm swimming
+run fill -3 -61 -3 3 -61 3 minecraft:water
+run fill -3 -62 -3 3 -62 3 minecraft:water
+run fill -4 -63 -4 4 -63 4 minecraft:smooth_stone
+run summon spelunkery:cave_olm 0 -62 0
+run summon spelunkery:cave_olm 1 -62 1
+run tp @s 0.5 -57.5 -4.5 0 45
+wait 10
+record v05_olms 160 1
+run kill @e[type=spelunkery:cave_olm]
+run fill -3 -62 -3 3 -61 3 minecraft:smooth_stone
+# --- moths around the player at night
+run time set midnight
+run summon spelunkery:lumen_moth 0.5 -58 3
+run summon spelunkery:lumen_moth 1.5 -58.5 3.5
+run summon spelunkery:lumen_moth -0.5 -57.5 4
+run summon spelunkery:lumen_moth 0.5 -59 2.5
+run tp @s 0.5 -60 0 0 5
+wait 5
+record v06_moths 160 1
+run kill @e[type=spelunkery:lumen_moth]
+# --- gloomcrawler snuffs torches, then bites the player in the dark
+run setblock -4 -60 4 minecraft:torch
+run setblock 4 -60 5 minecraft:torch
+run setblock 3 -60 -4 minecraft:torch
+run summon spelunkery:gloomcrawler 0.5 -60 0.5
+run tp @s 0.5 -50 -9 0 50
+wait 5
+record v07_crawler_snuffs 300 2
+run fill -9 -60 -9 9 -60 9 minecraft:air replace minecraft:torch
+run gamemode survival
+hud on
+run tp @s 0.5 -60 -7 0 10
+run tp @e[type=spelunkery:gloomcrawler] 0.5 -60 3
+wait 5
+record v08_crawler_bites 160 1
+run gamemode creative
+run kill @e[type=spelunkery:gloomcrawler]
+run effect clear @s minecraft:darkness
+# --- lost miner chases and hits the player
+run summon spelunkery:lost_miner 0.5 -60 6 {Rotation:[180f,0f]}
+run gamemode survival
+run tp @s 0.5 -60 -6 0 5
+wait 5
+record v09_miner_attacks 160 1
+run gamemode creative
+quit

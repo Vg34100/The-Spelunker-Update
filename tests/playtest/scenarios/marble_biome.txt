@@ -1,0 +1,43 @@
+world normal 12345
+wait 200
+run time set noon
+run gamerule doDaylightCycle false
+run effect give @s minecraft:night_vision infinite 0 true
+run gamemode spectator
+client net.vg.spelunkery.playtest.CavernHooks#fov 90
+hud off
+server net.vg.spelunkery.playtest.CavernHooks#find spelunkery:marble_caves 0 0
+server net.vg.spelunkery.playtest.CavernHooks#view 0
+wait 100
+chat clear
+screenshot marble_caves_0_view0
+server net.vg.spelunkery.playtest.CavernHooks#view 1
+wait 100
+chat clear
+screenshot marble_caves_0_view1
+server net.vg.spelunkery.playtest.CavernHooks#view 2
+wait 100
+chat clear
+screenshot marble_caves_0_view2
+wait 140
+chat clear
+wait 60
+chat clear
+server net.vg.spelunkery.playtest.CavernHooks#find spelunkery:marble_caves 1500 -1500
+server net.vg.spelunkery.playtest.CavernHooks#view 0
+wait 100
+chat clear
+screenshot marble_caves_1_view0
+server net.vg.spelunkery.playtest.CavernHooks#view 1
+wait 100
+chat clear
+screenshot marble_caves_1_view1
+server net.vg.spelunkery.playtest.CavernHooks#view 2
+wait 100
+chat clear
+screenshot marble_caves_1_view2
+wait 140
+chat clear
+wait 60
+chat clear
+quit

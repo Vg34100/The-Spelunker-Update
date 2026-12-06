@@ -22,6 +22,7 @@ import net.minecraft.world.item.component.ItemLore;
 import net.vg.spelunkery.Spelunkery;
 
 public final class ArmorUpgradeHelper {
+    public static final int ENCHANTABILITY_BONUS = 8;
     private static final String UPGRADE_KEY = "spelunkery_armor_upgrade";
     private static final Identifier NICKEL_TOUGHNESS_ID = Spelunkery.id("nickel_plating_toughness");
     private static final Identifier ROSE_GOLD_LUCK_ID = Spelunkery.id("rose_gold_filigree_luck");
@@ -55,7 +56,14 @@ public final class ArmorUpgradeHelper {
 
         CustomData.update(DataComponents.CUSTOM_DATA, result, tag -> tag.putString(UPGRADE_KEY, upgrade.id()));
         if (isUpgradeableArmor(result) && isIronArmor(result)) {
-            result.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(java.util.List.of(), java.util.List.of(), java.util.List.of(), java.util.List.of(upgrade.modelData())));
+            result.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(java.util.List.of((float) upgrade.modelData()), java.util.List.of(), java.util.List.of(), java.util.List.of()));
+            Equippable worn = result.get(DataComponents.EQUIPPABLE);
+            if (worn != null) {
+                // Worn look follows the upgrade: assets/spelunkery/equipment/<upgrade>_iron.json
+                result.set(DataComponents.EQUIPPABLE, Equippable.builder(worn.slot()).setEquipSound(worn.equipSound())
+                        .setAsset(net.minecraft.resources.ResourceKey.create(net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID, Spelunkery.id(upgrade.equipmentAsset())))
+                        .build());
+            }
         }
 
         result.set(DataComponents.LORE, new ItemLore(java.util.List.of(
@@ -68,7 +76,9 @@ public final class ArmorUpgradeHelper {
             result.set(DataComponents.ATTRIBUTE_MODIFIERS, buildAttributeModifiers(result, Attributes.ARMOR_TOUGHNESS, NICKEL_TOUGHNESS_ID, 1.0D));
         } else if (upgrade == ArmorUpgrade.ROSE_GOLD) {
             result.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-            result.set(DataComponents.ATTRIBUTE_MODIFIERS, buildAttributeModifiers(result, Attributes.LUCK, ROSE_GOLD_LUCK_ID, 1.0D));
+            // filigree makes the piece take enchantments better
+            net.minecraft.world.item.enchantment.Enchantable enchantable = result.get(DataComponents.ENCHANTABLE);
+            result.set(DataComponents.ENCHANTABLE, new net.minecraft.world.item.enchantment.Enchantable((enchantable == null ? 0 : enchantable.value()) + ENCHANTABILITY_BONUS));
         }
 
         return result;
@@ -80,7 +90,7 @@ public final class ArmorUpgradeHelper {
         }
     }
 
-    private static int countPieces(Player player, ArmorUpgrade upgrade) {
+    public static int countPieces(Player player, ArmorUpgrade upgrade) {
         int count = 0;
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             if (hasUpgrade(player.getItemBySlot(slot), upgrade)) {

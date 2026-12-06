@@ -1,0 +1,101 @@
+{
+  "parent": "spelunkery:crystal_clear",
+  "display": {
+    "icon": {
+      "id": "spelunkery:topaz_block"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.cave_tourist.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.cave_tourist.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fungal_grottos": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "spelunkery:fungal_grottos"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "magma_vaults": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "spelunkery:magma_vaults"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "marble_caves": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "spelunkery:marble_caves"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "crystal_caverns": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "spelunkery:crystal_caverns"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fungal_grottos"
+    ],
+    [
+      "magma_vaults"
+    ],
+    [
+      "marble_caves"
+    ],
+    [
+      "crystal_caverns"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

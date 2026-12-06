@@ -1,0 +1,44 @@
+world flat
+wait 100
+run time set noon
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run gamemode creative
+hud off
+run fill -12 -61 -12 12 -61 12 minecraft:deepslate
+run fill -12 -60 12 12 -54 12 minecraft:deepslate_bricks
+run summon spelunkery:lost_miner 0.5 -60 4.5 {NoAI:1b,Rotation:[180f,0f]}
+run tp @s 0.5 -58.6 1.5 0 10
+wait 30
+screenshot 01_miner
+run kill @e[type=spelunkery:lost_miner]
+run summon spelunkery:prism_crab 0.5 -60 5.5 {Rotation:[90f,0f]}
+run tp @s 0.5 -57 -3 0 30
+wait 20
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+run tp @s 0.5 -57 1.5 0 50
+record 02_crab_flees 120 2
+run gamemode creative
+run kill @e[type=spelunkery:prism_crab]
+run setblock -5 -60 4 minecraft:torch
+run setblock 4 -60 6 minecraft:torch
+run setblock 0 -60 -4 minecraft:torch
+run setblock 6 -60 -3 minecraft:torch
+run setblock -6 -60 -5 minecraft:torch
+run time set midnight
+run summon spelunkery:gloomcrawler 0.5 -60 0.5
+run tp @s 0.5 -46 -9 0 55
+wait 10
+screenshot 03_torches_before
+record 04_crawler_snuffs 400 2
+screenshot 05_torches_after
+run execute store result score @s dummy if block -5 -60 4 minecraft:torch
+run kill @e[type=spelunkery:gloomcrawler]
+run summon spelunkery:lumen_moth 0.5 -57 4
+run summon spelunkery:lumen_moth 2.5 -56 5
+run summon spelunkery:lumen_moth -1.5 -57 6
+run summon spelunkery:lumen_moth 1.5 -58 3
+run tp @s 0.5 -58 -2 0 0
+record 06_moths_night 160 2
+quit

@@ -1,0 +1,35 @@
+{
+  "parent": "spelunkery:hot_work",
+  "display": {
+    "icon": {
+      "id": "spelunkery:bronze_ingot"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.better_than_copper.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.better_than_copper.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bronze_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:bronze_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bronze_ingot"
+    ]
+  ]
+}

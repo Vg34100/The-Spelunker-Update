@@ -6,6 +6,8 @@ import net.vg.spelunkery.registry.SpelunkeryBiomeSources;
 import net.vg.spelunkery.registry.SpelunkeryBlocks;
 import net.vg.spelunkery.registry.SpelunkeryCreativeTabs;
 import net.vg.spelunkery.registry.SpelunkeryEffects;
+import net.vg.spelunkery.registry.SpelunkeryEntities;
+import net.vg.spelunkery.registry.SpelunkerySounds;
 import net.vg.spelunkery.registry.SpelunkeryFeatures;
 import net.vg.spelunkery.registry.SpelunkeryItems;
 import net.vg.spelunkery.registry.SpelunkeryMenuTypes;
@@ -16,6 +18,8 @@ public final class Spelunkery {
 
     public static void init() {
         SpelunkeryBiomeSources.init();
+        SpelunkerySounds.init();
+        SpelunkeryEntities.init();
         SpelunkeryFeatures.init();
         SpelunkeryBlocks.init();
         SpelunkeryEffects.init();

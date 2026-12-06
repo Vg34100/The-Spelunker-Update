@@ -1,4 +1,36 @@
 {
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.dripstone_caves"
+      }
+    },
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      },
+      "additions": {
+        "sound": "spelunkery:ambient.magma_vaults.additions",
+        "tick_chance": 0.006
+      }
+    },
+    "minecraft:visual/fog_color": "#7a5836",
+    "minecraft:visual/sky_color": "#6ebc1b",
+    "minecraft:visual/water_fog_color": "#050533",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.012
+      }
+    ]
+  },
   "carvers": [
     "minecraft:cave",
     "minecraft:cave_extra_underground",
@@ -6,28 +38,7 @@
   ],
   "downfall": 0.0,
   "effects": {
-    "fog_color": 8017974,
-    "sky_color": 7257115,
-    "water_color": 4159204,
-    "water_fog_color": 329011,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.overworld.dripstone_caves"
-    },
-    "particle": {
-      "probability": 0.012,
-      "options": {
-        "type": "minecraft:white_ash"
-      }
-    }
+    "water_color": 4159204
   },
   "features": [
     [],
@@ -37,7 +48,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "minecraft:large_dripstone"
+      "minecraft:large_dripstone",
+      "spelunkery:magma_vaults_ruby_geode"
     ],
     [
       "minecraft:monster_room",
@@ -94,7 +106,10 @@
       "minecraft:red_mushroom_normal"
     ],
     [
-      "minecraft:freeze_top_layer"
+      "minecraft:freeze_top_layer",
+      "spelunkery:miner_camp",
+      "spelunkery:collapsed_smelter",
+      "spelunkery:prospector_shaft"
     ]
   ],
   "has_precipitation": false,
@@ -153,6 +168,18 @@
         "maxCount": 1,
         "minCount": 1,
         "weight": 4
+      },
+      {
+        "type": "spelunkery:gloomcrawler",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "spelunkery:lost_miner",
+        "weight": 30,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "underground_water_creature": [

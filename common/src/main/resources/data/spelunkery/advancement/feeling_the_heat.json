@@ -1,0 +1,41 @@
+{
+  "parent": "spelunkery:glow_in_the_dark",
+  "display": {
+    "icon": {
+      "id": "spelunkery:cinder_rock"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.feeling_the_heat.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.feeling_the_heat.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "magma_vaults": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "spelunkery:magma_vaults"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "magma_vaults"
+    ]
+  ]
+}

@@ -1,0 +1,26 @@
+# Rope: hand-placed rope drops itself, coil rope stays and drops nothing; new recipes load
+world flat
+wait 100
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run time set noon
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+run fill -6 -61 -6 6 -61 6 minecraft:stone
+run fill -6 -60 -6 6 -50 6 minecraft:air
+run setblock 0 -55 3 minecraft:stone
+run tp @s 0.5 -60 0.5 0 0
+server net.vg.spelunkery.playtest.BatchHooks#recipes rope rope_from_vine rope_from_dried_kelp rope_bundle pewter_ingot_from_foundry rail_from_tin
+run item replace entity @s weapon.mainhand with spelunkery:rope 4
+server net.vg.spelunkery.playtest.BatchHooks#useOn 2 -61 0
+server net.vg.spelunkery.playtest.BatchHooks#drops clear
+server net.vg.spelunkery.playtest.BatchHooks#mine 2 -60 0
+wait 5
+server net.vg.spelunkery.playtest.BatchHooks#drops hand_rope
+run item replace entity @s weapon.mainhand with spelunkery:rope_bundle
+server net.vg.spelunkery.playtest.BatchHooks#useOn 0 -55 3
+server net.vg.spelunkery.playtest.BatchHooks#around 0 -56 3
+server net.vg.spelunkery.playtest.BatchHooks#mine 0 -56 3
+wait 5
+server net.vg.spelunkery.playtest.BatchHooks#drops coil_rope
+quit

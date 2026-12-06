@@ -1,0 +1,35 @@
+{
+  "parent": "spelunkery:root",
+  "display": {
+    "icon": {
+      "id": "spelunkery:cave_olm_bucket"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.pale_pet.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.pale_pet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pale_pet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:cave_olm_bucket"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pale_pet"
+    ]
+  ]
+}

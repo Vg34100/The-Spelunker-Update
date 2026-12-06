@@ -3,7 +3,7 @@ package net.vg.spelunkery.item;
 public enum ArmorUpgrade {
     NICKEL("nickel", 1, "Nickel Plating", "+20% durability"),
     SILVER("silver", 2, "Silver Lining", "Wither immunity"),
-    ROSE_GOLD("rose_gold", 3, "Rose Gold Filigree", "Arcane filigree");
+    ROSE_GOLD("rose_gold", 3, "Rose Gold Filigree", "More ore XP, better enchanting");
 
     private final String id;
     private final int modelData;
@@ -19,6 +19,15 @@ public enum ArmorUpgrade {
 
     public String id() {
         return id;
+    }
+
+    /** Equipment asset (and item model prefix) for upgraded iron armor. */
+    public String equipmentAsset() {
+        return switch (this) {
+            case NICKEL -> "nickel_plated_iron";
+            case SILVER -> "silver_lined_iron";
+            case ROSE_GOLD -> "rose_gold_plated_iron";
+        };
     }
 
     public int modelData() {

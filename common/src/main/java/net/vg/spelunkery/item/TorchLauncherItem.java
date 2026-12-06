@@ -6,7 +6,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -50,13 +49,17 @@ public final class TorchLauncherItem extends Item {
         BlockPos anchorPos = hitResult.getBlockPos();
         Direction hitDirection = hitResult.getDirection();
         if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
-            spawnTrail(serverLevel, player.getEyePosition(), hitResult.getLocation());
+            // start the trail a little ahead of the eyes so it does not fill the first-person view
+            spawnTrail(serverLevel, start.add(player.getLookAngle().scale(1.5D)), hitResult.getLocation());
         }
-        level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 0.8F, 1.15F);
+        level.playSound(null, player.blockPosition(), net.vg.spelunkery.registry.SpelunkerySounds.TORCH_LAUNCHER_SHOOT.get(), SoundSource.PLAYERS, 0.9F, 0.9F + level.getRandom().nextFloat() * 0.2F);
 
         if (tryPlaceTorch(level, player, launcher, anchorPos.relative(hitDirection), hitDirection)
                 || tryPlaceTorch(level, player, launcher, anchorPos.above(), Direction.UP)) {
-            return InteractionResult.SUCCESS;
+            // a short reload; the held model shows the empty, flashing barrel while it runs
+            player.getCooldowns().addCooldown(launcher, 8);
+            // no arm swing: the player keeps aiming and the held model shows the shot instead
+            return InteractionResult.CONSUME;
         }
 
         if (!level.isClientSide()) {
@@ -103,9 +106,6 @@ public final class TorchLauncherItem extends Item {
             if (!player.hasInfiniteMaterials()) {
                 consumeTorch(player);
                 launcher.hurtAndBreak(1, player, player.getUsedItemHand() == InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
-            }
-            if (player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.swing(player.getUsedItemHand(), true);
             }
         }
 

@@ -1,0 +1,33 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamerule doDaylightCycle false
+run tp @s 704.5 -58 -2 0 20
+wait 40
+run fill 696 -61 -6 716 -61 14 minecraft:stone
+run setblock 700 -60 5 spelunkery:crucible[level=0]
+run setblock 700 -59 5 spelunkery:foundry[facing=north]
+run setblock 703 -60 5 spelunkery:crucible[level=1]
+run setblock 703 -59 5 spelunkery:foundry[facing=north]
+run setblock 706 -60 5 spelunkery:crucible[level=2]
+run setblock 706 -59 5 spelunkery:foundry[facing=north]
+run setblock 709 -60 5 spelunkery:crucible[level=3]
+run setblock 709 -59 5 spelunkery:foundry[facing=north]
+run setblock 703 -60 9 spelunkery:crucible[level=3]
+run setblock 706 -60 9 spelunkery:crucible[level=1]
+run gamemode spectator
+hud off
+chat clear
+run tp @s 704.5 -56.6 -1.5 0 28
+wait 60
+chat clear
+screenshot 01_front
+run tp @s 697.6 -58.2 1.2 -40 12
+wait 30
+chat clear
+screenshot 02_angle
+run tp @s 704.5 -55.6 6.2 0 62
+wait 30
+chat clear
+screenshot 03_tops

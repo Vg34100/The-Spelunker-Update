@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "id": "spelunkery:bronze_compass"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.root.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "spelunkery:block/cinder_bricks"
+  },
+  "criteria": {
+    "raw_tin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:raw_tin"
+          }
+        ]
+      }
+    },
+    "raw_nickel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:raw_nickel"
+          }
+        ]
+      }
+    },
+    "raw_silver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:raw_silver"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "raw_tin",
+      "raw_nickel",
+      "raw_silver"
+    ]
+  ]
+}

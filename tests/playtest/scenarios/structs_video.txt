@@ -1,0 +1,62 @@
+# Natural cave structures, filmed from open cave air (seed 4242)
+world normal 4242
+wait 160
+run gamerule advance_time false
+run gamerule doDaylightCycle false
+run time set noon
+run gamemode spectator
+hud off
+run effect give @s minecraft:night_vision infinite 0 true
+run tp @s -207 6 -201
+wait 260
+server net.vg.spelunkery.playtest.BatchHooks#shot hut -207 3 -201 auto 0 0
+wait 30
+screenshot n_hut_a
+record v_hut_a 90 1 0.4
+server net.vg.spelunkery.playtest.BatchHooks#shot hut -207 3 -201 auto 1 0
+wait 30
+screenshot n_hut_b
+record v_hut_b 90 1 0.4
+server net.vg.spelunkery.playtest.BatchHooks#shot hut -207 3 -201 0 0.6 0
+wait 30
+screenshot n_hut_c
+record v_hut_c 120 1 3
+run tp @s 43 -45 40
+wait 260
+server net.vg.spelunkery.playtest.BatchHooks#shot smelter 43 -48 40 auto 0 0
+wait 30
+screenshot n_smelter_a
+record v_smelter_a 90 1 0.4
+server net.vg.spelunkery.playtest.BatchHooks#shot smelter 43 -48 40 auto 1 0
+wait 30
+screenshot n_smelter_b
+record v_smelter_b 90 1 0.4
+server net.vg.spelunkery.playtest.BatchHooks#shot smelter 43 -48 40 0 0.6 0
+wait 30
+screenshot n_smelter_c
+record v_smelter_c 120 1 3
+run tp @s -123 -18 -87
+wait 260
+server net.vg.spelunkery.playtest.BatchHooks#shot ruin -123 -21 -87 auto 0 0
+wait 30
+screenshot n_ruin_a
+record v_ruin_a 90 1 0.4
+server net.vg.spelunkery.playtest.BatchHooks#shot ruin -123 -21 -87 auto 1 0
+wait 30
+screenshot n_ruin_b
+record v_ruin_b 90 1 0.4
+server net.vg.spelunkery.playtest.BatchHooks#shot ruin -123 -21 -87 0 0.6 0
+wait 30
+screenshot n_ruin_c
+record v_ruin_c 120 1 3
+run tp @s -168 75 -41
+wait 260
+server net.vg.spelunkery.playtest.BatchHooks#shot shaft -166 60 -41 auto 0 0
+wait 30
+screenshot n_shaft_a
+record v_shaft_a 90 1 0.4
+server net.vg.spelunkery.playtest.BatchHooks#shot shaft -166 60 -41 auto 1 0
+wait 30
+screenshot n_shaft_b
+record v_shaft_b 90 1 0.4
+quit

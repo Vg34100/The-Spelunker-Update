@@ -1,0 +1,22 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run effect give @s minecraft:night_vision infinite 0 true
+hud off
+chat clear
+run gamemode spectator
+run fill -8 -60 14 8 -54 14 minecraft:smooth_stone
+server net.vg.spelunkery.playtest.ShowHooks#stand 4.5 -60 11.5 180 gem:none - - -
+server net.vg.spelunkery.playtest.ShowHooks#stand 3.3 -60 11.5 180 gem:ruby - - -
+server net.vg.spelunkery.playtest.ShowHooks#stand 2.0999999999999996 -60 11.5 180 gem:sapphire - - -
+server net.vg.spelunkery.playtest.ShowHooks#stand 0.8999999999999997 -60 11.5 180 gem:topaz - - -
+server net.vg.spelunkery.playtest.ShowHooks#stand -0.30000000000000027 -60 11.5 180 gem:amethyst - - -
+server net.vg.spelunkery.playtest.ShowHooks#stand -1.5000000000000002 -60 11.5 180 gem:emerald - - -
+server net.vg.spelunkery.playtest.ShowHooks#stand -2.7 -60 11.5 180 gem:diamond - - -
+run tp @s 0.9 -59.75 6.6 0 0
+wait 50
+screenshot 01_worn_all
+run tp @s 0.9 -59.75 8.4 0 0
+wait 30
+screenshot 02_worn_close

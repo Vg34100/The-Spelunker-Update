@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "T": "spelunkery:tin_ingot",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "T T",
+    "TCT",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:hopper"
+  }
+}

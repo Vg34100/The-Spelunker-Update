@@ -56,6 +56,15 @@ public final class MinerHelmetHelper {
         CustomData.update(DataComponents.CUSTOM_DATA, result, tag -> tag.putString(GEM_KEY, gem.id()));
         result.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(
                 List.of(modelPredicate(result)), List.of(), List.of(), List.of()));
+        net.minecraft.world.item.equipment.Equippable worn = result.get(DataComponents.EQUIPPABLE);
+        if (worn != null) {
+            // Worn lamp shows the socketed gem.
+            result.set(DataComponents.EQUIPPABLE, net.minecraft.world.item.equipment.Equippable.builder(worn.slot())
+                    .setEquipSound(worn.equipSound())
+                    .setAsset(net.minecraft.resources.ResourceKey.create(net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID,
+                            net.vg.spelunkery.Spelunkery.id("miners_helmet_" + gem.id())))
+                    .build());
+        }
         result.set(DataComponents.LORE, new ItemLore(List.of(
                 Component.literal("Socketed: " + gem.title()).withStyle(ChatFormatting.GRAY),
                 Component.literal(gem.effectText()).withStyle(ChatFormatting.AQUA)
@@ -107,11 +116,13 @@ public final class MinerHelmetHelper {
 
     public static void onBlockMined(ServerPlayer player, BlockPos pos, BlockState state) {
         ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
-        if (getGem(helmet) != MinerHelmetGem.EMERALD || !isValuableMinedBlock(state)) {
+        if (!isValuableMinedBlock(state)) {
             return;
         }
-
-        ExperienceOrb.award((ServerLevel) player.level(), net.minecraft.world.phys.Vec3.atCenterOf(pos), 1);
+        if (getGem(helmet) == MinerHelmetGem.EMERALD) {
+            ExperienceOrb.award((ServerLevel) player.level(), net.minecraft.world.phys.Vec3.atCenterOf(pos), 1);
+        }
+        // Miner's Focus and rose gold filigree pay out whatever helmet is worn
         SpelunkeryGameplayHelper.onBlockMined(player, pos, state);
     }
 
@@ -132,8 +143,8 @@ public final class MinerHelmetHelper {
     private static boolean isValuableMinedBlock(BlockState state) {
         String path = state.getBlock().builtInRegistryHolder().unwrapKey().map(key -> key.identifier().getPath()).orElse("");
         return path.endsWith("_ore")
-                || path.equals("topaz_block")
-                || path.equals("ruby_block")
-                || path.equals("sapphire_block");
+                || path.equals("ruby_cluster")
+                || path.equals("sapphire_cluster")
+                || path.equals("topaz_cluster");
     }
 }

@@ -1,0 +1,30 @@
+# The camp and the ruin no longer build into each other (seed 4242)
+world normal 4242
+wait 160
+run gamerule advance_time false
+run gamerule doDaylightCycle false
+run time set noon
+run gamemode spectator
+hud off
+run effect give @s minecraft:night_vision infinite 0 true
+run tp @s -126 -15 -88
+wait 300
+server net.vg.spelunkery.playtest.BatchHooks#campView -126 -21 -88 0
+wait 30
+screenshot f_camp_a
+record v_camp_a 90 1 0.3
+server net.vg.spelunkery.playtest.BatchHooks#campView -126 -21 -88 1
+wait 20
+screenshot f_camp_b
+run tp @s 117 -38 -24
+wait 300
+server net.vg.spelunkery.playtest.BatchHooks#shot ruin 117 -43 -24 auto 0 0
+wait 30
+screenshot f_ruin_a
+record v_ruin_a 90 1 0.4
+server net.vg.spelunkery.playtest.BatchHooks#shot ruin 117 -43 -24 auto 1 0
+wait 30
+screenshot f_ruin_b
+record v_ruin_b 90 1 0.4
+server net.vg.spelunkery.playtest.BatchHooks#survey 105 -52 -36 129 -36 -12
+quit

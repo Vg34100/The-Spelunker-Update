@@ -1,0 +1,36 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run effect give @s minecraft:night_vision infinite 0 true
+hud off
+chat clear
+run gamemode spectator
+run fill -8 -60 12 8 -54 12 minecraft:smooth_stone
+server net.vg.spelunkery.playtest.ShowHooks#frames 2 -57 11 3 spelunkery:bat_wing spelunkery:rose_gold_filigree spelunkery:silver_lining
+server net.vg.spelunkery.playtest.ShowHooks#frames 3 -58 11 5 spelunkery:nickel_plating spelunkery:rose_gold_ingot spelunkery:silver_ingot minecraft:phantom_membrane minecraft:leather
+run tp @s 0.5 -57.4 8.2 0 0
+wait 40
+screenshot 01_frames
+server net.vg.spelunkery.playtest.ShowHooks#stand 3.5 -60 9.5 180 - - - - spelunkery:bat_wing spelunkery:rose_gold_filigree
+server net.vg.spelunkery.playtest.ShowHooks#stand 0.5 -60 9.5 180 - - - - spelunkery:silver_lining spelunkery:nickel_plating
+run tp @s 1.5 -58.6 5.5 0 12
+wait 40
+screenshot 02_held
+run gamemode creative
+run clear @s
+run give @s spelunkery:bat_wing
+run give @s spelunkery:rose_gold_filigree
+run give @s spelunkery:silver_lining
+run give @s spelunkery:nickel_plating
+run give @s spelunkery:rose_gold_ingot
+run give @s spelunkery:silver_ingot
+run give @s minecraft:phantom_membrane
+run give @s minecraft:leather
+run summon item 0.5 -60 6 {Item:{id:"spelunkery:bat_wing",count:1},PickupDelay:32767}
+run summon item 1.5 -60 6 {Item:{id:"spelunkery:rose_gold_filigree",count:1},PickupDelay:32767}
+run summon item 2.5 -60 6 {Item:{id:"spelunkery:silver_lining",count:1},PickupDelay:32767}
+hud on
+run tp @s 1.5 -59 3.5 0 25
+wait 40
+screenshot 03_hotbar_dropped

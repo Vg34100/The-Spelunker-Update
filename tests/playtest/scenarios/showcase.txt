@@ -1,0 +1,337 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run effect give @s minecraft:night_vision infinite 0 true
+hud off
+chat clear
+run gamemode spectator
+run setblock 11 -53 12 spelunkery:tin_ore
+run setblock 9 -53 12 spelunkery:deepslate_tin_ore
+run setblock 7 -53 12 spelunkery:raw_tin_block
+run setblock 5 -53 12 spelunkery:tin_block
+run setblock 3 -53 12 spelunkery:nickel_ore
+run setblock 1 -53 12 spelunkery:deepslate_nickel_ore
+run setblock -1 -53 12 spelunkery:raw_nickel_block
+run setblock -3 -53 12 spelunkery:nickel_block
+run setblock -5 -53 12 spelunkery:silver_ore
+run setblock -7 -53 12 spelunkery:deepslate_silver_ore
+run setblock -9 -53 12 spelunkery:raw_silver_block
+run setblock -11 -53 12 spelunkery:silver_block
+run setblock 11 -55 12 spelunkery:topaz_block
+run setblock 9 -55 12 spelunkery:ruby_block
+run setblock 7 -55 12 spelunkery:sapphire_block
+run setblock 5 -55 12 spelunkery:gem_pocket
+run setblock 3 -55 12 spelunkery:bronze_block
+run setblock 1 -55 12 spelunkery:bronze_tiles
+run setblock -1 -55 12 spelunkery:invar_block
+run setblock -3 -55 12 spelunkery:invar_tiles
+run setblock -5 -55 12 spelunkery:rose_gold_block
+run setblock -7 -55 12 spelunkery:rose_gold_tiles
+run setblock -9 -55 12 spelunkery:electrum_block
+run setblock -11 -55 12 spelunkery:electrum_tiles
+run setblock 11 -57 12 spelunkery:marble
+run setblock 9 -57 12 spelunkery:polished_marble
+run setblock 7 -57 12 spelunkery:marble_bricks
+run setblock 5 -57 12 spelunkery:marble_tiles
+run setblock 3 -57 12 spelunkery:prismatic_stone
+run setblock 1 -57 12 spelunkery:polished_prismatic_stone
+run setblock -1 -57 12 spelunkery:prismatic_bricks
+run setblock -3 -57 12 spelunkery:prismatic_tiles
+run setblock -5 -57 12 spelunkery:cinder_rock
+run setblock -7 -57 12 spelunkery:polished_cinder
+run setblock -9 -57 12 spelunkery:cinder_bricks
+run setblock -11 -57 12 spelunkery:cinder_tiles
+run setblock 11 -59 12 spelunkery:ashen_dirt
+run setblock 9 -59 12 spelunkery:charred_bones
+run setblock 7 -59 12 spelunkery:mycelium_mud
+run setblock 5 -59 12 spelunkery:mycelium_mud_bricks
+run setblock 3 -59 12 spelunkery:blue_mushroom_block
+run setblock 1 -59 12 spelunkery:bioluminescent_moss
+run setblock -1 -59 12 spelunkery:foundry[facing=north]
+run setblock -3 -59 12 spelunkery:crucible[level=0]
+run setblock -5 -59 12 spelunkery:crucible[level=1]
+run setblock -7 -59 12 spelunkery:crucible[level=2]
+run setblock -9 -59 12 spelunkery:crucible[level=3]
+run tp @s 0.5 -57.6 1.5 0 0
+wait 40
+screenshot 01_blocks_front
+run tp @s -8.5 -55.5 4.5 -35 8
+wait 40
+screenshot 02_blocks_angle
+run setblock 112 -60 4 spelunkery:marble
+run setblock 112 -60 6 spelunkery:marble_stairs[facing=south]
+run setblock 112 -60 8 spelunkery:marble_slab
+run setblock 112 -60 10 spelunkery:marble_wall
+run setblock 110 -60 4 spelunkery:polished_marble
+run setblock 110 -60 6 spelunkery:polished_marble_stairs[facing=south]
+run setblock 110 -60 8 spelunkery:polished_marble_slab
+run setblock 110 -60 10 spelunkery:polished_marble_wall
+run setblock 108 -60 4 spelunkery:marble_bricks
+run setblock 108 -60 6 spelunkery:marble_brick_stairs[facing=south]
+run setblock 108 -60 8 spelunkery:marble_brick_slab
+run setblock 108 -60 10 spelunkery:marble_brick_wall
+run setblock 106 -60 4 spelunkery:marble_tiles
+run setblock 106 -60 6 spelunkery:marble_tile_stairs[facing=south]
+run setblock 106 -60 8 spelunkery:marble_tile_slab
+run setblock 106 -60 10 spelunkery:marble_tile_wall
+run setblock 104 -60 4 spelunkery:prismatic_stone
+run setblock 104 -60 6 spelunkery:prismatic_stone_stairs[facing=south]
+run setblock 104 -60 8 spelunkery:prismatic_stone_slab
+run setblock 104 -60 10 spelunkery:prismatic_stone_wall
+run setblock 102 -60 4 spelunkery:polished_prismatic_stone
+run setblock 102 -60 6 spelunkery:polished_prismatic_stone_stairs[facing=south]
+run setblock 102 -60 8 spelunkery:polished_prismatic_stone_slab
+run setblock 102 -60 10 spelunkery:polished_prismatic_stone_wall
+run setblock 100 -60 4 spelunkery:prismatic_bricks
+run setblock 100 -60 6 spelunkery:prismatic_brick_stairs[facing=south]
+run setblock 100 -60 8 spelunkery:prismatic_brick_slab
+run setblock 100 -60 10 spelunkery:prismatic_brick_wall
+run setblock 98 -60 4 spelunkery:prismatic_tiles
+run setblock 98 -60 6 spelunkery:prismatic_tile_stairs[facing=south]
+run setblock 98 -60 8 spelunkery:prismatic_tile_slab
+run setblock 98 -60 10 spelunkery:prismatic_tile_wall
+run setblock 96 -60 4 spelunkery:cinder_rock
+run setblock 96 -60 6 spelunkery:cinder_rock_stairs[facing=south]
+run setblock 96 -60 8 spelunkery:cinder_rock_slab
+run setblock 96 -60 10 spelunkery:cinder_rock_wall
+run setblock 94 -60 4 spelunkery:polished_cinder
+run setblock 94 -60 6 spelunkery:polished_cinder_stairs[facing=south]
+run setblock 94 -60 8 spelunkery:polished_cinder_slab
+run setblock 94 -60 10 spelunkery:polished_cinder_wall
+run setblock 92 -60 4 spelunkery:cinder_bricks
+run setblock 92 -60 6 spelunkery:cinder_brick_stairs[facing=south]
+run setblock 92 -60 8 spelunkery:cinder_brick_slab
+run setblock 92 -60 10 spelunkery:cinder_brick_wall
+run setblock 90 -60 4 spelunkery:cinder_tiles
+run setblock 90 -60 6 spelunkery:cinder_tile_stairs[facing=south]
+run setblock 90 -60 8 spelunkery:cinder_tile_slab
+run setblock 90 -60 10 spelunkery:cinder_tile_wall
+run setblock 88 -60 4 spelunkery:mycelium_mud_bricks
+run setblock 88 -60 6 spelunkery:mycelium_mud_brick_stairs[facing=south]
+run setblock 88 -60 8 spelunkery:mycelium_mud_brick_slab
+run setblock 88 -60 10 spelunkery:mycelium_mud_brick_wall
+run tp @s 100.5 -53 -3.5 0 35
+wait 40
+screenshot 03_shapes
+run tp @s 107.5 -57 1.5 0 25
+wait 40
+screenshot 04_shapes_close_left
+run tp @s 94.5 -57 1.5 0 25
+wait 40
+screenshot 05_shapes_close_right
+run fill 185 -51 10 213 -51 10 minecraft:stone
+run setblock 210 -60 10 spelunkery:blue_crystal[thickness=base,vertical_direction=up]
+run setblock 210 -59 10 spelunkery:blue_crystal[thickness=middle,vertical_direction=up]
+run setblock 210 -58 10 spelunkery:blue_crystal[thickness=frustum,vertical_direction=up]
+run setblock 210 -57 10 spelunkery:blue_crystal[thickness=tip,vertical_direction=up]
+run setblock 209 -60 10 spelunkery:blue_crystal[thickness=frustum,vertical_direction=up]
+run setblock 209 -59 10 spelunkery:blue_crystal[thickness=tip,vertical_direction=up]
+run setblock 208 -60 10 spelunkery:blue_crystal[thickness=tip,vertical_direction=up]
+run setblock 210 -52 10 spelunkery:blue_crystal[thickness=base,vertical_direction=down]
+run setblock 210 -53 10 spelunkery:blue_crystal[thickness=middle,vertical_direction=down]
+run setblock 210 -54 10 spelunkery:blue_crystal[thickness=frustum,vertical_direction=down]
+run setblock 210 -55 10 spelunkery:blue_crystal[thickness=tip,vertical_direction=down]
+run setblock 209 -52 10 spelunkery:blue_crystal[thickness=frustum,vertical_direction=down]
+run setblock 209 -53 10 spelunkery:blue_crystal[thickness=tip,vertical_direction=down]
+run setblock 208 -52 10 spelunkery:blue_crystal[thickness=tip,vertical_direction=down]
+run setblock 205 -60 10 spelunkery:green_crystal[thickness=base,vertical_direction=up]
+run setblock 205 -59 10 spelunkery:green_crystal[thickness=middle,vertical_direction=up]
+run setblock 205 -58 10 spelunkery:green_crystal[thickness=frustum,vertical_direction=up]
+run setblock 205 -57 10 spelunkery:green_crystal[thickness=tip,vertical_direction=up]
+run setblock 204 -60 10 spelunkery:green_crystal[thickness=frustum,vertical_direction=up]
+run setblock 204 -59 10 spelunkery:green_crystal[thickness=tip,vertical_direction=up]
+run setblock 203 -60 10 spelunkery:green_crystal[thickness=tip,vertical_direction=up]
+run setblock 205 -52 10 spelunkery:green_crystal[thickness=base,vertical_direction=down]
+run setblock 205 -53 10 spelunkery:green_crystal[thickness=middle,vertical_direction=down]
+run setblock 205 -54 10 spelunkery:green_crystal[thickness=frustum,vertical_direction=down]
+run setblock 205 -55 10 spelunkery:green_crystal[thickness=tip,vertical_direction=down]
+run setblock 204 -52 10 spelunkery:green_crystal[thickness=frustum,vertical_direction=down]
+run setblock 204 -53 10 spelunkery:green_crystal[thickness=tip,vertical_direction=down]
+run setblock 203 -52 10 spelunkery:green_crystal[thickness=tip,vertical_direction=down]
+run setblock 200 -60 10 spelunkery:red_crystal[thickness=base,vertical_direction=up]
+run setblock 200 -59 10 spelunkery:red_crystal[thickness=middle,vertical_direction=up]
+run setblock 200 -58 10 spelunkery:red_crystal[thickness=frustum,vertical_direction=up]
+run setblock 200 -57 10 spelunkery:red_crystal[thickness=tip,vertical_direction=up]
+run setblock 199 -60 10 spelunkery:red_crystal[thickness=frustum,vertical_direction=up]
+run setblock 199 -59 10 spelunkery:red_crystal[thickness=tip,vertical_direction=up]
+run setblock 198 -60 10 spelunkery:red_crystal[thickness=tip,vertical_direction=up]
+run setblock 200 -52 10 spelunkery:red_crystal[thickness=base,vertical_direction=down]
+run setblock 200 -53 10 spelunkery:red_crystal[thickness=middle,vertical_direction=down]
+run setblock 200 -54 10 spelunkery:red_crystal[thickness=frustum,vertical_direction=down]
+run setblock 200 -55 10 spelunkery:red_crystal[thickness=tip,vertical_direction=down]
+run setblock 199 -52 10 spelunkery:red_crystal[thickness=frustum,vertical_direction=down]
+run setblock 199 -53 10 spelunkery:red_crystal[thickness=tip,vertical_direction=down]
+run setblock 198 -52 10 spelunkery:red_crystal[thickness=tip,vertical_direction=down]
+run setblock 195 -60 10 spelunkery:yellow_crystal[thickness=base,vertical_direction=up]
+run setblock 195 -59 10 spelunkery:yellow_crystal[thickness=middle,vertical_direction=up]
+run setblock 195 -58 10 spelunkery:yellow_crystal[thickness=frustum,vertical_direction=up]
+run setblock 195 -57 10 spelunkery:yellow_crystal[thickness=tip,vertical_direction=up]
+run setblock 194 -60 10 spelunkery:yellow_crystal[thickness=frustum,vertical_direction=up]
+run setblock 194 -59 10 spelunkery:yellow_crystal[thickness=tip,vertical_direction=up]
+run setblock 193 -60 10 spelunkery:yellow_crystal[thickness=tip,vertical_direction=up]
+run setblock 195 -52 10 spelunkery:yellow_crystal[thickness=base,vertical_direction=down]
+run setblock 195 -53 10 spelunkery:yellow_crystal[thickness=middle,vertical_direction=down]
+run setblock 195 -54 10 spelunkery:yellow_crystal[thickness=frustum,vertical_direction=down]
+run setblock 195 -55 10 spelunkery:yellow_crystal[thickness=tip,vertical_direction=down]
+run setblock 194 -52 10 spelunkery:yellow_crystal[thickness=frustum,vertical_direction=down]
+run setblock 194 -53 10 spelunkery:yellow_crystal[thickness=tip,vertical_direction=down]
+run setblock 193 -52 10 spelunkery:yellow_crystal[thickness=tip,vertical_direction=down]
+run setblock 190 -60 10 spelunkery:scorched_dripstone[thickness=base,vertical_direction=up]
+run setblock 190 -59 10 spelunkery:scorched_dripstone[thickness=middle,vertical_direction=up]
+run setblock 190 -58 10 spelunkery:scorched_dripstone[thickness=frustum,vertical_direction=up]
+run setblock 190 -57 10 spelunkery:scorched_dripstone[thickness=tip,vertical_direction=up]
+run setblock 189 -60 10 spelunkery:scorched_dripstone[thickness=frustum,vertical_direction=up]
+run setblock 189 -59 10 spelunkery:scorched_dripstone[thickness=tip,vertical_direction=up]
+run setblock 188 -60 10 spelunkery:scorched_dripstone[thickness=tip,vertical_direction=up]
+run setblock 190 -52 10 spelunkery:scorched_dripstone[thickness=base,vertical_direction=down]
+run setblock 190 -53 10 spelunkery:scorched_dripstone[thickness=middle,vertical_direction=down]
+run setblock 190 -54 10 spelunkery:scorched_dripstone[thickness=frustum,vertical_direction=down]
+run setblock 190 -55 10 spelunkery:scorched_dripstone[thickness=tip,vertical_direction=down]
+run setblock 189 -52 10 spelunkery:scorched_dripstone[thickness=frustum,vertical_direction=down]
+run setblock 189 -53 10 spelunkery:scorched_dripstone[thickness=tip,vertical_direction=down]
+run setblock 188 -52 10 spelunkery:scorched_dripstone[thickness=tip,vertical_direction=down]
+run tp @s 199.5 -56.5 -0.5 0 0
+wait 40
+screenshot 06_crystals
+run tp @s 204.5 -57 4.5 0 5
+wait 40
+screenshot 07_crystals_close
+run fill 292 -61 4 312 -61 12 spelunkery:mycelium_mud
+run fill 292 -53 12 312 -53 12 minecraft:stone
+run setblock 310 -60 8 spelunkery:glowcap
+run setblock 308 -60 8 spelunkery:fungal_mat
+run setblock 306 -60 8 spelunkery:bronze_lantern
+run setblock 304 -60 8 spelunkery:invar_anvil[facing=east]
+run setblock 302 -60 8 spelunkery:chipped_invar_anvil[facing=east]
+run setblock 300 -60 8 spelunkery:damaged_invar_anvil[facing=east]
+run setblock 298 -60 8 spelunkery:charred_bones[axis=y]
+run setblock 296 -60 8 spelunkery:charred_bones[axis=x]
+run setblock 294 -60 8 spelunkery:gem_pocket
+run setblock 292 -60 8 spelunkery:foundry[facing=north]
+run setblock 290 -60 8 spelunkery:crucible[level=3]
+run fill 296 -61 6 300 -61 6 spelunkery:bioluminescent_moss
+run setblock 296 -60 6 spelunkery:glowcap
+run setblock 297 -60 6 spelunkery:glowcap
+run setblock 298 -60 6 spelunkery:glowcap
+run setblock 299 -60 6 spelunkery:glowcap
+run setblock 300 -60 6 spelunkery:glowcap
+run fill 302 -60 6 306 -60 6 spelunkery:fungal_mat
+run setblock 308 -54 12 spelunkery:rope
+run setblock 308 -55 12 spelunkery:rope
+run setblock 308 -56 12 spelunkery:rope
+run setblock 308 -57 12 spelunkery:rope
+run setblock 308 -58 12 spelunkery:rope
+run setblock 304 -54 12 spelunkery:bronze_chain
+run setblock 304 -55 12 spelunkery:bronze_chain
+run setblock 304 -56 12 spelunkery:bronze_chain
+run setblock 304 -57 12 spelunkery:bronze_lantern[hanging=true]
+run setblock 297 -60 12 spelunkery:bronze_bars
+run setblock 297 -59 12 spelunkery:bronze_bars
+run setblock 297 -58 12 spelunkery:bronze_bars
+run setblock 298 -60 12 spelunkery:bronze_bars
+run setblock 298 -59 12 spelunkery:bronze_bars
+run setblock 298 -58 12 spelunkery:bronze_bars
+run setblock 299 -60 12 spelunkery:bronze_bars
+run setblock 299 -59 12 spelunkery:bronze_bars
+run setblock 299 -58 12 spelunkery:bronze_bars
+run setblock 300 -60 12 spelunkery:bronze_bars
+run setblock 300 -59 12 spelunkery:bronze_bars
+run setblock 300 -58 12 spelunkery:bronze_bars
+run tp @s 302.5 -55.5 -1.5 0 28
+wait 40
+screenshot 08_decor
+run tp @s 304.5 -58 3.5 0 15
+wait 40
+screenshot 09_decor_close
+run fill 393 -60 12 407 -55 12 minecraft:smooth_stone
+server net.vg.spelunkery.playtest.ShowHooks#frames 407 -57 11 14 spelunkery:raw_tin spelunkery:tin_ingot spelunkery:raw_nickel spelunkery:nickel_ingot spelunkery:raw_silver spelunkery:silver_ingot spelunkery:topaz_shard spelunkery:ruby spelunkery:sapphire spelunkery:bronze_ingot spelunkery:invar_ingot spelunkery:rose_gold_ingot spelunkery:electrum_ingot spelunkery:nickel_plating spelunkery:silver_lining spelunkery:rose_gold_filigree spelunkery:bronze_compass spelunkery:bronze_shield spelunkery:prospector_lens spelunkery:electrum_bow spelunkery:silver_arrow spelunkery:rope spelunkery:rope_bundle spelunkery:torch_launcher spelunkery:bat_wing spelunkery:spelunkers_brew spelunkery:dangersense_tonic spelunkery:miners_tonic
+run tp @s 400.5 -59.6 5.5 0 0
+wait 40
+screenshot 10_items_materials
+run fill 493 -60 12 507 -55 12 minecraft:smooth_stone
+server net.vg.spelunkery.playtest.ShowHooks#frames 506 -55 11 9 spelunkery:bronze_sword spelunkery:bronze_pickaxe spelunkery:bronze_axe spelunkery:bronze_shovel spelunkery:bronze_hoe spelunkery:bronze_helmet spelunkery:bronze_chestplate spelunkery:bronze_leggings spelunkery:bronze_boots spelunkery:silver_pickaxe spelunkery:silver_axe spelunkery:silver_shovel spelunkery:silver_hoe spelunkery:silver_helmet spelunkery:silver_chestplate spelunkery:silver_leggings spelunkery:silver_boots spelunkery:invar_sword spelunkery:invar_pickaxe spelunkery:invar_axe spelunkery:invar_shovel spelunkery:invar_hoe spelunkery:invar_helmet spelunkery:invar_chestplate spelunkery:invar_leggings spelunkery:invar_boots spelunkery:rose_gold_sword spelunkery:rose_gold_pickaxe spelunkery:rose_gold_axe spelunkery:rose_gold_shovel spelunkery:rose_gold_hoe spelunkery:rose_gold_helmet spelunkery:rose_gold_chestplate spelunkery:rose_gold_leggings spelunkery:rose_gold_boots spelunkery:silver_sword
+server net.vg.spelunkery.playtest.ShowHooks#frames 506 -59 11 12 up:nickel:minecraft:iron_helmet up:nickel:minecraft:iron_chestplate up:nickel:minecraft:iron_leggings up:nickel:minecraft:iron_boots up:silver:minecraft:iron_helmet up:silver:minecraft:iron_chestplate up:silver:minecraft:iron_leggings up:silver:minecraft:iron_boots up:rose_gold:minecraft:iron_helmet up:rose_gold:minecraft:iron_chestplate up:rose_gold:minecraft:iron_leggings up:rose_gold:minecraft:iron_boots
+server net.vg.spelunkery.playtest.ShowHooks#frames 506 -60 11 12 gem:none gem:ruby gem:sapphire gem:topaz gem:amethyst gem:emerald gem:diamond
+run tp @s 500.5 -59.1 4.0 0 0
+wait 40
+screenshot 11_items_gear
+server net.vg.spelunkery.playtest.ShowHooks#stand 609.5 -60 10.5 180 spelunkery:bronze_helmet spelunkery:bronze_chestplate spelunkery:bronze_leggings spelunkery:bronze_boots spelunkery:bronze_sword spelunkery:bronze_pickaxe
+server net.vg.spelunkery.playtest.ShowHooks#stand 607.5 -60 10.5 180 spelunkery:silver_helmet spelunkery:silver_chestplate spelunkery:silver_leggings spelunkery:silver_boots spelunkery:silver_sword spelunkery:silver_pickaxe
+server net.vg.spelunkery.playtest.ShowHooks#stand 605.5 -60 10.5 180 spelunkery:invar_helmet spelunkery:invar_chestplate spelunkery:invar_leggings spelunkery:invar_boots spelunkery:invar_sword spelunkery:invar_pickaxe
+server net.vg.spelunkery.playtest.ShowHooks#stand 603.5 -60 10.5 180 spelunkery:rose_gold_helmet spelunkery:rose_gold_chestplate spelunkery:rose_gold_leggings spelunkery:rose_gold_boots spelunkery:rose_gold_sword spelunkery:rose_gold_pickaxe
+server net.vg.spelunkery.playtest.ShowHooks#stand 601.5 -60 10.5 180 up:nickel:minecraft:iron_helmet up:nickel:minecraft:iron_chestplate up:nickel:minecraft:iron_leggings up:nickel:minecraft:iron_boots minecraft:iron_sword minecraft:iron_pickaxe
+server net.vg.spelunkery.playtest.ShowHooks#stand 599.5 -60 10.5 180 up:silver:minecraft:iron_helmet up:silver:minecraft:iron_chestplate up:silver:minecraft:iron_leggings up:silver:minecraft:iron_boots minecraft:iron_sword minecraft:iron_pickaxe
+server net.vg.spelunkery.playtest.ShowHooks#stand 597.5 -60 10.5 180 up:rose_gold:minecraft:iron_helmet up:rose_gold:minecraft:iron_chestplate up:rose_gold:minecraft:iron_leggings up:rose_gold:minecraft:iron_boots minecraft:iron_sword minecraft:iron_pickaxe
+run tp @s 603.5 -59.9 3.5 0 3
+wait 40
+screenshot 12_armor_sets
+server net.vg.spelunkery.playtest.ShowHooks#stand 607.5 -60 14.5 180 gem:none minecraft:iron_chestplate - - spelunkery:bronze_pickaxe minecraft:torch
+server net.vg.spelunkery.playtest.ShowHooks#stand 605.5 -60 14.5 180 gem:ruby minecraft:iron_chestplate - - spelunkery:bronze_pickaxe minecraft:torch
+server net.vg.spelunkery.playtest.ShowHooks#stand 603.5 -60 14.5 180 gem:sapphire minecraft:iron_chestplate - - spelunkery:bronze_pickaxe minecraft:torch
+server net.vg.spelunkery.playtest.ShowHooks#stand 601.5 -60 14.5 180 gem:topaz minecraft:iron_chestplate - - spelunkery:bronze_pickaxe minecraft:torch
+server net.vg.spelunkery.playtest.ShowHooks#stand 599.5 -60 14.5 180 gem:amethyst minecraft:iron_chestplate - - spelunkery:bronze_pickaxe minecraft:torch
+server net.vg.spelunkery.playtest.ShowHooks#stand 597.5 -60 14.5 180 gem:emerald minecraft:iron_chestplate - - spelunkery:bronze_pickaxe minecraft:torch
+server net.vg.spelunkery.playtest.ShowHooks#stand 595.5 -60 14.5 180 gem:diamond minecraft:iron_chestplate - - spelunkery:bronze_pickaxe minecraft:torch
+run tp @s 601.5 -59.9 20 180 3
+wait 40
+screenshot 13_miners_helmets
+server net.vg.spelunkery.playtest.ShowHooks#stand 808.5 -60 10.5 180 - - - - spelunkery:silver_sword spelunkery:bronze_shield
+server net.vg.spelunkery.playtest.ShowHooks#stand 806.5 -60 10.5 180 - - - - spelunkery:electrum_bow spelunkery:silver_arrow
+server net.vg.spelunkery.playtest.ShowHooks#stand 804.5 -60 10.5 180 - - - - spelunkery:torch_launcher spelunkery:rope_bundle
+server net.vg.spelunkery.playtest.ShowHooks#stand 802.5 -60 10.5 180 - - - - spelunkery:bronze_compass spelunkery:prospector_lens
+server net.vg.spelunkery.playtest.ShowHooks#stand 800.5 -60 10.5 180 - - - - spelunkery:bronze_axe spelunkery:bronze_shovel
+server net.vg.spelunkery.playtest.ShowHooks#stand 798.5 -60 10.5 180 - - - - spelunkery:silver_axe spelunkery:silver_hoe
+server net.vg.spelunkery.playtest.ShowHooks#stand 796.5 -60 10.5 180 - - - - spelunkery:invar_axe spelunkery:invar_shovel
+server net.vg.spelunkery.playtest.ShowHooks#stand 794.5 -60 10.5 180 - - - - spelunkery:rose_gold_axe spelunkery:rose_gold_hoe
+run tp @s 801.5 -59.9 4.5 0 3
+wait 40
+screenshot 14_held_items
+run tp @s 805.5 -59.9 7.0 0 3
+wait 40
+screenshot 15_held_items_close_left
+run tp @s 797.5 -59.9 7.0 0 3
+wait 40
+screenshot 16_held_items_close_right
+run tp @s 606.5 -59.9 6.5 0 3
+wait 40
+screenshot 12b_armor_close_left
+run tp @s 599.5 -59.9 6.5 0 3
+wait 40
+screenshot 12c_armor_close_right
+run gamemode creative
+wait 10
+client net.vg.spelunkery.playtest.ShowHooks#openCreative
+wait 10
+hud on
+client net.vg.spelunkery.playtest.ShowHooks#creativeTab 0
+wait 10
+screenshot 20_creative_1
+client net.vg.spelunkery.playtest.ShowHooks#creativeTab 0.385
+wait 10
+screenshot 21_creative_2
+client net.vg.spelunkery.playtest.ShowHooks#creativeTab 0.77
+wait 10
+screenshot 22_creative_3
+client net.vg.spelunkery.playtest.ShowHooks#creativeTab 1
+wait 10
+screenshot 23_creative_4
+screen close
+hud off
+run setblock 700 -60 3 spelunkery:foundry[facing=north]
+run tp @s 700.5 -60 1.5 0 40
+wait 20
+tap key.use
+wait 15
+hud on
+screenshot 30_foundry_gui
+screen close
+wait 5
+run setblock 704 -60 3 spelunkery:invar_anvil[facing=east]
+run tp @s 704.5 -60 1.5 0 40
+wait 20
+tap key.use
+wait 15
+screenshot 31_invar_anvil_gui
+screen close
+quit

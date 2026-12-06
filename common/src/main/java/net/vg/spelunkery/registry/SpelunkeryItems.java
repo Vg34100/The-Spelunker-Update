@@ -50,8 +50,36 @@ public final class SpelunkeryItems {
     public static final RegistrySupplier<Item> SILVER_LINING = registerSimpleItem("silver_lining");
     public static final RegistrySupplier<Item> ROSE_GOLD_FILIGREE = registerSimpleItem("rose_gold_filigree");
     public static final RegistrySupplier<Item> BAT_WING = registerSimpleItem("bat_wing");
+    public static final RegistrySupplier<Item> CAVE_OLM_BUCKET = ITEMS.register("cave_olm_bucket", () -> new net.minecraft.world.item.MobBucketItem(
+            SpelunkeryEntities.CAVE_OLM.get(), net.minecraft.world.level.material.Fluids.WATER, net.minecraft.sounds.SoundEvents.BUCKET_EMPTY_AXOLOTL,
+            props("cave_olm_bucket").stacksTo(1).component(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY)));
+    public static final RegistrySupplier<Item> EMBER = registerSimpleItem("ember");
+    public static final RegistrySupplier<Item> PEWTER_INGOT = registerSimpleItem("pewter_ingot");
+    // glowcap stew: a mushroom stew that lets you see in the dark for half a minute
+    public static final RegistrySupplier<Item> GLOWCAP_STEW = ITEMS.register("glowcap_stew", () -> new Item(props("glowcap_stew").stacksTo(1)
+            .food(net.minecraft.world.food.Foods.MUSHROOM_STEW, net.minecraft.world.item.component.Consumables.defaultFood()
+                    .onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 600)))
+                    .build())
+            .usingConvertsTo(Items.BOWL)));
+    public static final RegistrySupplier<Item> GLOWCAP_SNAIL_SPAWN_EGG = ITEMS.register("glowcap_snail_spawn_egg", () -> new net.minecraft.world.item.SpawnEggItem(props("glowcap_snail_spawn_egg").spawnEgg(SpelunkeryEntities.GLOWCAP_SNAIL.get())));
+    public static final RegistrySupplier<Item> CINDER_BEETLE_SPAWN_EGG = ITEMS.register("cinder_beetle_spawn_egg", () -> new net.minecraft.world.item.SpawnEggItem(props("cinder_beetle_spawn_egg").spawnEgg(SpelunkeryEntities.CINDER_BEETLE.get())));
+    public static final RegistrySupplier<Item> PRISM_CRAB_SPAWN_EGG = ITEMS.register("prism_crab_spawn_egg", () -> new net.minecraft.world.item.SpawnEggItem(props("prism_crab_spawn_egg").spawnEgg(SpelunkeryEntities.PRISM_CRAB.get())));
+    public static final RegistrySupplier<Item> CAVE_OLM_SPAWN_EGG = ITEMS.register("cave_olm_spawn_egg", () -> new net.minecraft.world.item.SpawnEggItem(props("cave_olm_spawn_egg").spawnEgg(SpelunkeryEntities.CAVE_OLM.get())));
+    public static final RegistrySupplier<Item> LUMEN_MOTH_SPAWN_EGG = ITEMS.register("lumen_moth_spawn_egg", () -> new net.minecraft.world.item.SpawnEggItem(props("lumen_moth_spawn_egg").spawnEgg(SpelunkeryEntities.LUMEN_MOTH.get())));
+    public static final RegistrySupplier<Item> GLOOMCRAWLER_SPAWN_EGG = ITEMS.register("gloomcrawler_spawn_egg", () -> new net.minecraft.world.item.SpawnEggItem(props("gloomcrawler_spawn_egg").spawnEgg(SpelunkeryEntities.GLOOMCRAWLER.get())));
+    public static final RegistrySupplier<Item> LOST_MINER_SPAWN_EGG = ITEMS.register("lost_miner_spawn_egg", () -> new net.minecraft.world.item.SpawnEggItem(props("lost_miner_spawn_egg").spawnEgg(SpelunkeryEntities.LOST_MINER.get())));
+    public static final RegistrySupplier<Item> GLOW_MUCUS = ITEMS.register("glow_mucus", () -> new net.vg.spelunkery.item.GlowMucusItem(props("glow_mucus")));
     public static final RegistrySupplier<Item> BRONZE_COMPASS = ITEMS.register("bronze_compass", () -> new BronzeCompassItem(props("bronze_compass").stacksTo(1)));
-    public static final RegistrySupplier<Item> BRONZE_SHIELD = ITEMS.register("bronze_shield", () -> new BronzeShieldItem(props("bronze_shield").durability(448)));
+    public static final RegistrySupplier<Item> BRONZE_SHIELD = ITEMS.register("bronze_shield", () -> new BronzeShieldItem(props("bronze_shield").durability(448)
+            // Same blocking behaviour as the vanilla shield; without it the item cannot block on 26.x.
+            .delayedComponent(net.minecraft.core.component.DataComponents.BLOCKS_ATTACKS, context -> new net.minecraft.world.item.component.BlocksAttacks(
+                    0.25F, 1.0F,
+                    java.util.List.of(new net.minecraft.world.item.component.BlocksAttacks.DamageReduction(90.0F, java.util.Optional.empty(), 0.0F, 1.0F)),
+                    new net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction(3.0F, 1.0F, 1.0F),
+                    java.util.Optional.of(context.getOrThrow(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)),
+                    java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BLOCK),
+                    java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BREAK)))
+            .component(net.minecraft.core.component.DataComponents.BREAK_SOUND, net.minecraft.sounds.SoundEvents.SHIELD_BREAK)));
     public static final RegistrySupplier<Item> PROSPECTOR_LENS = ITEMS.register("prospector_lens", () -> new ProspectorLensItem(props("prospector_lens").stacksTo(1)));
     public static final RegistrySupplier<Item> TORCH_LAUNCHER = ITEMS.register("torch_launcher", () -> new TorchLauncherItem(props("torch_launcher").stacksTo(1).durability(384)));
     public static final RegistrySupplier<Item> SPELUNKERS_BREW = ITEMS.register("spelunkers_brew", () -> new TonicItem(net.vg.spelunkery.gameplay.SpelunkeryGameplayHelper.holder(SpelunkeryEffects.SPELUNKING.get()), 20 * 180, 0, props("spelunkers_brew").stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)));
@@ -122,6 +150,8 @@ public final class SpelunkeryItems {
 
         initialized = true;
         ITEMS.register();
+        // a coal-fed cinder beetle's ember smelts 12 items (coal: 8)
+        EMBER.listen(item -> dev.architectury.registry.fuel.FuelRegistry.register(2400, item));
     }
 
     public static void registerBlockItem(String name, Supplier<? extends Block> blockSupplier) {

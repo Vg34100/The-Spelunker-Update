@@ -51,6 +51,24 @@ public final class SpelunkeryItems {
     public static final RegistrySupplier<Item> SILVER_LINING = registerSimpleItem("silver_lining");
     public static final RegistrySupplier<Item> ROSE_GOLD_FILIGREE = registerSimpleItem("rose_gold_filigree");
     public static final RegistrySupplier<Item> BAT_WING = registerSimpleItem("bat_wing");
+    public static final RegistrySupplier<Item> CAVE_OLM_BUCKET = ITEMS.register("cave_olm_bucket", () -> new net.minecraft.world.item.MobBucketItem(
+            SpelunkeryEntities.CAVE_OLM.get(), net.minecraft.world.level.material.Fluids.WATER, net.minecraft.sounds.SoundEvents.BUCKET_EMPTY_AXOLOTL,
+            new Item.Properties().stacksTo(1).component(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY)));
+    public static final RegistrySupplier<Item> EMBER = registerSimpleItem("ember");
+    public static final RegistrySupplier<Item> PEWTER_INGOT = registerSimpleItem("pewter_ingot");
+    // glowcap stew: a mushroom stew that lets you see in the dark for half a minute
+    public static final RegistrySupplier<Item> GLOWCAP_STEW = ITEMS.register("glowcap_stew", () -> new Item(new Item.Properties().stacksTo(1)
+            .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(6).saturationModifier(0.6F)
+                    .effect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 600), 1.0F)
+                    .usingConvertsTo(Items.BOWL).build())));
+    public static final RegistrySupplier<Item> GLOWCAP_SNAIL_SPAWN_EGG = ITEMS.register("glowcap_snail_spawn_egg", () -> new dev.architectury.core.item.ArchitecturySpawnEggItem(SpelunkeryEntities.GLOWCAP_SNAIL, 0x37b3ad, 0x4a4884, new Item.Properties()));
+    public static final RegistrySupplier<Item> CINDER_BEETLE_SPAWN_EGG = ITEMS.register("cinder_beetle_spawn_egg", () -> new dev.architectury.core.item.ArchitecturySpawnEggItem(SpelunkeryEntities.CINDER_BEETLE, 0x2a2420, 0xf07b22, new Item.Properties()));
+    public static final RegistrySupplier<Item> PRISM_CRAB_SPAWN_EGG = ITEMS.register("prism_crab_spawn_egg", () -> new dev.architectury.core.item.ArchitecturySpawnEggItem(SpelunkeryEntities.PRISM_CRAB, 0xbab4c3, 0x3c7ce4, new Item.Properties()));
+    public static final RegistrySupplier<Item> CAVE_OLM_SPAWN_EGG = ITEMS.register("cave_olm_spawn_egg", () -> new dev.architectury.core.item.ArchitecturySpawnEggItem(SpelunkeryEntities.CAVE_OLM, 0xf4e4dc, 0xf0919b, new Item.Properties()));
+    public static final RegistrySupplier<Item> LUMEN_MOTH_SPAWN_EGG = ITEMS.register("lumen_moth_spawn_egg", () -> new dev.architectury.core.item.ArchitecturySpawnEggItem(SpelunkeryEntities.LUMEN_MOTH, 0xb89f74, 0xfff1b8, new Item.Properties()));
+    public static final RegistrySupplier<Item> GLOOMCRAWLER_SPAWN_EGG = ITEMS.register("gloomcrawler_spawn_egg", () -> new dev.architectury.core.item.ArchitecturySpawnEggItem(SpelunkeryEntities.GLOOMCRAWLER, 0x1c1a2b, 0x8e78e6, new Item.Properties()));
+    public static final RegistrySupplier<Item> LOST_MINER_SPAWN_EGG = ITEMS.register("lost_miner_spawn_egg", () -> new dev.architectury.core.item.ArchitecturySpawnEggItem(SpelunkeryEntities.LOST_MINER, 0x00afaf, 0x6b4e2e, new Item.Properties()));
+    public static final RegistrySupplier<Item> GLOW_MUCUS = ITEMS.register("glow_mucus", () -> new net.vg.spelunkery.item.GlowMucusItem(new Item.Properties()));
     public static final RegistrySupplier<Item> BRONZE_COMPASS = ITEMS.register("bronze_compass", () -> new BronzeCompassItem(new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> BRONZE_SHIELD = ITEMS.register("bronze_shield", () -> new BronzeShieldItem(new Item.Properties().durability(448)));
     public static final RegistrySupplier<Item> PROSPECTOR_LENS = ITEMS.register("prospector_lens", () -> new ProspectorLensItem(new Item.Properties().stacksTo(1)));
@@ -126,6 +144,8 @@ public final class SpelunkeryItems {
 
         initialized = true;
         ITEMS.register();
+        // a coal-fed cinder beetle's ember smelts 12 items (coal: 8)
+        EMBER.listen(item -> dev.architectury.registry.fuel.FuelRegistry.register(2400, item));
     }
 
     public static void registerBlockItem(String name, Supplier<? extends Block> blockSupplier) {

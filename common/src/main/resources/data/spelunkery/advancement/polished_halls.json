@@ -1,0 +1,41 @@
+{
+  "parent": "spelunkery:glow_in_the_dark",
+  "display": {
+    "icon": {
+      "id": "spelunkery:polished_marble"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.polished_halls.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.polished_halls.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "marble_caves": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "spelunkery:marble_caves"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "marble_caves"
+    ]
+  ]
+}

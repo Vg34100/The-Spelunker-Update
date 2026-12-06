@@ -1,0 +1,32 @@
+world normal 12345
+wait 200
+run time set noon
+run effect give @s minecraft:night_vision infinite 0 true
+server net.vg.spelunkery.playtest.ShowHooks#fly
+hud off
+chat clear
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:crystal_caverns
+wait 160
+screenshot 40_biome_crystal_caverns
+run tp @s ~ ~ ~ ~180 10
+wait 30
+screenshot 41_biome_crystal_caverns_reverse
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:marble_caves
+wait 160
+screenshot 40_biome_marble_caves
+run tp @s ~ ~ ~ ~180 10
+wait 30
+screenshot 41_biome_marble_caves_reverse
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:magma_vaults
+wait 160
+screenshot 40_biome_magma_vaults
+run tp @s ~ ~ ~ ~180 10
+wait 30
+screenshot 41_biome_magma_vaults_reverse
+server net.vg.spelunkery.playtest.BiomeHooks#go spelunkery:fungal_grottos
+wait 160
+screenshot 40_biome_fungal_grottos
+run tp @s ~ ~ ~ ~180 10
+wait 30
+screenshot 41_biome_fungal_grottos_reverse
+quit

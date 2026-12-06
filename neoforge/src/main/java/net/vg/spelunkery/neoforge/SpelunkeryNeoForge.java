@@ -23,6 +23,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.vg.spelunkery.gameplay.SpelunkeryGameplayHelper;
+import net.vg.spelunkery.gameplay.SpelunkeryLoot;
 import net.vg.spelunkery.item.ArmorUpgradeHelper;
 import net.vg.spelunkery.item.BronzeShieldItem;
 import net.vg.spelunkery.item.MinerHelmetHelper;
@@ -37,6 +38,7 @@ public final class SpelunkeryNeoForge {
         NeoForge.EVENT_BUS.addListener(this::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(this::onBlockBreak);
         NeoForge.EVENT_BUS.addListener(this::onLivingDrops);
+        NeoForge.EVENT_BUS.addListener(this::onLootTableLoad);
         NeoForge.EVENT_BUS.addListener(this::onRegisterBrewingRecipes);
     }
 
@@ -91,6 +93,14 @@ public final class SpelunkeryNeoForge {
     private void onLivingDrops(LivingDropsEvent event) {
         if (SpelunkeryGameplayHelper.shouldDropBatWing(event.getEntity())) {
             event.getDrops().add(new ItemEntity(event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), new ItemStack(SpelunkeryItems.BAT_WING.get())));
+        }
+    }
+
+    private void onLootTableLoad(net.neoforged.neoforge.event.LootTableLoadEvent event) {
+        String inject = SpelunkeryLoot.injectFor(event.getName().getNamespace(), event.getName().getPath());
+        if (inject != null) {
+            event.getTable().addPool(net.minecraft.world.level.storage.loot.LootPool.lootPool().add(net.minecraft.world.level.storage.loot.entries.NestedLootTable.lootTableReference(
+                    net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id(inject)))).build());
         }
     }
 

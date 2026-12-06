@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "spelunkery:upgrade_silver"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "spelunkery:upgrade_silver"
+      }
+    ]
+  }
+}

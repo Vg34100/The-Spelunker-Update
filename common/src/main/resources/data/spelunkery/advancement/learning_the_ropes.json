@@ -1,0 +1,35 @@
+{
+  "parent": "spelunkery:root",
+  "display": {
+    "icon": {
+      "id": "spelunkery:rope"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.learning_the_ropes.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.learning_the_ropes.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rope": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:rope"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rope"
+    ]
+  ]
+}

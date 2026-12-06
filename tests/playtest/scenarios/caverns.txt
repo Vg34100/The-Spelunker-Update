@@ -1,0 +1,177 @@
+world normal 12345
+wait 200
+run time set noon
+run gamerule doDaylightCycle false
+run effect give @s minecraft:night_vision infinite 0 true
+run gamemode spectator
+client net.vg.spelunkery.playtest.CavernHooks#fov 90
+hud off
+server net.vg.spelunkery.playtest.CavernHooks#find spelunkery:crystal_caverns 0 0
+server net.vg.spelunkery.playtest.CavernHooks#view 0
+wait 100
+chat clear
+screenshot crystal_caverns_0_view0
+server net.vg.spelunkery.playtest.CavernHooks#view 1
+wait 100
+chat clear
+screenshot crystal_caverns_0_view1
+server net.vg.spelunkery.playtest.CavernHooks#view 2
+wait 100
+chat clear
+screenshot crystal_caverns_0_view2
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 0
+wait 140
+chat clear
+screenshot crystal_caverns_0_cut0
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 2
+wait 60
+chat clear
+screenshot crystal_caverns_0_cut2
+server net.vg.spelunkery.playtest.CavernHooks#find spelunkery:crystal_caverns 1500 -1500
+server net.vg.spelunkery.playtest.CavernHooks#view 0
+wait 100
+chat clear
+screenshot crystal_caverns_1_view0
+server net.vg.spelunkery.playtest.CavernHooks#view 1
+wait 100
+chat clear
+screenshot crystal_caverns_1_view1
+server net.vg.spelunkery.playtest.CavernHooks#view 2
+wait 100
+chat clear
+screenshot crystal_caverns_1_view2
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 0
+wait 140
+chat clear
+screenshot crystal_caverns_1_cut0
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 2
+wait 60
+chat clear
+screenshot crystal_caverns_1_cut2
+server net.vg.spelunkery.playtest.CavernHooks#find spelunkery:fungal_grottos 0 0
+server net.vg.spelunkery.playtest.CavernHooks#view 0
+wait 100
+chat clear
+screenshot fungal_grottos_0_view0
+server net.vg.spelunkery.playtest.CavernHooks#view 1
+wait 100
+chat clear
+screenshot fungal_grottos_0_view1
+server net.vg.spelunkery.playtest.CavernHooks#view 2
+wait 100
+chat clear
+screenshot fungal_grottos_0_view2
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 0
+wait 140
+chat clear
+screenshot fungal_grottos_0_cut0
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 2
+wait 60
+chat clear
+screenshot fungal_grottos_0_cut2
+server net.vg.spelunkery.playtest.CavernHooks#find spelunkery:fungal_grottos 1500 -1500
+server net.vg.spelunkery.playtest.CavernHooks#view 0
+wait 100
+chat clear
+screenshot fungal_grottos_1_view0
+server net.vg.spelunkery.playtest.CavernHooks#view 1
+wait 100
+chat clear
+screenshot fungal_grottos_1_view1
+server net.vg.spelunkery.playtest.CavernHooks#view 2
+wait 100
+chat clear
+screenshot fungal_grottos_1_view2
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 0
+wait 140
+chat clear
+screenshot fungal_grottos_1_cut0
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 2
+wait 60
+chat clear
+screenshot fungal_grottos_1_cut2
+server net.vg.spelunkery.playtest.CavernHooks#find spelunkery:magma_vaults 0 0
+server net.vg.spelunkery.playtest.CavernHooks#view 0
+wait 100
+chat clear
+screenshot magma_vaults_0_view0
+server net.vg.spelunkery.playtest.CavernHooks#view 1
+wait 100
+chat clear
+screenshot magma_vaults_0_view1
+server net.vg.spelunkery.playtest.CavernHooks#view 2
+wait 100
+chat clear
+screenshot magma_vaults_0_view2
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 0
+wait 140
+chat clear
+screenshot magma_vaults_0_cut0
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 2
+wait 60
+chat clear
+screenshot magma_vaults_0_cut2
+server net.vg.spelunkery.playtest.CavernHooks#find spelunkery:magma_vaults 1500 -1500
+server net.vg.spelunkery.playtest.CavernHooks#view 0
+wait 100
+chat clear
+screenshot magma_vaults_1_view0
+server net.vg.spelunkery.playtest.CavernHooks#view 1
+wait 100
+chat clear
+screenshot magma_vaults_1_view1
+server net.vg.spelunkery.playtest.CavernHooks#view 2
+wait 100
+chat clear
+screenshot magma_vaults_1_view2
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 0
+wait 140
+chat clear
+screenshot magma_vaults_1_cut0
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 2
+wait 60
+chat clear
+screenshot magma_vaults_1_cut2
+server net.vg.spelunkery.playtest.CavernHooks#find spelunkery:marble_caves 0 0
+server net.vg.spelunkery.playtest.CavernHooks#view 0
+wait 100
+chat clear
+screenshot marble_caves_0_view0
+server net.vg.spelunkery.playtest.CavernHooks#view 1
+wait 100
+chat clear
+screenshot marble_caves_0_view1
+server net.vg.spelunkery.playtest.CavernHooks#view 2
+wait 100
+chat clear
+screenshot marble_caves_0_view2
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 0
+wait 140
+chat clear
+screenshot marble_caves_0_cut0
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 2
+wait 60
+chat clear
+screenshot marble_caves_0_cut2
+server net.vg.spelunkery.playtest.CavernHooks#find spelunkery:marble_caves 1500 -1500
+server net.vg.spelunkery.playtest.CavernHooks#view 0
+wait 100
+chat clear
+screenshot marble_caves_1_view0
+server net.vg.spelunkery.playtest.CavernHooks#view 1
+wait 100
+chat clear
+screenshot marble_caves_1_view1
+server net.vg.spelunkery.playtest.CavernHooks#view 2
+wait 100
+chat clear
+screenshot marble_caves_1_view2
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 0
+wait 140
+chat clear
+screenshot marble_caves_1_cut0
+server net.vg.spelunkery.playtest.CavernHooks#cutaway 2
+wait 60
+chat clear
+screenshot marble_caves_1_cut2
+quit

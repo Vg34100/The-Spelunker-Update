@@ -1,0 +1,18 @@
+# Wider search for natural cave structures (seed 4242)
+world normal 4242
+wait 160
+run gamemode spectator
+hud off
+run tp @s -300 0 -60
+wait 450
+server net.vg.spelunkery.playtest.BatchHooks#structs 150
+run tp @s 150 0 -200
+wait 450
+server net.vg.spelunkery.playtest.BatchHooks#structs 150
+run tp @s -100 0 -350
+wait 450
+server net.vg.spelunkery.playtest.BatchHooks#structs 150
+run tp @s 200 0 150
+wait 450
+server net.vg.spelunkery.playtest.BatchHooks#structs 150
+quit

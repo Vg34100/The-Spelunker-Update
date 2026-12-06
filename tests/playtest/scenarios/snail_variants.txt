@@ -1,0 +1,45 @@
+world flat
+wait 100
+run time set noon
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run gamemode creative
+run fill -12 -61 -6 14 -61 8 spelunkery:mycelium_mud
+run fill -12 -60 6 14 -56 6 spelunkery:mycelium_mud_bricks
+hud off
+run setblock -9 -60 0 spelunkery:mycelium_mud
+run summon spelunkery:glowcap_snail -6.5 -60 0.5 {NoAI:1b,Rotation:[90f,0f]}
+run summon spelunkery:glowcap_snail_tidy -4 -60 0.5 {NoAI:1b,Rotation:[90f,0f]}
+run summon spelunkery:glowcap_snail_coiled -1.5 -60 0.5 {NoAI:1b,Rotation:[90f,0f]}
+run summon spelunkery:glowcap_snail_pebble 1 -60 0.5 {NoAI:1b,Rotation:[90f,0f]}
+run summon minecraft:silverfish 3 -60 0.5 {NoAI:1b,Rotation:[90f,0f]}
+run summon minecraft:rabbit 5 -60 0.5 {NoAI:1b,Rotation:[90f,0f]}
+run summon minecraft:chicken 7 -60 0.5 {NoAI:1b,Rotation:[90f,0f]}
+run summon minecraft:frog 9 -60 0.5 {NoAI:1b,Rotation:[90f,0f]}
+run tp @s 0 -59.3 -7.5 0 5
+wait 40
+screenshot 01_lineup_side
+run tp @s 0 -56.5 -6.5 0 35
+wait 20
+screenshot 02_lineup_above
+run time set midnight
+wait 20
+screenshot 03_lineup_night
+run time set noon
+run tp @s -5.5 -59.2 -1.8 -30 25
+wait 20
+screenshot 04_close_original_tidy
+run tp @s -0.5 -59.3 -1.6 -25 25
+wait 20
+screenshot 05_close_coiled_pebble
+run tp @s -2.6 -59.4 2.6 -150 22
+wait 20
+screenshot 06_close_back
+run kill @e[type=!minecraft:player]
+run summon spelunkery:glowcap_snail_tidy -3 -60 2
+run summon spelunkery:glowcap_snail_coiled 0 -60 2
+run summon spelunkery:glowcap_snail_pebble 3 -60 2
+run tp @s 0 -57.5 -3.5 0 35
+wait 20
+record 07_crawl 140 2
+quit

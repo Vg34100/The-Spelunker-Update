@@ -1,0 +1,27 @@
+# Why the ruin rejects marble cave sites
+world normal 4242
+wait 160
+run gamemode spectator
+hud off
+run tp @s -32 0 -68
+wait 400
+run place feature spelunkery:flooded_ruin -32 10 -68
+run place feature spelunkery:flooded_ruin -32 -10 -68
+run place feature spelunkery:flooded_ruin -32 -30 -68
+run place feature spelunkery:flooded_ruin -10 10 -50
+run place feature spelunkery:flooded_ruin -10 -10 -50
+run place feature spelunkery:flooded_ruin -10 -30 -50
+run place feature spelunkery:flooded_ruin -50 10 -80
+run place feature spelunkery:flooded_ruin -50 -10 -80
+run place feature spelunkery:flooded_ruin -50 -30 -80
+run place feature spelunkery:flooded_ruin -20 10 -90
+run place feature spelunkery:flooded_ruin -20 -10 -90
+run place feature spelunkery:flooded_ruin -20 -30 -90
+run place feature spelunkery:flooded_ruin -60 10 -50
+run place feature spelunkery:flooded_ruin -60 -10 -50
+run place feature spelunkery:flooded_ruin -60 -30 -50
+run place feature spelunkery:flooded_ruin 0 10 -70
+run place feature spelunkery:flooded_ruin 0 -10 -70
+run place feature spelunkery:flooded_ruin 0 -30 -70
+server net.vg.spelunkery.playtest.BatchHooks#structs 100
+quit

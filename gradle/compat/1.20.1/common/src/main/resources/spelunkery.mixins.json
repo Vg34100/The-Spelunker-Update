@@ -5,6 +5,7 @@
   "minVersion": "0.8",
   "client": [
     "client.ClientRecipeBookMixin",
+    "client.MinerHelmetArmorTextureMixin",
     "client.RecipeBookComponentMixin",
     "client.RecipeBookPageAccessor"
   ],
@@ -12,7 +13,8 @@
     "LivingEntityMixin",
     "PlayerMixin",
     "ItemStackUpgradeMixin",
-    "AnvilMenuAccessor"
+    "AnvilMenuAccessor",
+    "EnchantmentHelperMixin"
   ],
   "injectors": {
     "defaultRequire": 1

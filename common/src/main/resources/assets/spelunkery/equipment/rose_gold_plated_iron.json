@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "spelunkery:rose_gold_plated_iron"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "spelunkery:rose_gold_plated_iron"
+      }
+    ]
+  }
+}

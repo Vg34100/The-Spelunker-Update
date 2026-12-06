@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.vg.spelunkery.gameplay.SpelunkeryGameplayHelper;
+import net.vg.spelunkery.gameplay.SpelunkeryLoot;
 import net.vg.spelunkery.item.ArmorUpgradeHelper;
 import net.vg.spelunkery.item.BronzeShieldItem;
 import net.vg.spelunkery.item.MinerHelmetHelper;
@@ -51,6 +52,13 @@ public final class SpelunkeryFabric implements ModInitializer {
             net.minecraft.world.entity.Entity sourceEntity = source.getDirectEntity() != null ? source.getDirectEntity() : source.getEntity();
             if (sourceEntity instanceof net.minecraft.world.entity.LivingEntity attacker) {
                 BronzeShieldItem.tryBash(entity, attacker);
+            }
+        });
+        net.fabricmc.fabric.api.loot.v3.LootTableEvents.MODIFY.register((key, tableBuilder, lootSource, registries) -> {
+            String inject = SpelunkeryLoot.injectFor(key.identifier().getNamespace(), key.identifier().getPath());
+            if (inject != null && lootSource.isBuiltin()) {
+                tableBuilder.withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool().add(net.minecraft.world.level.storage.loot.entries.NestedLootTable.lootTableReference(
+                        net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id(inject)))));
             }
         });
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {

@@ -15,6 +15,21 @@ public final class SpelunkeryNeoForgeClient {
     }
 
     @SubscribeEvent
+    public static void onRegisterLayers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions event) {
+        net.vg.spelunkery.client.SpelunkeryClient.registerCaveLifeLayers(event::registerLayerDefinition);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        net.vg.spelunkery.client.SpelunkeryClient.registerCaveLifeRenderers(new net.vg.spelunkery.client.SpelunkeryClient.RendererSink() {
+            @Override
+            public <T extends net.minecraft.world.entity.Entity> void register(net.minecraft.world.entity.EntityType<? extends T> type, net.minecraft.client.renderer.entity.EntityRendererProvider<T> provider) {
+                event.registerEntityRenderer(type, provider);
+            }
+        });
+    }
+
+    @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         // Block render layers are now data-driven in MC 26.1.2 — set via block state JSON render_type field.
         // Item model predicates (bow/shield/helmet) are now data-driven — see assets/spelunkery/items/.

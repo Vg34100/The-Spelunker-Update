@@ -1,0 +1,115 @@
+world flat
+wait 100
+run time set noon
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run gamemode creative
+hud off
+run fill -16 -61 -6 20 -61 6 minecraft:stone
+run fill -16 -61 -6 -6 -61 6 spelunkery:mycelium_mud
+run fill -4 -61 -2 -2 -61 2 spelunkery:cinder_rock
+run fill 0 -61 -2 2 -61 2 minecraft:calcite
+run fill 4 -61 -1 6 -61 1 minecraft:water
+run fill 3 -62 -2 7 -62 2 spelunkery:marble
+run fill -16 -60 6 20 -56 6 minecraft:deepslate_bricks
+run summon spelunkery:glowcap_snail -14.5 -60 0.5 {NoAI:1b,Variant:0,Rotation:[90f,0f]}
+run summon spelunkery:glowcap_snail -12.5 -60 0.5 {NoAI:1b,Variant:1,Rotation:[90f,0f]}
+run summon spelunkery:glowcap_snail -10.5 -60 0.5 {NoAI:1b,Variant:2,Rotation:[90f,0f]}
+run summon spelunkery:glowcap_snail -8.5 -60 0.5 {NoAI:1b,Variant:3,Rotation:[90f,0f]}
+run summon spelunkery:cinder_beetle -2.5 -60 0.5 {NoAI:1b,Rotation:[90f,0f]}
+run summon spelunkery:prism_crab 1.5 -60 0.5 {NoAI:1b,Rotation:[0f,0f]}
+run summon spelunkery:cave_olm 5.5 -61 0.5 {NoAI:1b,Rotation:[90f,0f]}
+run summon spelunkery:lumen_moth 9.5 -59.2 0.5 {NoAI:1b,Rotation:[90f,0f]}
+run summon spelunkery:gloomcrawler 13.5 -60 0.5 {NoAI:1b,Rotation:[90f,0f]}
+run summon spelunkery:lost_miner 17.5 -60 0.5 {NoAI:1b,Rotation:[0f,0f]}
+run tp @s -11.5 -58.8 -3.5 0 25
+wait 60
+screenshot 01_snail_variants
+run time set midnight
+wait 10
+screenshot 02_snail_variants_night
+run time set noon
+run tp @s -2.5 -59 -2.2 -20 25
+wait 10
+screenshot 03_beetle
+run tp @s 1.5 -59 -2.4 -5 25
+wait 10
+screenshot 04_crab
+run tp @s 5.5 -59 -2.2 0 40
+wait 10
+screenshot 05_olm
+run tp @s 9.5 -59 -2.2 0 15
+wait 10
+screenshot 06_moth
+run tp @s 13.5 -59 -2.6 -15 25
+wait 10
+screenshot 07_crawler
+run tp @s 17.5 -58.4 -3 0 5
+wait 10
+screenshot 08_miner
+run tp @s 3 -57 -9 0 20
+wait 10
+screenshot 09_all_day
+run time set midnight
+wait 10
+screenshot 10_all_night
+run time set noon
+run summon spelunkery:glowcap_snail -11.5 -60 3.5 {NoAI:1b,Variant:2,MucusTime:30,Rotation:[180f,0f]}
+run tp @s -11.5 -59 1 0 35
+wait 50
+screenshot 11_mucus_drop
+run give @s spelunkery:glow_mucus 3
+run tp @s -11.5 -59 0.8 0 40
+hud on
+wait 10
+screenshot 12_mucus_item
+hud off
+run kill @e[type=!minecraft:player]
+run fill -16 -60 -6 20 -57 5 minecraft:air
+run fill -10 -61 -10 10 -61 10 minecraft:deepslate
+run fill -10 -60 10 10 -55 10 minecraft:deepslate_bricks
+run setblock -4 -60 4 minecraft:torch
+run setblock 3 -60 5 minecraft:torch
+run setblock 0 -60 -3 minecraft:torch
+run setblock 5 -60 -2 minecraft:torch
+run setblock -3 -59 9 minecraft:wall_torch[facing=north]
+run time set midnight
+run summon spelunkery:gloomcrawler 0.5 -60 0.5
+run tp @s 0.5 -52 -7 0 50
+wait 20
+record 13_crawler_snuffs 300 2
+run kill @e[type=spelunkery:gloomcrawler]
+run time set noon
+run summon spelunkery:prism_crab 0.5 -60 3.5 {Rotation:[180f,0f]}
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+run tp @s 0.5 -60 -4 0 20
+wait 10
+record 14_crab_flees 30 2
+run tp @s 0.5 -60 2 0 20
+record 15_crab_flees 120 2
+run gamemode creative
+run kill @e[type=spelunkery:prism_crab]
+run summon spelunkery:cinder_beetle 0.5 -60 3.5 {Rotation:[180f,0f]}
+run tp @s 0.5 -59.5 1 0 25
+wait 10
+run damage @e[type=spelunkery:cinder_beetle,limit=1] 1 minecraft:player_attack by @s
+wait 3
+screenshot 16_beetle_puff
+record 17_beetle_puff 60 2
+run kill @e[type=!minecraft:player]
+run fill -3 -61 -3 3 -61 3 minecraft:water
+run summon spelunkery:cave_olm 0.5 -61 0.5
+run summon spelunkery:cave_olm -1.5 -61 -1.5
+run tp @s 0.5 -57 -4 0 50
+record 18_olm_swims 120 2
+run summon spelunkery:lumen_moth 0.5 -57 3
+run summon spelunkery:lumen_moth 2.5 -56 3
+run summon spelunkery:lumen_moth -1.5 -57 4
+run tp @s 0.5 -57 -4 0 10
+record 19_moths 120 2
+run summon spelunkery:lost_miner 0.5 -60 6 {Rotation:[180f,0f]}
+run gamemode survival
+run tp @s 0.5 -60 -2 0 0
+record 20_miner 120 2
+quit

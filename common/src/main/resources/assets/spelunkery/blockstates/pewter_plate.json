@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "food=0": {
+      "model": "spelunkery:block/pewter_plate"
+    },
+    "food=1": {
+      "model": "spelunkery:block/pewter_plate_bread"
+    },
+    "food=2": {
+      "model": "spelunkery:block/pewter_plate_cooked_beef"
+    },
+    "food=3": {
+      "model": "spelunkery:block/pewter_plate_cooked_porkchop"
+    },
+    "food=4": {
+      "model": "spelunkery:block/pewter_plate_cooked_chicken"
+    },
+    "food=5": {
+      "model": "spelunkery:block/pewter_plate_cooked_mutton"
+    },
+    "food=6": {
+      "model": "spelunkery:block/pewter_plate_cooked_cod"
+    },
+    "food=7": {
+      "model": "spelunkery:block/pewter_plate_cooked_salmon"
+    },
+    "food=8": {
+      "model": "spelunkery:block/pewter_plate_baked_potato"
+    },
+    "food=9": {
+      "model": "spelunkery:block/pewter_plate_apple"
+    },
+    "food=10": {
+      "model": "spelunkery:block/pewter_plate_cookie"
+    },
+    "food=11": {
+      "model": "spelunkery:block/pewter_plate_pumpkin_pie"
+    }
+  }
+}

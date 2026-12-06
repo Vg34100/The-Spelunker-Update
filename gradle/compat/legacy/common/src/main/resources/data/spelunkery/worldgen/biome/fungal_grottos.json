@@ -93,7 +93,10 @@
       "spelunkery:fungal_huge_blue_mushroom"
     ],
     [
-      "minecraft:freeze_top_layer"
+      "minecraft:freeze_top_layer",
+      "spelunkery:miner_camp",
+      "spelunkery:mycologist_hut",
+      "spelunkery:prospector_shaft"
     ]
   ],
   "has_precipitation": true,
@@ -152,6 +155,18 @@
         "maxCount": 1,
         "minCount": 1,
         "weight": 4
+      },
+      {
+        "type": "spelunkery:gloomcrawler",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "spelunkery:lost_miner",
+        "weight": 30,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "underground_water_creature": [

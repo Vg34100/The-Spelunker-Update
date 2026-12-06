@@ -1,0 +1,91 @@
+world flat
+wait 100
+run time set noon
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run gamemode creative
+hud off
+run fill -6 -61 -6 6 -61 6 minecraft:smooth_stone
+run summon spelunkery:cave_olm 0.5 -60 0.5 {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[0f,0f]}
+run gamemode spectator
+run tp @s 0.500 -60.970 1.700 -180.0 22.6
+wait 4
+screenshot cave_olm_00
+run tp @s 1.100 -60.970 1.539 150.0 22.6
+wait 4
+screenshot cave_olm_01
+run tp @s 1.539 -60.970 1.100 120.0 22.6
+wait 4
+screenshot cave_olm_02
+run tp @s 1.700 -60.970 0.500 90.0 22.6
+wait 4
+screenshot cave_olm_03
+run tp @s 1.539 -60.970 -0.100 60.0 22.6
+wait 4
+screenshot cave_olm_04
+run tp @s 1.100 -60.970 -0.539 30.0 22.6
+wait 4
+screenshot cave_olm_05
+run tp @s 0.500 -60.970 -0.700 0.0 22.6
+wait 4
+screenshot cave_olm_06
+run tp @s -0.100 -60.970 -0.539 -30.0 22.6
+wait 4
+screenshot cave_olm_07
+run tp @s -0.539 -60.970 -0.100 -60.0 22.6
+wait 4
+screenshot cave_olm_08
+run tp @s -0.700 -60.970 0.500 -90.0 22.6
+wait 4
+screenshot cave_olm_09
+run tp @s -0.539 -60.970 1.100 -120.0 22.6
+wait 4
+screenshot cave_olm_10
+run tp @s -0.100 -60.970 1.539 -150.0 22.6
+wait 4
+screenshot cave_olm_11
+run kill @e[type=spelunkery:cave_olm]
+run gamemode creative
+run summon minecraft:item 0.5 -60.9 3.5 {Item:{id:"spelunkery:glow_mucus",count:1},NoGravity:1b,PickupDelay:32767,Age:-32768}
+run tp @s 0.5 -61 2.3 0 35
+wait 20
+screenshot m01_item_dropped
+run time set midnight
+wait 10
+screenshot m02_item_dropped_night
+run time set noon
+run kill @e[type=minecraft:item]
+run clear @s
+run give @s spelunkery:glow_mucus 16
+run give @s minecraft:glow_ink_sac 16
+run give @s minecraft:item_frame 4
+run give @s minecraft:oak_sign 4
+hud on
+run tp @s 0.5 -60 -3 0 10
+wait 10
+screenshot m03_in_hand
+screen inventory
+wait 10
+screenshot m04_inventory
+screen close
+run setblock -1 -60 3 minecraft:oak_sign[rotation=8]{front_text:{messages:["Plain","sign","",""]}}
+run setblock 2 -60 3 minecraft:oak_sign[rotation=8]{front_text:{messages:["Glow","Mucus","",""]}}
+run fill -3 -60 4 4 -57 4 minecraft:deepslate_bricks
+run time set midnight
+run item replace entity @s weapon.mainhand with spelunkery:glow_mucus 16
+run tp @s 2.5 -60 1.2 0 25
+wait 10
+tap key.use
+wait 10
+run tp @s 1 -60 0.3 0 18
+wait 10
+screenshot m05_signs_night
+hud off
+wait 2
+screenshot m06_signs_night_nohud
+hud on
+chat clear
+run recipe give @s spelunkery:glow_item_frame_from_glow_mucus
+wait 10
+screenshot m07_recipe_chat
+quit

@@ -1,0 +1,44 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run effect give @s minecraft:night_vision infinite 0 true
+hud off
+chat clear
+run gamemode spectator
+run fill -8 -60 12 8 -54 12 minecraft:smooth_stone
+server net.vg.spelunkery.playtest.ShowHooks#frames 3 -57 11 7 minecraft:pointed_dripstone spelunkery:red_crystal spelunkery:blue_crystal spelunkery:green_crystal spelunkery:yellow_crystal
+server net.vg.spelunkery.playtest.ShowHooks#frames 3 -58 11 7 spelunkery:ruby spelunkery:sapphire spelunkery:topaz_shard spelunkery:raw_tin spelunkery:raw_nickel spelunkery:raw_silver
+run tp @s 0.5 -57.4 7.5 0 0
+wait 40
+screenshot 01_frames
+run setblock 4 -60 10 minecraft:pointed_dripstone[thickness=frustum,vertical_direction=up]
+run setblock 4 -59 10 minecraft:pointed_dripstone[thickness=tip,vertical_direction=up]
+run setblock 2 -60 10 spelunkery:red_crystal[thickness=frustum,vertical_direction=up]
+run setblock 2 -59 10 spelunkery:red_crystal[thickness=tip,vertical_direction=up]
+run setblock 0 -60 10 spelunkery:blue_crystal[thickness=frustum,vertical_direction=up]
+run setblock 0 -59 10 spelunkery:blue_crystal[thickness=tip,vertical_direction=up]
+run setblock -2 -60 10 spelunkery:green_crystal[thickness=frustum,vertical_direction=up]
+run setblock -2 -59 10 spelunkery:green_crystal[thickness=tip,vertical_direction=up]
+run setblock -4 -60 10 spelunkery:yellow_crystal[thickness=frustum,vertical_direction=up]
+run setblock -4 -59 10 spelunkery:yellow_crystal[thickness=tip,vertical_direction=up]
+server net.vg.spelunkery.playtest.ShowHooks#stand 3.5 -60 7.5 180 - - - - spelunkery:red_crystal spelunkery:blue_crystal
+server net.vg.spelunkery.playtest.ShowHooks#stand 0.5 -60 7.5 180 - - - - spelunkery:green_crystal spelunkery:yellow_crystal
+server net.vg.spelunkery.playtest.ShowHooks#stand -2.5 -60 7.5 180 - - - - minecraft:pointed_dripstone spelunkery:ruby
+run tp @s 0.5 -58.6 3.2 0 12
+wait 40
+screenshot 02_blocks_and_held
+run gamemode creative
+run clear @s
+run give @s spelunkery:red_crystal
+run give @s spelunkery:blue_crystal
+run give @s spelunkery:green_crystal
+run give @s spelunkery:yellow_crystal
+run give @s minecraft:pointed_dripstone
+run give @s spelunkery:ruby
+run give @s spelunkery:sapphire
+run give @s spelunkery:topaz_shard
+hud on
+run tp @s 0.5 -60 4.5 0 10
+wait 40
+screenshot 03_hotbar

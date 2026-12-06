@@ -1,0 +1,41 @@
+world normal 12345
+wait 200
+run time set noon
+run gamerule doDaylightCycle false
+run effect give @s minecraft:night_vision infinite 0 true
+run gamemode spectator
+client net.vg.spelunkery.playtest.CavernHooks#fov 70
+hud off
+run tp @s 0 140 0 0 18
+wait 60
+run fill ~-12 ~-3 ~-12 ~12 ~-3 ~12 minecraft:deepslate_tiles
+run fill ~0 ~-2 ~8 ~1 ~0 ~9 spelunkery:mycelium_mud
+run setblock ~0 ~1 ~8 spelunkery:fungal_mat
+run fill ~-5 ~-2 ~5 ~-4 ~0 ~6 spelunkery:bioluminescent_moss
+run setblock ~-5 ~1 ~5 spelunkery:glowcap
+run fill ~-8 ~-2 ~0 ~-7 ~0 ~1 spelunkery:mycelium_mud_bricks
+run setblock ~-8 ~1 ~0 spelunkery:mycelium_mud_brick_stairs[facing=south]
+run fill ~-5 ~-2 ~-5 ~-4 ~0 ~-4 spelunkery:mycelium_mud_bricks
+run setblock ~-5 ~1 ~-5 spelunkery:mycelium_mud_brick_wall
+run fill ~0 ~-2 ~-8 ~1 ~0 ~-7 spelunkery:mycelium_mud_bricks
+run setblock ~0 ~1 ~-8 spelunkery:mycelium_mud_brick_slab
+run fill ~5 ~-2 ~-5 ~6 ~0 ~-4 spelunkery:blue_mushroom_block
+run fill ~8 ~-2 ~0 ~9 ~0 ~1 minecraft:red_mushroom_block
+run fill ~5 ~-2 ~5 ~6 ~0 ~6 minecraft:mushroom_stem
+wait 40
+chat clear
+record ring 240 1 1.5
+server net.vg.spelunkery.playtest.CavernHooks#find spelunkery:fungal_grottos 0 0
+server net.vg.spelunkery.playtest.CavernHooks#view 0
+wait 100
+chat clear
+record view0 120 1 1.5
+server net.vg.spelunkery.playtest.CavernHooks#view 1
+wait 100
+chat clear
+record view1 120 1 1.5
+server net.vg.spelunkery.playtest.CavernHooks#view 2
+wait 100
+chat clear
+record view2 120 1 1.5
+quit

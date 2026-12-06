@@ -1,0 +1,22 @@
+world flat
+wait 100
+run time set noon
+run weather clear
+run effect give @s minecraft:night_vision 99999 0 true
+hud off
+chat clear
+run gamemode spectator
+run fill -8 -60 14 8 -54 14 minecraft:smooth_stone
+run summon armor_stand 4.5 -60 11.5 {Rotation:[180f,0f],ArmorItems:[{},{},{},{id:"spelunkery:miners_helmet",Count:1b}]}
+run summon armor_stand 3.3 -60 11.5 {Rotation:[180f,0f],ArmorItems:[{},{},{},{id:"spelunkery:miners_helmet",Count:1b,tag:{spelunkery_miner_helmet_gem:"ruby"}}]}
+run summon armor_stand 2.1 -60 11.5 {Rotation:[180f,0f],ArmorItems:[{},{},{},{id:"spelunkery:miners_helmet",Count:1b,tag:{spelunkery_miner_helmet_gem:"sapphire"}}]}
+run summon armor_stand 0.9 -60 11.5 {Rotation:[180f,0f],ArmorItems:[{},{},{},{id:"spelunkery:miners_helmet",Count:1b,tag:{spelunkery_miner_helmet_gem:"topaz"}}]}
+run summon armor_stand -0.3 -60 11.5 {Rotation:[180f,0f],ArmorItems:[{},{},{},{id:"spelunkery:miners_helmet",Count:1b,tag:{spelunkery_miner_helmet_gem:"amethyst"}}]}
+run summon armor_stand -1.5 -60 11.5 {Rotation:[180f,0f],ArmorItems:[{},{},{},{id:"spelunkery:miners_helmet",Count:1b,tag:{spelunkery_miner_helmet_gem:"emerald"}}]}
+run summon armor_stand -2.7 -60 11.5 {Rotation:[180f,0f],ArmorItems:[{},{},{},{id:"spelunkery:miners_helmet",Count:1b,tag:{spelunkery_miner_helmet_gem:"diamond"}}]}
+run tp @s 0.9 -59.75 6.6 0 0
+wait 50
+screenshot 01_worn_all
+run tp @s 0.9 -59.75 8.4 0 0
+wait 30
+screenshot 02_worn_close
