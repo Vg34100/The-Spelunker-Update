@@ -56,6 +56,35 @@ public class ProspectorShaftFeature extends Feature<NoneFeatureConfiguration> {
         Direction side = along.getClockWise();
         BlockPos mouth = new BlockPos(floor.getX(), surface, floor.getZ());
 
+        BlockState turf = level.getBlockState(mouth.below()).hasBlockEntity() || !level.getBlockState(mouth.below()).isCollisionShapeFullBlock(level, mouth.below()) ? Blocks.GRASS_BLOCK.defaultBlockState() : level.getBlockState(mouth.below());
+        // on the surface: clear trees and plants, lay a stone collar round the mouth
+        for (int a = -3; a <= 7; a++) {
+            for (int b = -3; b <= 3; b++) {
+                BlockPos column = at(mouth, along, a, side, b);
+                for (int y = 0; y <= 9; y++) {
+                    BlockPos p = column.above(y);
+                    BlockState state = level.getBlockState(p);
+                    if (state.isAir() || !state.getFluidState().isEmpty() || state.hasBlockEntity()) continue;
+                    if (clearable(level, p) || state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS)) set(level, p, Blocks.AIR.defaultBlockState());
+                }
+            }
+        }
+        // level the spot the natural way: a shallow uneven bowl cut into any slope, a mound of the local ground under any dip;
+        // done before the shaft is dug, so the shaft cuts through the mound and stays open to the sky
+        BlockPos shed = at(mouth, along, 5, side, 0);
+        BlockState earth = groundNear(level, mouth, 4);
+        clearDome(level, mouth, random, 4.5F, 4);
+        clearDome(level, shed, random, 3.0F, 4);
+        foundation(level, mouth, 3.5F, 3, earth, turf);
+        foundation(level, shed, 2.0F, 3, earth, turf);
+        for (int a = -3; a <= 3; a++) {
+            for (int b = -3; b <= 3; b++) {
+                if (Math.abs(a) <= 1 && Math.abs(b) <= 1) continue;
+                BlockPos ground = at(mouth, along, a, side, b).below();
+                fillDown(level, ground, random.nextInt(4) == 0 ? Blocks.GRAVEL.defaultBlockState() : Blocks.COBBLESTONE.defaultBlockState());
+            }
+        }
+
         // the shaft: three wide, timbered with corner posts and a ring of planks every five blocks
         BlockState post = Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
         for (int y = floor.getY(); y < surface; y++) {
@@ -101,34 +130,6 @@ public class ProspectorShaftFeature extends Feature<NoneFeatureConfiguration> {
         setLoot(level, random, chest, "chests/prospector_shaft");
         set(level, at(floor, along, -1, side, 1), Blocks.BARREL.defaultBlockState());
         set(level, at(floor, along, -1, side, 1).above(), SpelunkeryBlocks.BRONZE_LANTERN.get().defaultBlockState());
-
-        BlockState turf = level.getBlockState(mouth.below()).hasBlockEntity() || !level.getBlockState(mouth.below()).isCollisionShapeFullBlock(level, mouth.below()) ? Blocks.GRASS_BLOCK.defaultBlockState() : level.getBlockState(mouth.below());
-        // on the surface: clear trees and plants, lay a stone collar round the mouth
-        for (int a = -3; a <= 7; a++) {
-            for (int b = -3; b <= 3; b++) {
-                BlockPos column = at(mouth, along, a, side, b);
-                for (int y = 0; y <= 9; y++) {
-                    BlockPos p = column.above(y);
-                    BlockState state = level.getBlockState(p);
-                    if (state.isAir() || !state.getFluidState().isEmpty() || state.hasBlockEntity()) continue;
-                    if (clearable(level, p) || state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS)) set(level, p, Blocks.AIR.defaultBlockState());
-                }
-            }
-        }
-        // level the spot the natural way: a shallow uneven bowl cut into any slope, a mound of the local ground under any dip
-        BlockPos shed = at(mouth, along, 5, side, 0);
-        BlockState earth = groundNear(level, mouth, 4);
-        clearDome(level, mouth, random, 4.5F, 4);
-        clearDome(level, shed, random, 3.0F, 4);
-        foundation(level, mouth, 3.5F, 3, earth, turf);
-        foundation(level, shed, 2.0F, 3, earth, turf);
-        for (int a = -3; a <= 3; a++) {
-            for (int b = -3; b <= 3; b++) {
-                if (Math.abs(a) <= 1 && Math.abs(b) <= 1) continue;
-                BlockPos ground = at(mouth, along, a, side, b).below();
-                fillDown(level, ground, random.nextInt(4) == 0 ? Blocks.GRAVEL.defaultBlockState() : Blocks.COBBLESTONE.defaultBlockState());
-            }
-        }
 
         // the headframe: four posts, a frame of beams, a crossbeam with the pulley and the rope down the middle
         BlockState log = Blocks.SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
