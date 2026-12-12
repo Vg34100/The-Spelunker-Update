@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -182,6 +183,11 @@ public class ProspectorShaftFeature extends Feature<NoneFeatureConfiguration> {
         set(level, at(mouth, along, 5, side, 1), Blocks.CRAFTING_TABLE.defaultBlockState());
         CaveSite.place(level, at(mouth, along, 7, side, 0), SpelunkeryBlocks.RAW_TIN_BLOCK.get().defaultBlockState());
         CaveSite.place(level, at(mouth, along, 7, side, 1), (random.nextBoolean() ? SpelunkeryBlocks.RAW_NICKEL_BLOCK : SpelunkeryBlocks.RAW_SILVER_BLOCK).get().defaultBlockState());
+        // fences go down one at a time with no neighbours yet, so join the rails and braces up once everything is placed
+        for (BlockPos p : BlockPos.betweenClosed(mouth.offset(-8, -1, -8), mouth.offset(8, 7, 8))) {
+            BlockState state = level.getBlockState(p);
+            if (state.is(BlockTags.FENCES)) level.setBlock(p, Block.updateFromNeighbourShapes(state, level, p), 2);
+        }
         return true;
     }
 
