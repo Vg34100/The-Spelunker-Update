@@ -2,12 +2,12 @@
 
 ## 1.5.0
 
-the big art + cave life update!
+the big art + cave life update
 
 - **everything redrawn**: all the textures got a fresh look, plus a new foundry, miner's helmet, 3D bronze shield and 3D torch launcher
-- **caves feel alive now**: glowcap snails, ember-eating cinder beetles, prism crabs, lumen moths, gloomcrawlers, lost miners and cave olms you can scoop up in a bucket
+- **cave life**: glowcap snails, ember-eating cinder beetles, prism crabs, lumen moths, gloomcrawlers, lost miners and cave olms you can scoop up in a bucket
 - **things to find**: miner's camps, mycologist huts, collapsed smelters, flooded ruins and prospector shafts hidden in the caves, plus gem geodes
-- **new stuff to make**: pewter tableware (plates actually hold food!), rope, rope coils and glowcap stew
+- **new stuff to make**: pewter tableware (plates actually hold food), rope, rope coils and glowcap stew
 - a bunch of fixes, including a worldgen crash on 26.x, and it now runs on NeoForge 26.1 and 26.1.1
 
 works on 1.20.1 (fabric/forge) and 1.21 through 26.3 (fabric/neoforge)
