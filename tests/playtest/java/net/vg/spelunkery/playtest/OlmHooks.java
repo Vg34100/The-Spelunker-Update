@@ -23,16 +23,16 @@ public final class OlmHooks {
         }
         if (olm == null) { Playtest.note("no cave olm found"); return; }
         //#if >=26.1
-        InteractionResult result = player.interactOn(olm, InteractionHand.MAIN_HAND, olm.position());
+        InteractionResult result = player.interactOn(olm, InteractionHand.MAIN_HAND, olm.position()); // playtest-allow: dev scenarios (mucus_olm, olm_*); release_check scoops with a real click
         //#else
-        //InteractionResult result = player.interactOn(olm, InteractionHand.MAIN_HAND);
+        //InteractionResult result = player.interactOn(olm, InteractionHand.MAIN_HAND); // playtest-allow: dev scenarios (mucus_olm, olm_*); release_check scoops with a real click
         //#endif
         Playtest.note("scoop: " + result + ", now holding " + player.getMainHandItem().getItem() + ", olm removed: " + olm.isRemoved());
     }
 
     /** Uses the main-hand item where the player is looking (empties a bucket). */
     public static void release(ServerPlayer player, String args) {
-        InteractionResult result = player.gameMode.useItem(player, player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND);
+        InteractionResult result = player.gameMode.useItem(player, player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND); // playtest-allow: dev scenarios (mucus_olm, olm_*); release_check scoops with a real click
         Playtest.note("release: " + result + ", now holding " + player.getMainHandItem().getItem());
     }
 

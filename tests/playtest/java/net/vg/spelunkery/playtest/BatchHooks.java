@@ -65,7 +65,7 @@ public final class BatchHooks {
         BlockPos p = pos(args);
         String before = id(player.level().getBlockState(p));
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_PICKAXE));
-        boolean ok = player.gameMode.destroyBlock(p);
+        boolean ok = player.gameMode.destroyBlock(p); // playtest-allow: dev scenarios (batch12/batch13/gear); release_check mines, uses and clicks for real
         Playtest.note("mined " + before.replaceAll(".*/ ", "").replace("]", "") + ": " + ok);
     }
 
@@ -124,7 +124,7 @@ public final class BatchHooks {
     public static void useOn(ServerPlayer player, String args) {
         BlockPos p = pos(args);
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(p).add(0, 0.5, 0), Direction.UP, p, false);
-        Playtest.note("used " + player.getMainHandItem().getItem() + " on " + args.trim() + ": " + player.gameMode.useItemOn(player, (ServerLevel) player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit));
+        Playtest.note("used " + player.getMainHandItem().getItem() + " on " + args.trim() + ": " + player.gameMode.useItemOn(player, (ServerLevel) player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit)); // playtest-allow: dev scenarios (batch12/batch13/gear); release_check mines, uses and clicks for real
     }
 
     /** Logs the Bronze Compass reading at the player. */
@@ -228,7 +228,7 @@ public final class BatchHooks {
     public static void eat(ServerPlayer player, String args) {
         ItemStack stack = player.getMainHandItem();
         String before = stack.getItem().toString();
-        ItemStack left = stack.finishUsingItem(player.level(), player);
+        ItemStack left = stack.finishUsingItem(player.level(), player); // playtest-allow: dev scenarios (batch12/batch13/gear); release_check mines, uses and clicks for real
         player.setItemInHand(InteractionHand.MAIN_HAND, left);
         Playtest.note("ate " + before + ": left " + left.getItem() + ", night vision " + player.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION));
     }

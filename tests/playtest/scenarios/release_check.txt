@@ -149,17 +149,34 @@ run clear @s
 run setblock 0 -60 -2 spelunkery:pewter_plate
 run tp @s 0.5 -60 -3.5 0 40
 run item replace entity @s weapon.mainhand with minecraft:bread 3
-server net.vg.spelunkery.playtest.BatchHooks#useOn 0 -60 -2
+wait 5
+aim 0.5 -59.95 -1.5
+wait 3
+click right
+wait 5
 server net.vg.spelunkery.playtest.BatchHooks#state 0 -60 -2
 run clear @s
-server net.vg.spelunkery.playtest.BatchHooks#useOn 0 -60 -2
+aim 0.5 -59.95 -1.5
+wait 3
+click right
+wait 5
 server net.vg.spelunkery.playtest.BatchHooks#state 0 -60 -2
 run clear @s minecraft:bread 0
 run item replace entity @s weapon.mainhand with minecraft:cooked_beef
-server net.vg.spelunkery.playtest.BatchHooks#useOn 0 -60 -2
+wait 3
+aim 0.5 -59.95 -1.5
+wait 3
+click right
+wait 5
 server net.vg.spelunkery.playtest.BatchHooks#state 0 -60 -2
 server net.vg.spelunkery.playtest.BatchHooks#drops clear
-server net.vg.spelunkery.playtest.BatchHooks#mine 0 -60 -2
+run clear @s
+wait 3
+aim 0.5 -59.95 -1.5
+wait 3
+hold left
+wait 80
+release left
 wait 5
 server net.vg.spelunkery.playtest.BatchHooks#drops broken_plate
 # --- rope
@@ -178,15 +195,38 @@ run setblock 0 -55 3 minecraft:stone
 run tp @s 0.5 -60 0.5 0 0
 server net.vg.spelunkery.playtest.BatchHooks#recipes rope rope_from_vine rope_from_dried_kelp rope_bundle pewter_ingot_from_foundry rail_from_tin
 run item replace entity @s weapon.mainhand with spelunkery:rope 4
-server net.vg.spelunkery.playtest.BatchHooks#useOn 2 -61 0
+wait 3
+aim 2.5 -60.02 0.5
+wait 3
+click right
+wait 5
+server net.vg.spelunkery.playtest.BatchHooks#state 2 -60 0
 server net.vg.spelunkery.playtest.BatchHooks#drops clear
-server net.vg.spelunkery.playtest.BatchHooks#mine 2 -60 0
+run item replace entity @s weapon.mainhand with minecraft:air
+aim 2.5 -59.5 0.5
+wait 3
+hold left
+wait 60
+release left
 wait 5
 server net.vg.spelunkery.playtest.BatchHooks#drops hand_rope
 run item replace entity @s weapon.mainhand with spelunkery:rope_bundle
-server net.vg.spelunkery.playtest.BatchHooks#useOn 0 -55 3
+run setblock 0 -55 1 minecraft:stone
+run tp @s 0.5 -54 1.5 0 60
+wait 10
+aim 0.5 -54.02 3.5
+wait 3
+click right
+wait 5
 server net.vg.spelunkery.playtest.BatchHooks#around 0 -56 3
-server net.vg.spelunkery.playtest.BatchHooks#mine 0 -56 3
+run item replace entity @s weapon.mainhand with minecraft:air
+run tp @s 0.5 -60 1.5 0 -40
+wait 10
+aim 0.5 -55.5 3.5
+wait 3
+hold left
+wait 60
+release left
 wait 5
 server net.vg.spelunkery.playtest.BatchHooks#drops coil_rope
 # --- cave life
@@ -247,28 +287,68 @@ server net.vg.spelunkery.playtest.LifeHooks#items after_30s
 screenshot l04_ember_dropped
 server net.vg.spelunkery.playtest.LifeHooks#fuel
 run setblock 8 -60 0 minecraft:furnace
-server net.vg.spelunkery.playtest.LifeHooks#loadFurnace 8 -60 0
+run gamemode survival
+run clear @s
+run give @s minecraft:raw_iron 16
+run give @s spelunkery:ember 1
+run tp @s 8.5 -60 -1.5 0 30
+wait 10
+aim 8.5 -59.5 0.5
+wait 3
+click right
+wait 10
+expectscreen FurnaceScreen
+click left @item minecraft:raw_iron from 3
+click left @slot 0
+click left @item spelunkery:ember from 3
+click left @slot 1
+wait 5
+expectslot 0 raw_iron
+# the ember is burning by now (fuel slot already empty); the smelted output is checked below
+press escape
+wait 5
 wait 220
 server net.vg.spelunkery.playtest.LifeHooks#checkFurnace 8 -60 0
+expect net.vg.spelunkery.playtest.LifeHooks#smelted 8 -60 0 1
 run gamemode survival
 run effect give @s minecraft:resistance infinite 4 true
 run setblock 6 -60 0 spelunkery:crucible
-server net.vg.spelunkery.playtest.LifeHooks#emberCrucible 6 -60 0
-server net.vg.spelunkery.playtest.LifeHooks#emberCrucible 6 -60 0
+run clear @s
+run item replace entity @s weapon.mainhand with spelunkery:ember 2
+run tp @s 6.5 -60 -1.5 0 30
+wait 10
+aim 6.5 -59.5 0.5
+wait 3
+click right
+wait 5
+click right
+wait 5
+expect net.vg.spelunkery.playtest.LifeHooks#crucibleUses 6 -60 0 1
 run kill @e[type=!minecraft:player]
 run fill -12 -60 -4 12 -50 12 minecraft:air
 # olm bucket + glow mucus sign
 run fill -2 -62 6 2 -61 8 minecraft:water
-run summon spelunkery:cave_olm 0.5 -61.5 7.5 {PersistenceRequired:1b}
+run summon spelunkery:cave_olm 0.5 -61.5 6.5 {PersistenceRequired:1b,NoAI:1b}
 run item replace entity @s weapon.mainhand with minecraft:water_bucket
-run tp @s 0.5 -60 4.5 0 40
+# within the 3-block reach a player has for entities
+run tp @s 0.5 -60 5.6 0 40
 wait 20
-server net.vg.spelunkery.playtest.OlmHooks#scoop
+aim @entity spelunkery:cave_olm 8
+wait 2
+click right
+wait 10
+expectinv spelunkery:cave_olm_bucket
 run setblock 4 -60 3 minecraft:stone
 run setblock 4 -60 2 minecraft:oak_wall_sign[facing=north]
 run tp @s 4.5 -60 0.5 0 0
 run item replace entity @s weapon.mainhand with spelunkery:glow_mucus
-server net.vg.spelunkery.playtest.MucusHooks#useOnSign 4 -60 2
+server net.vg.spelunkery.playtest.MucusHooks#write 4 -60 2
+wait 5
+aim 4.5 -59.5 2.9
+wait 3
+click right
+wait 5
+expect net.vg.spelunkery.playtest.MucusHooks#glows 4 -60 2
 run item replace entity @s weapon.mainhand with spelunkery:ember
 run item replace entity @s weapon.offhand with spelunkery:cave_olm_bucket
 hud on
