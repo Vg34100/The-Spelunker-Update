@@ -105,7 +105,7 @@ public final class ShowHooks {
     }
 
     public static void openCreative(Minecraft mc, String args) {
-        Playtest.setScreen(mc, new CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), false));
+        Playtest.setScreen(mc, new CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), false)); // playtest-allow: showcase footage only
     }
 
     /** "fraction": select the Spelunkery tab and scroll. */
@@ -126,7 +126,7 @@ public final class ShowHooks {
         float f = Float.parseFloat(args.trim());
         Field offs = CreativeModeInventoryScreen.class.getDeclaredField("scrollOffs");
         offs.setAccessible(true);
-        offs.setFloat(screen, f);
+        offs.setFloat(screen, f); // playtest-allow: showcase footage only
         screen.getMenu().scrollTo(f);
         Playtest.note("tab " + tab.getDisplayName().getString() + " items " + tab.getDisplayItems().size());
     }

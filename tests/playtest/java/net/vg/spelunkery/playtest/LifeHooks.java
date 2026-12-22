@@ -65,8 +65,17 @@ public final class LifeHooks {
         ServerLevel level = (ServerLevel) player.level();
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SpelunkeryItems.EMBER.get(), 4));
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(p), Direction.UP, p, false);
-        player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
+        player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, hit); // playtest-allow: dev scenarios (life_all); release_check clicks for real
         Playtest.note("crucible after ember: " + level.getBlockState(p).getValue(CrucibleBlock.LEVEL) + " uses, embers left " + player.getMainHandItem().getCount());
+    }
+
+    /** expect ...#crucibleUses x y z MIN : the crucible holds at least MIN lava uses. */
+    public static boolean crucibleUses(net.minecraft.client.Minecraft mc, String args) {
+        String[] a = args.trim().split("\\s+");
+        BlockPos p = new BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+        int uses = mc.level.getBlockState(p).getValue(CrucibleBlock.LEVEL);
+        Playtest.note("crucible uses " + uses);
+        return uses >= Integer.parseInt(a[3]);
     }
 
     /** Logs the critters (snail, beetle, crab, moth) within 64 blocks, by type. */
@@ -97,5 +106,15 @@ public final class LifeHooks {
         if (player.level().getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity furnace) {
             Playtest.note("furnace lit=" + lit + " fuel_slot=" + furnace.getItem(1) + " output=" + furnace.getItem(2));
         }
+    }
+
+    /** expect ...#smelted x y z MIN : the furnace's output slot holds at least MIN items (the ember burned and smelted). */
+    public static boolean smelted(net.minecraft.client.Minecraft mc, String args) throws Exception {
+        String[] a = args.trim().split("\\s+");
+        BlockPos p = new BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+        int out = mc.getSingleplayerServer().submit(() -> mc.getSingleplayerServer().overworld().getBlockEntity(p)
+                instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity f ? f.getItem(2).getCount() : -1).get();
+        Playtest.note("furnace output count " + out);
+        return out >= Integer.parseInt(a[3]);
     }
 }

@@ -24,8 +24,8 @@ public final class AdvHooks {
         ClientAdvancements adv = mc.getConnection().getAdvancements();
         AdvancementHolder holder = adv.get(Identifier.parse(args.trim()));
         Playtest.note("advancement " + args.trim() + (holder == null ? " missing" : " present"));
-        AdvancementsScreen screen = new AdvancementsScreen(adv);
-        Playtest.setScreen(mc, screen);
+        AdvancementsScreen screen = new AdvancementsScreen(adv); // playtest-allow: dev scenario (advancements.txt) screenshots; not in release_check
+        Playtest.setScreen(mc, screen); // playtest-allow: dev scenario (advancements.txt) screenshots; not in release_check
         if (holder != null) adv.setSelectedTab(holder, true);
     }
 
