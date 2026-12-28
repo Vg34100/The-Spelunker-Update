@@ -1,0 +1,15 @@
+# Foundry sounds up close: bubbling while it works, then the hiss and clink when a batch pours.
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamemode creative
+hud off
+run setblock 0 -60 3 spelunkery:crucible[level=3]
+run setblock 0 -59 3 spelunkery:foundry[facing=north]{Item0:{id:"minecraft:copper_ingot",count:6},Item1:{id:"spelunkery:tin_ingot",count:2},Item3:{id:"spelunkery:bronze_ingot",count:4},Progress:100}
+run tp @s 0.5 -60 0.8 0 15
+wait 5
+film start pour 30
+wait 260
+film stop
+quit

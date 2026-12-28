@@ -1,0 +1,9 @@
+{
+  "asset_name": "spelunkery_sapphire",
+  "description": {
+    "color": "#2F55C8",
+    "translate": "trim_material.spelunkery.sapphire"
+  },
+  "ingredient": "spelunkery:sapphire",
+  "item_model_index": 0.9
+}

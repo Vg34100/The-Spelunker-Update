@@ -1,0 +1,234 @@
+# Feel batch: foundry keeps smelting with bronze left in the output (real clicks), its sounds,
+# gem chimes, helmet lamp click, Jade hints, piglins and rose gold, gem armor trims,
+# smelting gear to nuggets, enchanting a bronze pickaxe, and the new tags.
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+run effect give @s minecraft:saturation infinite 0 true
+hud on
+gui 3
+chat clear
+server net.vg.spelunkery.playtest.FeelHooks#tags bronze_sword silver_sword bronze_pickaxe invar_axe rose_gold_shovel silver_hoe bronze_helmet rose_gold_chestplate invar_leggings silver_boots miners_helmet electrum_bow bronze_shield rose_gold_ingot electrum_ingot tin_ingot raw_tin tin_ore ruby topaz_shard bronze_nugget silver_block
+
+# --- foundry, normal play: one batch, leave the bronze in the output, add more, keep smelting
+run setblock 0 -60 3 spelunkery:crucible[level=3]
+run setblock 0 -59 3 spelunkery:foundry[facing=north]
+run clear @s
+run give @s minecraft:copper_ingot 3
+run give @s spelunkery:tin_ingot 1
+run tp @s 0.5 -60 0.5 0 20
+wait 30
+aim 0.5 -58.5 3.0
+wait 3
+click right
+wait 10
+expectscreen FoundryScreen
+click left @item minecraft:copper_ingot from 4
+click left @slot 0
+click left @item spelunkery:tin_ingot from 4
+click left @slot 1
+wait 5
+press escape
+waitfor 600 net.vg.spelunkery.playtest.FeelHooks#foundryOut 0 -59 3 bronze_ingot 4
+# second load: 6 copper + 4 tin also matches pewter (3 tin + 1 copper); bronze must keep going
+run give @s minecraft:copper_ingot 6
+run give @s spelunkery:tin_ingot 4
+aim 0.5 -58.5 3.0
+wait 3
+click right
+wait 10
+expectscreen FoundryScreen
+click left @item minecraft:copper_ingot from 4
+click left @slot 0
+click left @item spelunkery:tin_ingot from 4
+click left @slot 1
+wait 5
+screenshot f01_foundry_second_load
+press escape
+wait 5
+film start foundry 30
+wait 120
+screenshot f02_jade_foundry_working
+wait 120
+film stop
+waitfor 900 net.vg.spelunkery.playtest.FeelHooks#foundryOut 0 -59 3 bronze_ingot 12
+aim 0.5 -58.5 3.0
+wait 3
+click right
+wait 10
+screenshot f03_foundry_done
+press escape
+wait 5
+
+# --- gem clusters ring when mined, each at its own pitch
+run setblock 4 -60 3 spelunkery:ruby_cluster
+run setblock 6 -60 3 spelunkery:topaz_cluster
+run setblock 8 -60 3 spelunkery:sapphire_cluster
+run item replace entity @s weapon.mainhand with minecraft:iron_pickaxe
+run tp @s 6.5 -60 0.5 0 30
+wait 30
+aim 4.5 -59.6 3.5
+wait 5
+film start gems 30
+wait 10
+hold left
+wait 25
+release left
+wait 20
+aim 6.5 -59.6 3.5
+wait 5
+hold left
+wait 25
+release left
+wait 20
+aim 8.5 -59.6 3.5
+wait 5
+hold left
+wait 25
+release left
+wait 30
+film stop
+
+# --- Jade: ore drops, budding gem, unripe bud, a creature
+run setblock 4 -60 6 spelunkery:deepslate_silver_ore
+run setblock 6 -60 6 spelunkery:budding_sapphire
+run setblock 8 -60 6 spelunkery:medium_ruby_bud
+run setblock 10 -60 6 spelunkery:ruby_cluster
+run summon spelunkery:cinder_beetle 12.5 -60 6.5 {NoAI:1b,PersistenceRequired:1b}
+run tp @s 8.5 -60 3.5 0 20
+wait 20
+aim 4.5 -59.5 6.0
+wait 30
+screenshot j01_ore_drops
+aim 6.5 -59.5 6.0
+wait 30
+screenshot j02_budding
+aim 8.5 -59.7 6.5
+wait 30
+screenshot j03_bud
+aim 10.5 -59.7 6.5
+wait 30
+screenshot j04_cluster
+aim @entity spelunkery:cinder_beetle 8
+wait 30
+screenshot j05_beetle
+
+# --- helmet lamp: put on a sapphire-socketed miner's helmet (click on), take it off by swapping (click off)
+run clear @s
+run item replace entity @s weapon.mainhand with spelunkery:miners_helmet[custom_data={spelunkery_miner_helmet_gem:"sapphire"}]
+look 0 -60
+wait 20
+film start lamp 30
+wait 10
+tap key.use
+wait 40
+film stop
+server net.vg.spelunkery.playtest.FeelHooks#piglinSafe (miner's helmet, expect false)
+
+# --- piglins: rose gold armor keeps them calm, a thrown rose gold ingot gets admired
+run item replace entity @s armor.head with spelunkery:rose_gold_helmet
+run item replace entity @s armor.chest with spelunkery:rose_gold_chestplate
+run item replace entity @s armor.legs with spelunkery:rose_gold_leggings
+run item replace entity @s armor.feet with spelunkery:rose_gold_boots
+server net.vg.spelunkery.playtest.FeelHooks#piglinSafe (rose gold armor, expect true)
+run tp @s 20.5 -60 0.5 0 10
+run summon minecraft:piglin 20.5 -60 5.5 {IsImmuneToZombification:1b,PersistenceRequired:1b}
+run item replace entity @s weapon.mainhand with spelunkery:rose_gold_ingot
+wait 40
+aim @entity minecraft:piglin 10
+wait 5
+tap key.drop
+wait 70
+screenshot p01_piglin_admires_rose_gold
+run kill @e[type=minecraft:piglin]
+
+# --- gem armor trims: smith a ruby coast trim onto a bronze chestplate with real clicks, wear a gem-trimmed set
+run clear @s
+run setblock 26 -60 3 minecraft:smithing_table
+run give @s minecraft:coast_armor_trim_smithing_template
+run give @s spelunkery:bronze_chestplate
+run give @s spelunkery:ruby
+run tp @s 26.5 -60 0.5 0 30
+wait 20
+aim 26.5 -59.5 3.0
+wait 3
+click right
+wait 10
+expectscreen SmithingScreen
+click left @item minecraft:coast_armor_trim_smithing_template from 4
+click left @slot 0
+click left @item spelunkery:bronze_chestplate from 4
+click left @slot 1
+click left @item spelunkery:ruby from 4
+click left @slot 2
+wait 5
+expectslot 3 spelunkery:bronze_chestplate
+screenshot t01_smithing_ruby_trim
+click left @slot 3
+click left @slot 31
+press escape
+wait 5
+look 0 -60
+tap key.use
+wait 5
+run item replace entity @s armor.head with spelunkery:silver_helmet[trim={pattern:"minecraft:sentry",material:"spelunkery:topaz"}]
+run item replace entity @s armor.legs with spelunkery:invar_leggings[trim={pattern:"minecraft:coast",material:"spelunkery:sapphire"}]
+run item replace entity @s armor.feet with minecraft:iron_boots[trim={pattern:"minecraft:coast",material:"spelunkery:ruby"}]
+hud off
+camera front
+look 0 15
+wait 40
+screenshot t02_worn_gem_trims
+camera first
+hud on
+
+# --- gear smelts back to nuggets (real furnace clicks)
+run clear @s
+run setblock 30 -60 3 minecraft:furnace
+run give @s spelunkery:bronze_sword
+run give @s minecraft:coal 2
+run tp @s 30.5 -60 0.5 0 30
+wait 20
+aim 30.5 -59.5 3.0
+wait 3
+click right
+wait 10
+expectscreen FurnaceScreen
+click left @item spelunkery:bronze_sword from 3
+click left @slot 0
+click left @item minecraft:coal from 3
+click left @slot 1
+wait 5
+press escape
+waitfor 600 net.vg.spelunkery.playtest.FeelHooks#furnaceOut 30 -60 3 spelunkery:bronze_nugget
+aim 30.5 -59.5 3.0
+wait 3
+click right
+wait 10
+screenshot n01_furnace_bronze_nugget
+press escape
+
+# --- a bronze pickaxe gets enchanting table offers (it is in #minecraft:pickaxes now)
+run clear @s
+run setblock 34 -60 4 minecraft:enchanting_table
+run xp add @s 30 levels
+run give @s spelunkery:bronze_pickaxe
+run give @s minecraft:lapis_lazuli 3
+run tp @s 34.5 -60 1.5 0 30
+wait 20
+aim 34.5 -59.4 4.0
+wait 3
+click right
+wait 10
+expectscreen EnchantmentScreen
+click left @item spelunkery:bronze_pickaxe from 2
+click left @slot 0
+click left @item minecraft:lapis_lazuli from 2
+click left @slot 1
+wait 20
+screenshot e01_bronze_pickaxe_enchant_offers
+press escape
+quit

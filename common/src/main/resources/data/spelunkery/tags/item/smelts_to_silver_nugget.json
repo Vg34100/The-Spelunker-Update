@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "spelunkery:silver_sword",
+    "spelunkery:silver_pickaxe",
+    "spelunkery:silver_axe",
+    "spelunkery:silver_shovel",
+    "spelunkery:silver_hoe",
+    "spelunkery:silver_helmet",
+    "spelunkery:silver_chestplate",
+    "spelunkery:silver_leggings",
+    "spelunkery:silver_boots"
+  ]
+}

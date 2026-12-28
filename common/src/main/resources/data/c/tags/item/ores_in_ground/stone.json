@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "spelunkery:tin_ore",
+    "spelunkery:nickel_ore",
+    "spelunkery:silver_ore"
+  ]
+}

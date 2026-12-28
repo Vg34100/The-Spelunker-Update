@@ -92,6 +92,7 @@ public class FoundryBlockEntity extends BlockEntity implements MenuProvider {
         FoundryRecipe recipe = match.get().value();
         maxProgress = recipe.processTime();
         progress++;
+        net.vg.spelunkery.gameplay.SpelunkeryFeel.foundryWorking(level, worldPosition, progress);
 
         if (progress >= maxProgress) {
             craft(recipe);
@@ -240,9 +241,38 @@ public class FoundryBlockEntity extends BlockEntity implements MenuProvider {
                 items.get(2).copy()
         ));
 
-        return serverLevel.recipeAccess()
-                .getRecipeFor(SpelunkeryRecipeTypes.FOUNDRY_TYPE.get(), input, serverLevel)
-                .filter(holder -> holder.value().canOutput(items.get(OUTPUT_SLOT)));
+        // Several recipes can match the same inputs (copper + tin is bronze or pewter). Take the one the
+        // inputs can run the most batches of; if its result does not fit the output it waits, like a furnace.
+        ItemStack output = items.get(OUTPUT_SLOT);
+        RecipeHolder<FoundryRecipe> best = null;
+        int bestBatches = -1;
+        boolean bestFits = false;
+        for (RecipeHolder<?> holder : serverLevel.recipeAccess().getRecipes()) {
+            if (!(holder.value() instanceof FoundryRecipe recipe) || !recipe.matches(input, serverLevel)) continue;
+            int batches = batches(recipe);
+            boolean fits = recipe.canOutput(output);
+            if (batches > bestBatches || batches == bestBatches && fits && !bestFits) {
+                @SuppressWarnings("unchecked")
+                RecipeHolder<FoundryRecipe> foundryHolder = (RecipeHolder<FoundryRecipe>) holder;
+                best = foundryHolder;
+                bestBatches = batches;
+                bestFits = fits;
+            }
+        }
+        return best != null && bestFits ? Optional.of(best) : Optional.empty();
+    }
+
+    /** How many full batches of this recipe the inputs hold. */
+    private int batches(FoundryRecipe recipe) {
+        int batches = Integer.MAX_VALUE;
+        for (net.vg.spelunkery.recipe.FoundryIngredient ingredient : recipe.ingredients()) {
+            int have = 0;
+            for (int slot = 0; slot < INPUT_SLOT_COUNT; slot++) {
+                if (ingredient.matches(items.get(slot))) have += items.get(slot).getCount();
+            }
+            batches = Math.min(batches, have / Math.max(1, ingredient.count()));
+        }
+        return batches;
     }
 
     private void craft(FoundryRecipe recipe) {
@@ -257,6 +287,7 @@ public class FoundryBlockEntity extends BlockEntity implements MenuProvider {
         }
 
         recipe.consumeInputs(items);
+        net.vg.spelunkery.gameplay.SpelunkeryFeel.foundryPoured(level, worldPosition);
 
         ItemStack output = items.get(OUTPUT_SLOT);
         ItemStack result = recipe.result().create();

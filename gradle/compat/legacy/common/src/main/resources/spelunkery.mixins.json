@@ -12,6 +12,7 @@
   "mixins": [
     "LivingEntityMixin",
     "PlayerMixin",
+    "PiglinAiMixin",
     "EnchantmentHelperMixin"
   ],
   "injectors": {

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "spelunkery:rose_gold_ingot"
+  ],
+  "result": {
+    "count": 9,
+    "id": "spelunkery:rose_gold_nugget"
+  }
+}

@@ -39,9 +39,9 @@ public final class SpelunkeryItems {
     public static final RegistrySupplier<Item> RAW_SILVER = registerSimpleItem("raw_silver");
     public static final RegistrySupplier<Item> SILVER_INGOT = registerSimpleItem("silver_ingot");
     public static final RegistrySupplier<Item> SILVER_ARROW = ITEMS.register("silver_arrow", () -> new SilverArrowItem(props("silver_arrow")));
-    public static final RegistrySupplier<Item> TOPAZ_SHARD = registerSimpleItem("topaz_shard");
-    public static final RegistrySupplier<Item> RUBY = registerSimpleItem("ruby");
-    public static final RegistrySupplier<Item> SAPPHIRE = registerSimpleItem("sapphire");
+    public static final RegistrySupplier<Item> TOPAZ_SHARD = ITEMS.register("topaz_shard", () -> new Item(props("topaz_shard").trimMaterial(trimMaterial("topaz"))));
+    public static final RegistrySupplier<Item> RUBY = ITEMS.register("ruby", () -> new Item(props("ruby").trimMaterial(trimMaterial("ruby"))));
+    public static final RegistrySupplier<Item> SAPPHIRE = ITEMS.register("sapphire", () -> new Item(props("sapphire").trimMaterial(trimMaterial("sapphire"))));
     public static final RegistrySupplier<Item> BRONZE_INGOT = registerSimpleItem("bronze_ingot");
     public static final RegistrySupplier<Item> INVAR_INGOT = registerSimpleItem("invar_ingot");
     public static final RegistrySupplier<Item> ROSE_GOLD_INGOT = registerSimpleItem("rose_gold_ingot");
@@ -55,6 +55,10 @@ public final class SpelunkeryItems {
             props("cave_olm_bucket").stacksTo(1).component(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY)));
     public static final RegistrySupplier<Item> EMBER = registerSimpleItem("ember");
     public static final RegistrySupplier<Item> PEWTER_INGOT = registerSimpleItem("pewter_ingot");
+    public static final RegistrySupplier<Item> BRONZE_NUGGET = registerSimpleItem("bronze_nugget");
+    public static final RegistrySupplier<Item> SILVER_NUGGET = registerSimpleItem("silver_nugget");
+    public static final RegistrySupplier<Item> INVAR_NUGGET = registerSimpleItem("invar_nugget");
+    public static final RegistrySupplier<Item> ROSE_GOLD_NUGGET = registerSimpleItem("rose_gold_nugget");
     // glowcap stew: a mushroom stew that lets you see in the dark for half a minute
     public static final RegistrySupplier<Item> GLOWCAP_STEW = ITEMS.register("glowcap_stew", () -> new Item(props("glowcap_stew").stacksTo(1)
             .food(net.minecraft.world.food.Foods.MUSHROOM_STEW, net.minecraft.world.item.component.Consumables.defaultFood()
@@ -168,6 +172,11 @@ public final class SpelunkeryItems {
 
     private static Item.Properties props(String name) {
         return new Item.Properties().setId(itemKey(name));
+    }
+
+    // gems double as armor trim materials (data/spelunkery/trim_material)
+    private static ResourceKey<net.minecraft.world.item.equipment.trim.TrimMaterial> trimMaterial(String name) {
+        return ResourceKey.create(Registries.TRIM_MATERIAL, Identifier.fromNamespaceAndPath(Spelunkery.MOD_ID, name));
     }
 
     private static ResourceKey<Item> itemKey(String name) {

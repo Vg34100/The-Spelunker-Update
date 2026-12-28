@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ingots/tin",
+    "#forge:ingots/nickel",
+    "#forge:ingots/silver",
+    "#forge:ingots/bronze",
+    "#forge:ingots/invar",
+    "#forge:ingots/rose_gold",
+    "#forge:ingots/electrum",
+    "#forge:ingots/pewter"
+  ]
+}

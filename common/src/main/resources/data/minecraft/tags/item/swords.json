@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "spelunkery:silver_sword"
+    "spelunkery:bronze_sword",
+    "spelunkery:silver_sword",
+    "spelunkery:invar_sword",
+    "spelunkery:rose_gold_sword"
   ]
 }

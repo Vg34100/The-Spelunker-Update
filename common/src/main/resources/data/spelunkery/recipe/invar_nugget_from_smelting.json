@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "#spelunkery:smelts_to_invar_nugget",
+  "result": {
+    "id": "spelunkery:invar_nugget"
+  }
+}

@@ -56,6 +56,10 @@ public final class SpelunkeryItems {
             new Item.Properties().stacksTo(1).component(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY)));
     public static final RegistrySupplier<Item> EMBER = registerSimpleItem("ember");
     public static final RegistrySupplier<Item> PEWTER_INGOT = registerSimpleItem("pewter_ingot");
+    public static final RegistrySupplier<Item> BRONZE_NUGGET = registerSimpleItem("bronze_nugget");
+    public static final RegistrySupplier<Item> SILVER_NUGGET = registerSimpleItem("silver_nugget");
+    public static final RegistrySupplier<Item> INVAR_NUGGET = registerSimpleItem("invar_nugget");
+    public static final RegistrySupplier<Item> ROSE_GOLD_NUGGET = registerSimpleItem("rose_gold_nugget");
     // glowcap stew: a mushroom stew that lets you see in the dark for half a minute
     public static final RegistrySupplier<Item> GLOWCAP_STEW = ITEMS.register("glowcap_stew", () -> new Item(new Item.Properties().stacksTo(1)
             .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(6).saturationModifier(0.6F)

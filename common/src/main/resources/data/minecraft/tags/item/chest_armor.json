@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "spelunkery:bronze_chestplate",
+    "spelunkery:silver_chestplate",
+    "spelunkery:invar_chestplate",
+    "spelunkery:rose_gold_chestplate"
+  ]
+}

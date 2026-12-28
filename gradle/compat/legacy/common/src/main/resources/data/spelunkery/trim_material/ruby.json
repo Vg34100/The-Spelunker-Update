@@ -1,0 +1,9 @@
+{
+  "asset_name": "spelunkery_ruby",
+  "description": {
+    "color": "#B4222F",
+    "translate": "trim_material.spelunkery.ruby"
+  },
+  "ingredient": "spelunkery:ruby",
+  "item_model_index": 0.4
+}

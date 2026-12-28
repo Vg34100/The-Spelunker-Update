@@ -81,6 +81,7 @@ public final class MinerHelmetHelper {
     public static void updateEquippedHelmet(Player player) {
         ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
         MinerHelmetGem gem = getGem(helmet);
+        net.vg.spelunkery.gameplay.SpelunkeryFeel.helmetLamp(player, gem == null ? null : gem.id());
         if (gem == null) {
             return;
         }
@@ -102,6 +103,7 @@ public final class MinerHelmetHelper {
     }
 
     public static void onBlockMined(ServerPlayer player, BlockPos pos, BlockState state) {
+        net.vg.spelunkery.gameplay.SpelunkeryFeel.gemMined(player.level(), pos, state);
         ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
         if (!isValuableMinedBlock(state)) {
             return;
