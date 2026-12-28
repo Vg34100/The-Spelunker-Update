@@ -258,5 +258,11 @@
   "block.spelunkery.pewter_candlestick": "Pewter Candlestick",
   "block.spelunkery.pewter_goblet": "Pewter Goblet",
   "block.spelunkery.pewter_pitcher": "Pewter Pitcher",
-  "item.spelunkery.glowcap_stew": "Glowcap Stew"
+  "item.spelunkery.glowcap_stew": "Glowcap Stew",
+  "config.jade.plugin_spelunkery.foundry": "Foundry",
+  "config.jade.plugin_spelunkery.crucible": "Crucible Lava",
+  "jade.spelunkery.foundry.smelting": "Smelting: %s%%",
+  "jade.spelunkery.foundry.idle": "No matching recipe",
+  "jade.spelunkery.foundry.no_heat": "No heat: needs lava in a crucible below",
+  "jade.spelunkery.crucible.lava": "Lava: %s/%s"
 }

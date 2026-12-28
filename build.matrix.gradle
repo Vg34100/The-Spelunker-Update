@@ -51,6 +51,10 @@ base {
 repositories {
     maven { url 'https://maven.blamejared.com/' }
     maven { url 'https://maven.neoforged.net/releases/' }
+    maven {
+        url 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 
 if (!legacy) {
@@ -423,6 +427,16 @@ dependencies {
             compileOnly "mezz.jei:jei-${minecraftVersion}-neoforge-api:${matrixValue('jei_version')}"
             if (devIntegrations) runtimeOnly "mezz.jei:jei-${minecraftVersion}-neoforge:${matrixValue('jei_version')}"
         }
+    }
+
+    // Optional Jade look-at tooltips: compile only, plus a dev runtime copy. Never bundled.
+    def jade = "maven.modrinth:jade:${matrixValue('jade_version')}"
+    if (legacy) {
+        modCompileOnly jade
+        if (devIntegrations) modLocalRuntime jade
+    } else {
+        compileOnly jade
+        if (devIntegrations) localRuntime jade
     }
 }
 

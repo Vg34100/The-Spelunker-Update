@@ -22,6 +22,9 @@
     ],
     "jei_mod_plugin": [
       "net.vg.spelunkery.compat.jei.SpelunkeryJeiPlugin"
+    ],
+    "jade": [
+      "net.vg.spelunkery.compat.jade.SpelunkeryJadePlugin"
     ]
   },
   "mixins": [
