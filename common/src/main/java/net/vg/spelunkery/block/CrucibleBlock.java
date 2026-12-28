@@ -118,4 +118,9 @@ public class CrucibleBlock extends Block {
         BlockState state = level.getBlockState(pos);
         return state.getBlock() instanceof CrucibleBlock && state.getValue(LEVEL) > 0;
     }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        net.vg.spelunkery.gameplay.SpelunkeryFeel.crucibleTick(state.getValue(LEVEL), level, pos, random);
+    }
 }

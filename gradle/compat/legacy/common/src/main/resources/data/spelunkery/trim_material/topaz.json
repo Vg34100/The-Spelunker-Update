@@ -1,0 +1,9 @@
+{
+  "asset_name": "spelunkery_topaz",
+  "description": {
+    "color": "#E8A33A",
+    "translate": "trim_material.spelunkery.topaz"
+  },
+  "ingredient": "spelunkery:topaz_shard",
+  "item_model_index": 0.6
+}

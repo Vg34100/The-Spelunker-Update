@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:nuggets/bronze",
+    "#forge:nuggets/silver",
+    "#forge:nuggets/invar",
+    "#forge:nuggets/rose_gold"
+  ]
+}

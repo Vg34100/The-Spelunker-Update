@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "spelunkery:bronze_shovel",
+    "spelunkery:silver_shovel",
+    "spelunkery:invar_shovel",
+    "spelunkery:rose_gold_shovel"
+  ]
+}

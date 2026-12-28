@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "spelunkery:bronze_pickaxe",
+    "spelunkery:silver_pickaxe",
+    "spelunkery:invar_pickaxe",
+    "spelunkery:rose_gold_pickaxe"
+  ]
+}

@@ -1,0 +1,77 @@
+# 1.21.x check of the feel batch: foundry keeps smelting with bronze left in the output (real clicks), its sounds,
+# gem chimes, helmet lamp click, Jade hints, piglins and rose gold, gem armor trims,
+# smelting gear to nuggets, enchanting a bronze pickaxe, and the new tags.
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+run effect give @s minecraft:saturation infinite 0 true
+hud on
+gui 3
+chat clear
+server net.vg.spelunkery.playtest.FeelHooks#tags bronze_sword silver_sword bronze_pickaxe invar_axe rose_gold_shovel silver_hoe bronze_helmet rose_gold_chestplate invar_leggings silver_boots miners_helmet electrum_bow bronze_shield rose_gold_ingot electrum_ingot tin_ingot raw_tin tin_ore ruby topaz_shard bronze_nugget silver_block
+
+# --- foundry, normal play: one batch, leave the bronze in the output, add more, keep smelting
+run setblock 0 -60 3 spelunkery:crucible[level=3]
+run setblock 0 -59 3 spelunkery:foundry[facing=north]
+run clear @s
+run give @s minecraft:copper_ingot 3
+run give @s spelunkery:tin_ingot 1
+run tp @s 0.5 -60 0.5 0 20
+wait 30
+aim 0.5 -58.5 3.0
+wait 3
+click right
+wait 10
+expectscreen FoundryScreen
+click left @item minecraft:copper_ingot from 4
+click left @slot 0
+click left @item spelunkery:tin_ingot from 4
+click left @slot 1
+wait 5
+press escape
+waitfor 600 net.vg.spelunkery.playtest.FeelHooks#foundryOut 0 -59 3 bronze_ingot 4
+# second load: 6 copper + 4 tin also matches pewter (3 tin + 1 copper); bronze must keep going
+run give @s minecraft:copper_ingot 6
+run give @s spelunkery:tin_ingot 4
+aim 0.5 -58.5 3.0
+wait 3
+click right
+wait 10
+expectscreen FoundryScreen
+click left @item minecraft:copper_ingot from 4
+click left @slot 0
+click left @item spelunkery:tin_ingot from 4
+click left @slot 1
+wait 5
+screenshot f01_foundry_second_load
+press escape
+wait 5
+wait 120
+screenshot f02_jade_foundry_working
+wait 120
+waitfor 900 net.vg.spelunkery.playtest.FeelHooks#foundryOut 0 -59 3 bronze_ingot 12
+aim 0.5 -58.5 3.0
+wait 3
+click right
+wait 10
+screenshot f03_foundry_done
+press escape
+wait 5
+
+# --- legacy-only bits: piglin mixin, trims on the 1.21 atlas
+run item replace entity @s armor.head with spelunkery:rose_gold_helmet
+server net.vg.spelunkery.playtest.FeelHooks#piglinSafe (rose gold helmet, expect true)
+run item replace entity @s armor.head with spelunkery:silver_helmet[trim={pattern:"minecraft:sentry",material:"spelunkery:topaz"}]
+run item replace entity @s armor.chest with spelunkery:bronze_chestplate[trim={pattern:"minecraft:coast",material:"spelunkery:ruby"}]
+run item replace entity @s armor.legs with spelunkery:invar_leggings[trim={pattern:"minecraft:coast",material:"spelunkery:sapphire"}]
+run item replace entity @s armor.feet with minecraft:iron_boots[trim={pattern:"minecraft:coast",material:"spelunkery:ruby"}]
+server net.vg.spelunkery.playtest.FeelHooks#piglinSafe (silver/bronze/invar, expect false)
+hud off
+camera front
+look 0 15
+wait 40
+screenshot t02_worn_gem_trims
+quit

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "spelunkery:bronze_helmet",
+    "spelunkery:silver_helmet",
+    "spelunkery:invar_helmet",
+    "spelunkery:rose_gold_helmet",
+    "spelunkery:miners_helmet"
+  ]
+}

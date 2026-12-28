@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "spelunkery:rose_gold_ingot",
+    "spelunkery:rose_gold_block",
+    "spelunkery:rose_gold_tiles",
+    "spelunkery:rose_gold_filigree",
+    "spelunkery:rose_gold_nugget",
+    "spelunkery:rose_gold_sword",
+    "spelunkery:rose_gold_pickaxe",
+    "spelunkery:rose_gold_axe",
+    "spelunkery:rose_gold_shovel",
+    "spelunkery:rose_gold_hoe",
+    "spelunkery:rose_gold_helmet",
+    "spelunkery:rose_gold_chestplate",
+    "spelunkery:rose_gold_leggings",
+    "spelunkery:rose_gold_boots",
+    "spelunkery:electrum_ingot",
+    "spelunkery:electrum_block",
+    "spelunkery:electrum_tiles",
+    "spelunkery:electrum_bow"
+  ]
+}

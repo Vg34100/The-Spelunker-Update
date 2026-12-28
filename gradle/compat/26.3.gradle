@@ -218,6 +218,19 @@ tasks.named('prepareCommon26_3Resources', Sync) {
                           reagent: [item: reagent], output: [id: "spelunkery:${output}", count: 1]]
             new File(root, "data/spelunkery/recipe/brewing_${output}.json").setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(recipe)) + '\n', 'UTF-8')
         }
+        // 26.3 trim materials name a palette texture (textures/palettes/<id>.png) instead of an atlas suffix.
+        fileTree(new File(root, 'data/spelunkery/trim_material')).files.each { file ->
+            def material = new groovy.json.JsonSlurper().parse(file)
+            def gem = file.name - '.json'
+            material.remove('asset_name')
+            material.palette_id = "spelunkery:trim/${gem}"
+            file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(material)) + '\n', 'UTF-8')
+            def palette = new File(root, "assets/spelunkery/textures/trims/color_palettes/${gem}.png")
+            def target = new File(root, "assets/spelunkery/textures/palettes/trim/${gem}.png")
+            target.parentFile.mkdirs()
+            target.bytes = palette.bytes
+        }
+        project.delete(new File(root, 'assets/minecraft/atlases/armor_trims.json'))
     }
 }
 if (loader == 'fabric') {

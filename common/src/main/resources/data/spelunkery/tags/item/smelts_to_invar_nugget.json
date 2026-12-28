@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "spelunkery:invar_sword",
+    "spelunkery:invar_pickaxe",
+    "spelunkery:invar_axe",
+    "spelunkery:invar_shovel",
+    "spelunkery:invar_hoe",
+    "spelunkery:invar_helmet",
+    "spelunkery:invar_chestplate",
+    "spelunkery:invar_leggings",
+    "spelunkery:invar_boots"
+  ]
+}
