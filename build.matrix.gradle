@@ -430,13 +430,15 @@ dependencies {
     }
 
     // Optional Jade look-at tooltips: compile only, plus a dev runtime copy. Never bundled.
+    // jade_dev=false in a matrix file (or -Pjade_dev=false) leaves the dev runtime copy out.
     def jade = "maven.modrinth:jade:${matrixValue('jade_version')}"
+    def jadeDev = devIntegrations && providers.gradleProperty('jade_dev').getOrElse(matrix.getProperty('jade_dev', 'true')).toBoolean()
     if (legacy) {
         modCompileOnly jade
-        if (devIntegrations) modLocalRuntime jade
+        if (jadeDev) modLocalRuntime jade
     } else {
         compileOnly jade
-        if (devIntegrations) localRuntime jade
+        if (jadeDev) localRuntime jade
     }
 }
 
