@@ -1,0 +1,263 @@
+# Round-three check, same on every target: foundry picks the recipe with the most batches, gem trims smithed
+# with real clicks and worn, the four new nuggets crafted from ingots and smelted from gear, piglins and rose gold.
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamemode survival
+run difficulty normal
+run effect give @s minecraft:resistance infinite 4 true
+run effect give @s minecraft:regeneration infinite 2 true
+run effect give @s minecraft:saturation infinite 0 true
+hud on
+gui 3
+chat clear
+run clear @s
+
+# --- foundry A: 3 copper + 9 tin. Bronze (3 copper + 1 tin) fits 1 batch, pewter (3 tin + 1 copper) fits 3: expect pewter
+run setblock 0 -60 3 spelunkery:crucible[level=3]
+run setblock 0 -59 3 spelunkery:foundry[facing=north]
+run setblock 4 -60 3 spelunkery:crucible[level=3]
+run setblock 4 -59 3 spelunkery:foundry[facing=north]
+run give @s minecraft:copper_ingot 3
+run give @s spelunkery:tin_ingot 9
+run tp @s 0.5 -60 0.5 0 20
+wait 30
+aim 0.5 -58.5 3.0
+wait 3
+click right
+wait 10
+expectscreen FoundryScreen
+click left @item minecraft:copper_ingot from 4
+click left @slot 0
+click left @item spelunkery:tin_ingot from 4
+click left @slot 1
+wait 5
+screenshot fa_foundry_3copper_9tin
+press escape
+wait 5
+# --- foundry B: 9 copper + 3 tin. Bronze fits 3 batches, pewter 1: expect bronze
+run give @s minecraft:copper_ingot 9
+run give @s spelunkery:tin_ingot 3
+run tp @s 4.5 -60 0.5 0 20
+wait 10
+aim 4.5 -58.5 3.0
+wait 3
+click right
+wait 10
+expectscreen FoundryScreen
+click left @item minecraft:copper_ingot from 4
+click left @slot 0
+click left @item spelunkery:tin_ingot from 4
+click left @slot 1
+wait 5
+screenshot fb_foundry_9copper_3tin
+press escape
+wait 5
+
+# --- gem armor trims: four smithing table crafts with real clicks
+run clear @s
+run setblock 26 -60 3 minecraft:smithing_table
+run give @s minecraft:coast_armor_trim_smithing_template 4
+run give @s spelunkery:bronze_chestplate
+run give @s spelunkery:silver_helmet
+run give @s spelunkery:invar_leggings
+run give @s spelunkery:rose_gold_boots
+run give @s spelunkery:ruby 2
+run give @s spelunkery:topaz_shard
+run give @s spelunkery:sapphire
+run tp @s 26.5 -60 0.5 0 30
+wait 20
+aim 26.5 -59.5 3.0
+wait 3
+click right
+wait 10
+expectscreen SmithingScreen
+click left @slot 31
+click left @slot 0
+# bronze chestplate + ruby
+click left @slot 32
+click left @slot 1
+click left @slot 36
+click left @slot 2
+wait 5
+expectslot 3 spelunkery:bronze_chestplate
+screenshot t01_smithing_ruby
+click left @slot 3
+click left @slot 32
+click left @slot 2
+click left @slot 36
+# silver helmet + topaz
+click left @slot 33
+click left @slot 1
+click left @slot 37
+click left @slot 2
+wait 5
+expectslot 3 spelunkery:silver_helmet
+click left @slot 3
+click left @slot 33
+# invar leggings + sapphire
+click left @slot 34
+click left @slot 1
+click left @slot 38
+click left @slot 2
+wait 5
+expectslot 3 spelunkery:invar_leggings
+screenshot t02_smithing_sapphire
+click left @slot 3
+click left @slot 34
+# rose gold boots + ruby
+click left @slot 35
+click left @slot 1
+click left @slot 36
+click left @slot 2
+wait 5
+expectslot 3 spelunkery:rose_gold_boots
+click left @slot 3
+click left @slot 35
+press escape
+wait 5
+# the trimmed items in the inventory, tooltip on the chestplate
+screen inventory
+wait 5
+move @item spelunkery:bronze_chestplate
+wait 5
+screenshot t03_trim_tooltip
+press escape
+wait 5
+# wear them: select each and use it
+look 0 -60
+tap key.hotbar.2
+tap key.use
+wait 3
+tap key.hotbar.3
+tap key.use
+wait 3
+tap key.hotbar.4
+tap key.use
+wait 3
+tap key.hotbar.5
+tap key.use
+wait 5
+hud off
+camera front
+look 0 15
+wait 40
+screenshot t04_worn_trims_front
+camera back
+wait 20
+screenshot t05_worn_trims_back
+camera first
+hud on
+
+# --- the four nuggets: craft each from its ingot in the inventory grid, then a furnace turns silver gear into nuggets
+run clear @s
+run give @s spelunkery:bronze_ingot
+run give @s spelunkery:silver_ingot
+run give @s spelunkery:invar_ingot
+run give @s spelunkery:rose_gold_ingot
+run give @s spelunkery:silver_pickaxe
+run give @s minecraft:coal 2
+wait 5
+screen inventory
+wait 5
+click left @item spelunkery:bronze_ingot from 9
+click left @slot 1
+wait 3
+expectslot 0 spelunkery:bronze_nugget
+click left @slot 0
+click left @slot 9
+click left @item spelunkery:silver_ingot from 36
+click left @slot 1
+wait 3
+expectslot 0 spelunkery:silver_nugget
+click left @slot 0
+click left @slot 10
+click left @item spelunkery:invar_ingot from 36
+click left @slot 1
+wait 3
+expectslot 0 spelunkery:invar_nugget
+click left @slot 0
+click left @slot 11
+click left @item spelunkery:rose_gold_ingot from 36
+click left @slot 1
+wait 3
+expectslot 0 spelunkery:rose_gold_nugget
+click left @slot 0
+click left @slot 12
+wait 3
+move @slot 12
+wait 5
+screenshot n01_four_nuggets
+press escape
+wait 5
+run setblock 30 -60 3 minecraft:furnace
+run tp @s 30.5 -60 0.5 0 30
+wait 20
+aim 30.5 -59.5 3.0
+wait 3
+click right
+wait 10
+expectscreen FurnaceScreen
+click left @item spelunkery:silver_pickaxe from 3
+click left @slot 0
+click left @item minecraft:coal from 3
+click left @slot 1
+wait 5
+press escape
+
+# --- foundry results (they have been running meanwhile)
+waitfor 600 net.vg.spelunkery.playtest.FeelHooks#foundryOut 0 -59 3 pewter_ingot 4
+waitfor 600 net.vg.spelunkery.playtest.FeelHooks#foundryOut 4 -59 3 bronze_ingot 8
+run tp @s 2.5 -60 0.5 0 20
+wait 10
+aim 0.5 -58.5 3.0
+wait 20
+screenshot fc_jade_foundry_a
+aim 4.5 -58.5 3.0
+wait 3
+click right
+wait 10
+screenshot fd_foundry_b_bronze
+press escape
+wait 5
+waitfor 600 net.vg.spelunkery.playtest.FeelHooks#furnaceOut 30 -60 3 spelunkery:silver_nugget
+run tp @s 30.5 -60 0.5 0 30
+wait 10
+aim 30.5 -59.5 3.0
+wait 3
+click right
+wait 10
+screenshot n02_furnace_silver_nugget
+press escape
+wait 5
+
+# --- piglins and rose gold. Control first: with no gold a piglin attacks. Then a rose gold helmet keeps a new
+# piglin calm, and it admires a thrown rose gold ingot.
+run clear @s
+run tp @s 40.5 -60 0.5 0 0
+run summon minecraft:piglin 40.5 -60 4.5 {IsImmuneToZombification:1b,PersistenceRequired:1b}
+server net.vg.spelunkery.playtest.FeelHooks#piglinSafe (no armor, expect false)
+waitfor 400 net.vg.spelunkery.playtest.FeelHooks#piglinTargets yes
+aim @entity minecraft:piglin 32
+wait 5
+screenshot p00_piglin_attacks_without_gold
+run kill @e[type=minecraft:piglin]
+run item replace entity @s armor.head with spelunkery:rose_gold_helmet
+run give @s spelunkery:rose_gold_ingot
+run tp @s 40.5 -60 0.5 0 0
+wait 20
+run summon minecraft:piglin 40.5 -60 4.5 {IsImmuneToZombification:1b,PersistenceRequired:1b}
+server net.vg.spelunkery.playtest.FeelHooks#piglinSafe (rose gold helmet, expect true)
+wait 200
+expect net.vg.spelunkery.playtest.FeelHooks#piglinTargets no
+tap key.hotbar.1
+aim @entity minecraft:piglin 32
+wait 3
+tap key.drop
+waitfor 200 net.vg.spelunkery.playtest.FeelHooks#piglinHolds spelunkery:rose_gold_ingot
+aim @entity minecraft:piglin 32
+wait 10
+screenshot p01_piglin_admires_rose_gold
+expect net.vg.spelunkery.playtest.FeelHooks#piglinTargets no
+quit

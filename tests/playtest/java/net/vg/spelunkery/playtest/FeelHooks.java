@@ -70,6 +70,39 @@ public final class FeelHooks {
         }
     }
 
+    /** The nearest piglin within 24 blocks of the player, as "targets=yes|no offhand=ITEM", or "no piglin". */
+    private static String piglinState(Minecraft mc) throws Exception {
+        return mc.getSingleplayerServer().submit(() -> {
+            ServerPlayer player = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+            net.minecraft.world.entity.Mob piglin = null;
+            double best = Double.MAX_VALUE;
+            for (net.minecraft.world.entity.Mob mob : player.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, player.getBoundingBox().inflate(24))) {
+                if (!"minecraft:piglin".equals(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString())) continue;
+                double d = mob.distanceToSqr(player);
+                if (d < best) { best = d; piglin = mob; }
+            }
+            if (piglin == null) return "no piglin";
+            boolean targets = piglin.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET)
+                    .map(t -> t == player).orElse(false);
+            return "targets=" + (targets ? "yes" : "no") + " offhand=" + id(piglin.getOffhandItem());
+        }).get();
+    }
+
+    /** expect ...#piglinTargets yes|no : whether the nearest piglin has the player as its attack target. */
+    public static boolean piglinTargets(Minecraft mc, String args) throws Exception {
+        String state = piglinState(mc);
+        Playtest.note("piglin " + state);
+        return state.contains("targets=" + args.trim());
+    }
+
+    /** expect ...#piglinHolds ITEM : the nearest piglin holds ITEM in its off hand (admiring it). */
+    public static boolean piglinHolds(Minecraft mc, String args) throws Exception {
+        String state = piglinState(mc);
+        Playtest.note("piglin " + state);
+        String want = args.trim().contains(":") ? args.trim() : "spelunkery:" + args.trim();
+        return state.endsWith("offhand=" + want);
+    }
+
     /** Logs whether piglins treat the player's armor as gold. */
     public static void piglinSafe(ServerPlayer player, String args) {
         //#if >=26.1
