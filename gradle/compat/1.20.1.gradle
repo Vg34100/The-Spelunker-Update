@@ -229,6 +229,14 @@ tasks.named("prepare${sourceName.capitalize()}LegacyResources", Sync) {
             if (result.type == 'minecraft:trapezoid' && result.min instanceof Number) {
                 return [type: result.type, value: result.findAll { key, entry -> key != 'type' }]
             }
+            if (result.function == 'minecraft:enchanted_count_increase') {
+                // 1.20.1 only has looting_enchant, which is always Looting.
+                if (result.enchantment != 'minecraft:looting') throw new GradleException('1.20.1 can only count Looting')
+                def legacyLooting = [function: 'minecraft:looting_enchant', count: result.count]
+                if (result.limit != null) legacyLooting.limit = result.limit
+                if (result.conditions != null) legacyLooting.conditions = result.conditions
+                return legacyLooting
+            }
             if (result.type == 'minecraft:loot_table' && result.value instanceof String) {
                 // 1.20.1's LootTableReference serializer reads `name`.
                 result.name = result.remove('value')

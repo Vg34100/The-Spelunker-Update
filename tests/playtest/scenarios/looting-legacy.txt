@@ -1,0 +1,47 @@
+# 1.20.1: mob loot tables with Looting load (enchanted_count_increase is converted to looting_enchant at build time).
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamemode survival
+run difficulty peaceful
+run difficulty easy
+run effect give @s minecraft:resistance infinite 4 true
+hud on
+chat clear
+run clear @s
+run give @s minecraft:diamond_sword{Enchantments:[{id:"minecraft:looting",lvl:3s},{id:"minecraft:sharpness",lvl:5s}]} 1
+run tp @s 0.5 -60 0.5 0 0
+wait 20
+run summon spelunkery:lost_miner 0.5 -60 2.5 {NoAI:1b,Health:1f}
+wait 10
+aim 0.5 -59 2.5
+wait 3
+click left
+wait 40
+run summon spelunkery:lost_miner 0.5 -60 2.5 {NoAI:1b,Health:1f}
+wait 10
+click left
+wait 40
+run summon spelunkery:lost_miner 0.5 -60 2.5 {NoAI:1b,Health:1f}
+wait 10
+click left
+wait 60
+screenshot looting_drops
+# walk onto the drops (rotten flesh, torches, rope from the three lost miners)
+run tp @s 0.5 -60 2.5 0 0
+wait 30
+run tp @s 0.5 -60 0.5 0 0
+wait 10
+run summon spelunkery:gloomcrawler 0.5 -60 2.5 {NoAI:1b,Health:1f}
+wait 10
+# the gloomcrawler is short: aim at its body, not head height
+aim 0.5 -59.8 2.5
+wait 3
+click left
+wait 40
+run tp @s 0.5 -60 2.5 0 0
+wait 30
+inventory
+screenshot looting_inventory
+expectinv minecraft:rotten_flesh 1
