@@ -110,6 +110,7 @@ public class SpelunkeryConfigScreen extends OptionsSubScreen {
                 options.add(decimal(SpelunkeryConfig.FOUNDRY_SPEED, 1, 100, 0.1D));
                 options.add(decimal(SpelunkeryConfig.FOUNDRY_LAVA_COST, 0, 16, 0.25D));
                 options.add(bool(SpelunkeryConfig.ORE_BONUS_XP));
+                options.add(bool(SpelunkeryConfig.ARCHAEOLOGY));
                 options.add(bool(SpelunkeryConfig.FOUNDRY_ORE_DOUBLING));
                 options.add(bool(SpelunkeryConfig.VILLAGER_TRADES));
             }

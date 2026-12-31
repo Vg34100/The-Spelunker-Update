@@ -77,28 +77,44 @@ run summon villager 6.5 -60 6.5 {NoAI:1b,Rotation:[180f,0f],VillagerData:{type:"
 run summon villager 8.5 -60 6.5 {NoAI:1b,Rotation:[180f,0f],VillagerData:{type:"minecraft:plains",profession:"minecraft:cleric",level:4},Xp:300}
 wait 20
 server net.vg.spelunkery.playtest.R4Hooks#offers 12
-run tp @s -5.5 -60 4.0 0 10
+run tp @s 4.5 -60 4.0 0 10
 wait 10
-aim -5.5 -58.8 6.5
+aim 4.5 -58.8 6.5
 wait 3
 click right
 wait 20
-screenshot r4_trades_armorer3
-press escape
+expectscreen MerchantScreen
+screenshot r4_trades_mason4
+screen close
+wait 5
 run tp @s 6.5 -60 4.0 0 10
 wait 10
 aim 6.5 -58.8 6.5
 wait 3
 click right
 wait 20
-screenshot r4_trades_cleric4
-press escape
-run tp @s 2.5 -60 4.0 0 10
+expectscreen MerchantScreen
+screenshot r4_trades_cleric2
+screen close
+wait 5
+run tp @s 8.5 -60 4.0 0 10
 wait 10
-aim 2.5 -58.8 6.5
+aim 8.5 -58.8 6.5
 wait 3
 click right
 wait 20
-screenshot r4_trades_mason4
-press escape
+expectscreen MerchantScreen
+screenshot r4_trades_cleric4
+screen close
+wait 5
+run tp @s -6.5 -60 4.0 0 10
+wait 10
+aim -6.5 -58.8 6.5
+wait 3
+click right
+wait 20
+expectscreen MerchantScreen
+screenshot r4_trades_armorer3
+screen close
+wait 5
 quit

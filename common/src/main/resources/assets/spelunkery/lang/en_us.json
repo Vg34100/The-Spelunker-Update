@@ -343,6 +343,8 @@
   "spelunkery.config.foundry.lava_cost.tooltip": "Multiplier on the crucible lava each recipe uses. At 0x recipes are free, but the crucible still needs lava for heat. Set on the server: in multiplayer the server's config file decides.",
   "spelunkery.config.gameplay.ore_bonus_xp": "Ore Bonus Experience",
   "spelunkery.config.gameplay.ore_bonus_xp.tooltip": "Rose gold filigree armor and Miner's Focus give extra experience for ores and gem clusters. Set on the server: in multiplayer the server's config file decides.",
+  "spelunkery.config.gameplay.archaeology": "Archaeology",
+  "spelunkery.config.gameplay.archaeology.tooltip": "Flooded ruins and collapsed smelters get suspicious gravel to brush. Only affects newly generated chunks. Set on the server: in multiplayer the server's config file decides.",
   "stat.spelunkery.interact_with_foundry": "Interactions with Foundry",
   "stat.spelunkery.fill_crucible": "Crucibles Filled",
   "stat.spelunkery.use_crucible": "Lava Taken from Crucible",

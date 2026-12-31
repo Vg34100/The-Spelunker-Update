@@ -1,0 +1,58 @@
+# Round 4 biome ambience: a closed room set to each Spelunkery cave biome; logs the sounds that play
+# and films two of them (audio rebuilt afterwards from the SOUND lines).
+world flat
+wait 100
+run time set midnight
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run gamemode creative
+run effect give @s minecraft:night_vision infinite 0 true
+hud off
+gui 3
+chat clear
+run fill -7 -61 -7 7 -53 7 minecraft:calcite hollow
+run fill -7 -61 -7 7 -61 7 minecraft:smooth_basalt
+run setblock 0 -55 0 minecraft:amethyst_cluster[facing=down]
+run setblock 3 -54 3 minecraft:pointed_dripstone[vertical_direction=down]
+run setblock -3 -60 -3 minecraft:budding_amethyst
+run setblock -3 -59 -3 minecraft:amethyst_cluster
+run fillbiome -16 -64 -16 16 0 16 spelunkery:crystal_caverns
+run tp @s 4000 -50 4000
+wait 80
+run tp @s 0.5 -60 -5.5 0 15
+wait 80
+sounds clear
+film start r4_ambience_crystal 20
+wait 300
+film stop
+echo crystal_caverns done
+run fillbiome -16 -64 -16 16 0 16 spelunkery:magma_vaults
+run fill -7 -61 -7 7 -53 7 minecraft:basalt hollow
+run fill -2 -61 -2 2 -61 2 minecraft:magma_block
+run setblock 0 -61 3 minecraft:lava
+run tp @s 4000 -50 4000
+wait 80
+run tp @s 0.5 -60 -5.5 0 15
+wait 80
+sounds clear
+film start r4_ambience_magma 20
+wait 300
+film stop
+echo magma_vaults done
+run fillbiome -16 -64 -16 16 0 16 spelunkery:marble_caves
+run tp @s 4000 -50 4000
+wait 80
+run tp @s 0.5 -60 -5.5 0 15
+wait 80
+sounds clear
+wait 400
+echo marble_caves done
+run fillbiome -16 -64 -16 16 0 16 spelunkery:fungal_grottos
+run tp @s 4000 -50 4000
+wait 80
+run tp @s 0.5 -60 -5.5 0 15
+wait 80
+sounds clear
+wait 400
+echo fungal_grottos done
+quit

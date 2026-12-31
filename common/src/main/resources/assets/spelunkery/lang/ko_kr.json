@@ -343,6 +343,8 @@
   "spelunkery.config.foundry.lava_cost.tooltip": "각 조합법이 쓰는 도가니 용암의 배율. 0x에서는 조합법이 무료지만, 도가니는 열을 위해 여전히 용암이 필요합니다. 서버에서 설정: 멀티플레이에서는 서버의 설정 파일이 결정합니다.",
   "spelunkery.config.gameplay.ore_bonus_xp": "광석 추가 경험치",
   "spelunkery.config.gameplay.ore_bonus_xp.tooltip": "로즈 골드 세공 갑옷과 광부의 집중은 광석과 보석 군집에서 추가 경험치를 줍니다. 서버에서 설정: 멀티플레이에서는 서버의 설정 파일이 결정합니다.",
+  "spelunkery.config.gameplay.archaeology": "고고학",
+  "spelunkery.config.gameplay.archaeology.tooltip": "물에 잠긴 유적과 무너진 제련소에 솔질할 수 있는 수상한 자갈이 생깁니다. 새로 생성되는 청크에만 적용됩니다. 서버에서 정합니다. 멀티플레이에서는 서버의 설정 파일을 따릅니다.",
   "stat.spelunkery.interact_with_foundry": "주조로 사용 횟수",
   "stat.spelunkery.fill_crucible": "도가니를 채운 횟수",
   "stat.spelunkery.use_crucible": "도가니에서 용암을 뜬 횟수",

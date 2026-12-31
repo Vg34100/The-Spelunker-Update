@@ -343,6 +343,8 @@
   "spelunkery.config.foundry.lava_cost.tooltip": "Moltiplicatore della lava del crogiolo usata da ogni ricetta. A 0x le ricette sono gratuite, ma il crogiolo ha comunque bisogno di lava per il calore. Si imposta sul server: in multigiocatore decide il file di configurazione del server.",
   "spelunkery.config.gameplay.ore_bonus_xp": "Esperienza extra dai minerali",
   "spelunkery.config.gameplay.ore_bonus_xp.tooltip": "L'armatura con filigrana d'oro rosa e la concentrazione del minatore danno esperienza extra per minerali e aggregati di gemme. Si imposta sul server: in multigiocatore decide il file di configurazione del server.",
+  "spelunkery.config.gameplay.archaeology": "Archeologia",
+  "spelunkery.config.gameplay.archaeology.tooltip": "Le rovine allagate e le fonderie crollate contengono ghiaia sospetta da spazzolare. Vale solo per i chunk generati da ora in poi. Impostato sul server: in multigiocatore decide il file di configurazione del server.",
   "stat.spelunkery.interact_with_foundry": "Interazioni con fonderie",
   "stat.spelunkery.fill_crucible": "Crogioli riempiti",
   "stat.spelunkery.use_crucible": "Lava prelevata da crogioli",

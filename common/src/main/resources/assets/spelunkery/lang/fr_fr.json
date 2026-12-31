@@ -343,6 +343,8 @@
   "spelunkery.config.foundry.lava_cost.tooltip": "Multiplicateur de la lave du creuset utilisée par chaque recette. À 0x les recettes sont gratuites, mais le creuset a toujours besoin de lave pour chauffer. Réglé sur le serveur : en multijoueur, le fichier de configuration du serveur décide.",
   "spelunkery.config.gameplay.ore_bonus_xp": "Expérience bonus des minerais",
   "spelunkery.config.gameplay.ore_bonus_xp.tooltip": "L'armure à filigrane d'or rose et la concentration du mineur donnent de l'expérience en plus pour les minerais et les amas de gemmes. Réglé sur le serveur : en multijoueur, le fichier de configuration du serveur décide.",
+  "spelunkery.config.gameplay.archaeology": "Archéologie",
+  "spelunkery.config.gameplay.archaeology.tooltip": "Les ruines inondées et les fonderies effondrées contiennent du gravier suspect à brosser. N'affecte que les nouveaux tronçons générés. Réglé sur le serveur : en multijoueur, le fichier de configuration du serveur décide.",
   "stat.spelunkery.interact_with_foundry": "Interactions avec une fonderie",
   "stat.spelunkery.fill_crucible": "Creusets remplis",
   "stat.spelunkery.use_crucible": "Lave prise de creusets",

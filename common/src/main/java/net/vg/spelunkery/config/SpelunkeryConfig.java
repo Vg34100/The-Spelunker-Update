@@ -92,6 +92,10 @@ public final class SpelunkeryConfig {
             "Rose gold filigree armor and Miner's Focus give extra experience when mining ores and gem clusters.",
             "Server-side. Default: true"));
 
+    public static final ConfigSpec.Key<Boolean> ARCHAEOLOGY = PROVIDER.bool("gameplay.archaeology", true, String.join("\n",
+            "Flooded ruins and collapsed smelters get suspicious gravel to brush, in newly generated chunks.",
+            "Server-side. Default: true"));
+
     private static SimpleConfig config;
 
     // Values read by game code. Plain fields: worldgen threads read them without locking.
@@ -102,7 +106,7 @@ public final class SpelunkeryConfig {
     public static boolean foundryOreDoubling = true, villagerTrades = true;
     public static double batWingChance = 0.67D;
     public static int dangerSenseRadius = 18;
-    public static boolean oreBonusXp = true;
+    public static boolean oreBonusXp = true, archaeology = true;
     private static final Map<String, Double> rateValues = new LinkedHashMap<>();
 
     private SpelunkeryConfig() {
@@ -181,6 +185,7 @@ public final class SpelunkeryConfig {
         batWingChance = get(BAT_WING_CHANCE);
         dangerSenseRadius = get(DANGER_SENSE_RADIUS);
         oreBonusXp = get(ORE_BONUS_XP);
+        archaeology = get(ARCHAEOLOGY);
     }
 
     /** Foundry recipe time after the speed setting; never below one tick. */
