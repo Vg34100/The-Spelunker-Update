@@ -27,7 +27,7 @@
         "particle": {
           "type": "minecraft:falling_dripstone_water"
         },
-        "probability": 0.004
+        "probability": 0.00015
       }
     ]
   },
