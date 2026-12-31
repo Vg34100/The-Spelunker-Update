@@ -373,5 +373,20 @@
   "block.spelunkery.silver_weighted_pressure_plate": "銀の感圧板",
   "block.spelunkery.electrum_weighted_pressure_plate": "エレクトラムの感圧板",
   "item.spelunkery.bronze_horse_armor": "ブロンズの馬鎧",
-  "item.spelunkery.silver_horse_armor": "銀の馬鎧"
+  "item.spelunkery.silver_horse_armor": "銀の馬鎧",
+  "message.spelunkery.crucible.full": "るつぼはすでに溶岩でいっぱいです。",
+  "message.spelunkery.crucible.filled": "るつぼが溶岩で満たされました。",
+  "message.spelunkery.crucible.ember": "残り火が溶けました。るつぼの溶岩はあと%s回使えます。",
+  "message.spelunkery.crucible.bucket_out": "使わなかった溶岩をバケツで汲み出しました。",
+  "message.spelunkery.crucible.uses": "るつぼの溶岩はあと%s回使えます。",
+  "message.spelunkery.crucible.empty": "るつぼは空です。",
+  "message.spelunkery.prospector_lens.nothing": "近くに鉱石の反応はありません。",
+  "item.spelunkery.prospector_lens.desc1": "近くの石から鉱石の反応を探します。",
+  "item.spelunkery.prospector_lens.desc2": "新しい洞窟の壁を探索するときに使うと便利です。",
+  "message.spelunkery.torch_launcher.no_torches": "ランチャーに装填するには松明が必要です。",
+  "message.spelunkery.torch_launcher.no_spot": "範囲内に松明を置ける場所がありません。",
+  "item.spelunkery.bronze_compass.desc1": "使うと現在の深さと洞窟バイオーム、",
+  "item.spelunkery.bronze_compass.desc2": "最寄りの別の洞窟への方角がわかります。",
+  "item.spelunkery.miners_helmet.socket_hint": "作業台で宝石をはめ込めます。",
+  "item.spelunkery.miners_helmet.no_gem": "宝石なし"
 }

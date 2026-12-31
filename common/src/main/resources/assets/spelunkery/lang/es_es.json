@@ -373,5 +373,20 @@
   "block.spelunkery.silver_weighted_pressure_plate": "Placa de presión de plata",
   "block.spelunkery.electrum_weighted_pressure_plate": "Placa de presión de electro",
   "item.spelunkery.bronze_horse_armor": "Armadura de bronce para caballo",
-  "item.spelunkery.silver_horse_armor": "Armadura de plata para caballo"
+  "item.spelunkery.silver_horse_armor": "Armadura de plata para caballo",
+  "message.spelunkery.crucible.full": "El crisol ya está lleno de lava.",
+  "message.spelunkery.crucible.filled": "El crisol se ha llenado de lava.",
+  "message.spelunkery.crucible.ember": "La brasa se funde. Al crisol le quedan %s usos de lava.",
+  "message.spelunkery.crucible.bucket_out": "Recoges con el cubo la lava sin usar.",
+  "message.spelunkery.crucible.uses": "Al crisol le quedan %s usos de lava.",
+  "message.spelunkery.crucible.empty": "El crisol está vacío.",
+  "message.spelunkery.prospector_lens.nothing": "No hay rastros de mena cerca.",
+  "item.spelunkery.prospector_lens.desc1": "Analiza la piedra cercana en busca de menas.",
+  "item.spelunkery.prospector_lens.desc2": "Úsala al explorar paredes de cueva nuevas.",
+  "message.spelunkery.torch_launcher.no_torches": "Necesitas antorchas para cargar el lanzador.",
+  "message.spelunkery.torch_launcher.no_spot": "No hay un sitio válido para la antorcha al alcance.",
+  "item.spelunkery.bronze_compass.desc1": "Úsala para ver tu profundidad y el bioma de cueva,",
+  "item.spelunkery.bronze_compass.desc2": "y el camino a la cueva distinta más cercana.",
+  "item.spelunkery.miners_helmet.socket_hint": "Engasta una gema en la mesa de crafteo.",
+  "item.spelunkery.miners_helmet.no_gem": "Sin gema engastada"
 }

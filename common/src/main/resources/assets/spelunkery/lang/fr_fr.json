@@ -373,5 +373,20 @@
   "block.spelunkery.silver_weighted_pressure_plate": "Plaque de pression pondérée en argent",
   "block.spelunkery.electrum_weighted_pressure_plate": "Plaque de pression pondérée en électrum",
   "item.spelunkery.bronze_horse_armor": "Armure en bronze pour cheval",
-  "item.spelunkery.silver_horse_armor": "Armure en argent pour cheval"
+  "item.spelunkery.silver_horse_armor": "Armure en argent pour cheval",
+  "message.spelunkery.crucible.full": "Le creuset est déjà plein de lave.",
+  "message.spelunkery.crucible.filled": "Le creuset est rempli de lave.",
+  "message.spelunkery.crucible.ember": "La braise fond. Il reste %s utilisations de lave dans le creuset.",
+  "message.spelunkery.crucible.bucket_out": "Vous récupérez la lave inutilisée avec le seau.",
+  "message.spelunkery.crucible.uses": "Il reste %s utilisations de lave dans le creuset.",
+  "message.spelunkery.crucible.empty": "Le creuset est vide.",
+  "message.spelunkery.prospector_lens.nothing": "Aucun signal de minerai à proximité.",
+  "item.spelunkery.prospector_lens.desc1": "Analyse la pierre proche à la recherche de minerais.",
+  "item.spelunkery.prospector_lens.desc2": "À utiliser en explorant des parois de grotte fraîches.",
+  "message.spelunkery.torch_launcher.no_torches": "Il vous faut des torches pour charger le lanceur.",
+  "message.spelunkery.torch_launcher.no_spot": "Aucun emplacement de torche valide à portée.",
+  "item.spelunkery.bronze_compass.desc1": "Permet de lire votre profondeur et le biome de grotte,",
+  "item.spelunkery.bronze_compass.desc2": "ainsi que la direction de la grotte différente la plus proche.",
+  "item.spelunkery.miners_helmet.socket_hint": "Sertissez une gemme à l'établi.",
+  "item.spelunkery.miners_helmet.no_gem": "Aucune gemme sertie"
 }

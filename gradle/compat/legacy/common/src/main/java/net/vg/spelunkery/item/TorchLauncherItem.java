@@ -35,7 +35,7 @@ public final class TorchLauncherItem extends Item {
         ItemStack launcher = player.getItemInHand(hand);
         if (!player.hasInfiniteMaterials() && !player.getInventory().contains(new ItemStack(Items.TORCH))) {
             if (!level.isClientSide) {
-                player.displayClientMessage(Component.literal("You need torches to load the launcher.").withStyle(ChatFormatting.GRAY), true);
+                player.displayClientMessage(Component.translatable("message.spelunkery.torch_launcher.no_torches").withStyle(ChatFormatting.GRAY), true);
             }
             return InteractionResultHolder.fail(launcher);
         }
@@ -61,7 +61,7 @@ public final class TorchLauncherItem extends Item {
         }
 
         if (!level.isClientSide) {
-            player.displayClientMessage(Component.literal("No valid torch spot in range.").withStyle(ChatFormatting.GRAY), true);
+            player.displayClientMessage(Component.translatable("message.spelunkery.torch_launcher.no_spot").withStyle(ChatFormatting.GRAY), true);
         }
         return InteractionResultHolder.fail(launcher);
     }

@@ -373,5 +373,20 @@
   "block.spelunkery.silver_weighted_pressure_plate": "Pedana a pressione d'argento",
   "block.spelunkery.electrum_weighted_pressure_plate": "Pedana a pressione di elettro",
   "item.spelunkery.bronze_horse_armor": "Bardatura di bronzo",
-  "item.spelunkery.silver_horse_armor": "Bardatura d'argento"
+  "item.spelunkery.silver_horse_armor": "Bardatura d'argento",
+  "message.spelunkery.crucible.full": "Il crogiolo è già pieno di lava.",
+  "message.spelunkery.crucible.filled": "Il crogiolo è pieno di lava.",
+  "message.spelunkery.crucible.ember": "La brace si scioglie. Al crogiolo restano %s usi di lava.",
+  "message.spelunkery.crucible.bucket_out": "Raccogli con il secchio la lava non usata.",
+  "message.spelunkery.crucible.uses": "Al crogiolo restano %s usi di lava.",
+  "message.spelunkery.crucible.empty": "Il crogiolo è vuoto.",
+  "message.spelunkery.prospector_lens.nothing": "Nessuna traccia di minerali nelle vicinanze.",
+  "item.spelunkery.prospector_lens.desc1": "Analizza la pietra vicina in cerca di minerali.",
+  "item.spelunkery.prospector_lens.desc2": "Da usare esplorando pareti di grotta nuove.",
+  "message.spelunkery.torch_launcher.no_torches": "Servono torce per caricare il lanciatore.",
+  "message.spelunkery.torch_launcher.no_spot": "Nessun punto valido per la torcia a portata.",
+  "item.spelunkery.bronze_compass.desc1": "Usala per leggere la profondità e il bioma di grotta,",
+  "item.spelunkery.bronze_compass.desc2": "e la strada per la grotta diversa più vicina.",
+  "item.spelunkery.miners_helmet.socket_hint": "Incastona una gemma al banco da lavoro.",
+  "item.spelunkery.miners_helmet.no_gem": "Nessuna gemma incastonata"
 }

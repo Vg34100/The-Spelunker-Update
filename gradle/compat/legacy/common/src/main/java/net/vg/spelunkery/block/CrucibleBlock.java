@@ -43,7 +43,7 @@ public class CrucibleBlock extends Block {
         if (stack.is(Items.LAVA_BUCKET)) {
             if (lavaLevel >= MAX_LAVA_USES) {
                 if (!level.isClientSide) {
-                    player.displayClientMessage(Component.literal("The crucible is already full of lava."), true);
+                    player.displayClientMessage(Component.translatable("message.spelunkery.crucible.full"), true);
                 }
                 return ItemInteractionResult.SUCCESS;
             }
@@ -55,7 +55,7 @@ public class CrucibleBlock extends Block {
                     player.setItemInHand(hand, new ItemStack(Items.BUCKET));
                 }
                 level.playSound(null, pos, net.vg.spelunkery.registry.SpelunkerySounds.CRUCIBLE_FILL.get(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
-                player.displayClientMessage(Component.literal("The crucible is filled with lava."), true);
+                player.displayClientMessage(Component.translatable("message.spelunkery.crucible.filled"), true);
             }
 
             return ItemInteractionResult.SUCCESS;
@@ -72,7 +72,7 @@ public class CrucibleBlock extends Block {
                     stack.shrink(1);
                 }
                 level.playSound(null, pos, net.vg.spelunkery.registry.SpelunkerySounds.CRUCIBLE_EMBER.get(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
-                player.displayClientMessage(Component.literal("The ember melts in. The crucible has " + (lavaLevel + 1) + " lava uses left."), true);
+                player.displayClientMessage(Component.translatable("message.spelunkery.crucible.ember", lavaLevel + 1), true);
                 net.vg.spelunkery.gameplay.SpelunkeryAdvancements.award(player, "topping_up");
                 net.vg.spelunkery.registry.SpelunkeryStats.award(player, net.vg.spelunkery.registry.SpelunkeryStats.FILL_CRUCIBLE);
             }
@@ -86,7 +86,7 @@ public class CrucibleBlock extends Block {
                     player.setItemInHand(hand, new ItemStack(Items.LAVA_BUCKET));
                 }
                 net.vg.spelunkery.registry.SpelunkeryStats.award(player, net.vg.spelunkery.registry.SpelunkeryStats.USE_CRUCIBLE);
-                player.displayClientMessage(Component.literal("You bucket the unused lava back out."), true);
+                player.displayClientMessage(Component.translatable("message.spelunkery.crucible.bucket_out"), true);
             }
 
             return ItemInteractionResult.SUCCESS;
@@ -99,7 +99,7 @@ public class CrucibleBlock extends Block {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide) {
             int lavaLevel = state.getValue(LEVEL);
-            player.displayClientMessage(Component.literal(lavaLevel > 0 ? "The crucible has " + lavaLevel + " lava uses left." : "The crucible is empty."), true);
+            player.displayClientMessage((lavaLevel > 0 ? Component.translatable("message.spelunkery.crucible.uses", lavaLevel) : Component.translatable("message.spelunkery.crucible.empty")), true);
         }
         return InteractionResult.SUCCESS;
     }

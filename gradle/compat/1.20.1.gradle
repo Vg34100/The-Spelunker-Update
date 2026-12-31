@@ -136,7 +136,7 @@ def loader = pins.loader
                     source = source.replace('    protected ', '    public ')
                 }
                 if (file.name == 'CrucibleBlock.java') {
-                    source = source.replace('        return InteractionResult.PASS;', '''        if (!level.isClientSide) player.displayClientMessage(Component.literal(lavaLevel > 0 ? "The crucible has " + lavaLevel + " lava uses left." : "The crucible is empty."), true);
+                    source = source.replace('        return InteractionResult.PASS;', '''        if (!level.isClientSide) player.displayClientMessage(lavaLevel > 0 ? Component.translatable("message.spelunkery.crucible.uses", lavaLevel) : Component.translatable("message.spelunkery.crucible.empty"), true);
         return InteractionResult.SUCCESS;''')
                 }
                 if (file.name == 'CrystalCavernsBiomeSource.java') {

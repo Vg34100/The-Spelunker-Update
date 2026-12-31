@@ -373,5 +373,20 @@
   "block.spelunkery.silver_weighted_pressure_plate": "Srebrna wagowa płytka naciskowa",
   "block.spelunkery.electrum_weighted_pressure_plate": "Wagowa płytka naciskowa z elektrum",
   "item.spelunkery.bronze_horse_armor": "Brązowa zbroja końska",
-  "item.spelunkery.silver_horse_armor": "Srebrna zbroja końska"
+  "item.spelunkery.silver_horse_armor": "Srebrna zbroja końska",
+  "message.spelunkery.crucible.full": "Tygiel jest już pełen lawy.",
+  "message.spelunkery.crucible.filled": "Tygiel został napełniony lawą.",
+  "message.spelunkery.crucible.ember": "Żar się roztapia. W tyglu zostało %s użyć lawy.",
+  "message.spelunkery.crucible.bucket_out": "Wybierasz wiadrem niezużytą lawę.",
+  "message.spelunkery.crucible.uses": "W tyglu zostało %s użyć lawy.",
+  "message.spelunkery.crucible.empty": "Tygiel jest pusty.",
+  "message.spelunkery.prospector_lens.nothing": "W pobliżu brak śladów rud.",
+  "item.spelunkery.prospector_lens.desc1": "Bada pobliski kamień w poszukiwaniu rud.",
+  "item.spelunkery.prospector_lens.desc2": "Najlepiej używać przy świeżych ścianach jaskiń.",
+  "message.spelunkery.torch_launcher.no_torches": "Potrzebujesz pochodni, aby załadować wyrzutnię.",
+  "message.spelunkery.torch_launcher.no_spot": "W zasięgu nie ma miejsca na pochodnię.",
+  "item.spelunkery.bronze_compass.desc1": "Użyj, aby odczytać głębokość i biom jaskini",
+  "item.spelunkery.bronze_compass.desc2": "oraz kierunek do najbliższej innej jaskini.",
+  "item.spelunkery.miners_helmet.socket_hint": "Osadź klejnot przy craftingu.",
+  "item.spelunkery.miners_helmet.no_gem": "Brak osadzonego klejnotu"
 }

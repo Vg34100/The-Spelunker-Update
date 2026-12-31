@@ -17,9 +17,9 @@ public class MinerHelmetItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext tooltipContext, TooltipDisplay tooltipDisplay, Consumer<Component> consumer, TooltipFlag tooltipFlag) {
         MinerHelmetGem gem = MinerHelmetHelper.getGem(stack);
-        consumer.accept(Component.literal("Socket in crafting with a gem.").withStyle(ChatFormatting.GRAY));
+        consumer.accept(Component.translatable("item.spelunkery.miners_helmet.socket_hint").withStyle(ChatFormatting.GRAY));
         if (gem == null) {
-            consumer.accept(Component.literal("No socketed gem").withStyle(ChatFormatting.DARK_GRAY));
+            consumer.accept(Component.translatable("item.spelunkery.miners_helmet.no_gem").withStyle(ChatFormatting.DARK_GRAY));
         } else {
             consumer.accept(Component.literal("Socketed: " + gem.title()).withStyle(ChatFormatting.AQUA));
             consumer.accept(Component.literal(gem.effectText()).withStyle(ChatFormatting.BLUE));
