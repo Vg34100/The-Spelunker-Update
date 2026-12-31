@@ -343,6 +343,8 @@
   "spelunkery.config.foundry.lava_cost.tooltip": "各レシピが使うるつぼの溶岩の倍率。0xではレシピは無料ですが、熱のためにるつぼには溶岩が必要です。サーバーで設定：マルチプレイではサーバーの設定ファイルが優先されます。",
   "spelunkery.config.gameplay.ore_bonus_xp": "鉱石のボーナス経験値",
   "spelunkery.config.gameplay.ore_bonus_xp.tooltip": "ローズゴールドの線細工の防具と採掘者の集中で、鉱石と宝石の塊から追加の経験値を得られます。サーバーで設定：マルチプレイではサーバーの設定ファイルが優先されます。",
+  "spelunkery.config.gameplay.archaeology": "考古学",
+  "spelunkery.config.gameplay.archaeology.tooltip": "水没した遺跡と崩れた製錬所に、ブラシで掘れる怪しげな砂利が置かれます。新しく生成されるチャンクにのみ適用されます。サーバー側の設定です。マルチプレイではサーバーの設定ファイルが優先されます。",
   "stat.spelunkery.interact_with_foundry": "鋳造炉を使用した回数",
   "stat.spelunkery.fill_crucible": "るつぼを満たした回数",
   "stat.spelunkery.use_crucible": "るつぼから溶岩を取った回数",

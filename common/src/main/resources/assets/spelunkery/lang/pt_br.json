@@ -343,6 +343,8 @@
   "spelunkery.config.foundry.lava_cost.tooltip": "Multiplicador da lava do cadinho que cada receita usa. Em 0x as receitas são de graça, mas o cadinho ainda precisa de lava para o calor. Definido no servidor: no multijogador, o arquivo de configuração do servidor decide.",
   "spelunkery.config.gameplay.ore_bonus_xp": "Experiência Extra de Minérios",
   "spelunkery.config.gameplay.ore_bonus_xp.tooltip": "Armaduras com filigrana de ouro rosé e o Foco do Minerador dão experiência extra por minérios e agregados de gemas. Definido no servidor: no multijogador, o arquivo de configuração do servidor decide.",
+  "spelunkery.config.gameplay.archaeology": "Arqueologia",
+  "spelunkery.config.gameplay.archaeology.tooltip": "Ruínas alagadas e fundições desmoronadas recebem cascalho suspeito para escovar. Só afeta chunks gerados a partir de agora. Definido no servidor: no multijogador, o arquivo de configuração do servidor decide.",
   "stat.spelunkery.interact_with_foundry": "Interações com Fundições",
   "stat.spelunkery.fill_crucible": "Cadinhos enchidos",
   "stat.spelunkery.use_crucible": "Lava retirada de Cadinhos",

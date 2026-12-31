@@ -343,6 +343,8 @@
   "spelunkery.config.foundry.lava_cost.tooltip": "Mnożnik lawy z tygla zużywanej przez każdy przepis. Przy 0x przepisy są darmowe, ale tygiel nadal potrzebuje lawy do grzania. Ustawiane na serwerze: w trybie wieloosobowym decyduje plik konfiguracyjny serwera.",
   "spelunkery.config.gameplay.ore_bonus_xp": "Dodatkowe doświadczenie ze złóż",
   "spelunkery.config.gameplay.ore_bonus_xp.tooltip": "Zbroja z filigranem z różowego złota i skupienie górnika dają dodatkowe doświadczenie za złoża i skupiska klejnotów. Ustawiane na serwerze: w trybie wieloosobowym decyduje plik konfiguracyjny serwera.",
+  "spelunkery.config.gameplay.archaeology": "Archeologia",
+  "spelunkery.config.gameplay.archaeology.tooltip": "Zalane ruiny i zawalone huty zawierają podejrzany żwir do odkopania pędzlem. Dotyczy tylko nowo wygenerowanych chunków. Ustawiane na serwerze: w trybie wieloosobowym decyduje plik konfiguracyjny serwera.",
   "stat.spelunkery.interact_with_foundry": "Interakcji z odlewnią",
   "stat.spelunkery.fill_crucible": "Napełnionych tygli",
   "stat.spelunkery.use_crucible": "Lawy pobranej z tygla",

@@ -343,6 +343,8 @@
   "spelunkery.config.foundry.lava_cost.tooltip": "每个配方消耗坩埚熔岩的倍率。0x时配方免费，但坩埚仍需要熔岩提供热量。由服务器设置：多人游戏中以服务器的配置文件为准。",
   "spelunkery.config.gameplay.ore_bonus_xp": "矿石额外经验",
   "spelunkery.config.gameplay.ore_bonus_xp.tooltip": "玫瑰金花丝盔甲和矿工专注会让矿石和宝石簇给予额外经验。由服务器设置：多人游戏中以服务器的配置文件为准。",
+  "spelunkery.config.gameplay.archaeology": "考古",
+  "spelunkery.config.gameplay.archaeology.tooltip": "被淹没的遗迹和坍塌的冶炼炉中会出现可疑的沙砾，可用刷子刷。仅影响新生成的区块。由服务器决定：多人游戏中以服务器的配置文件为准。",
   "stat.spelunkery.interact_with_foundry": "与铸造炉交互次数",
   "stat.spelunkery.fill_crucible": "坩埚装熔岩次数",
   "stat.spelunkery.use_crucible": "从坩埚取熔岩次数",

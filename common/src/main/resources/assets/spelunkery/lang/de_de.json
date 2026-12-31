@@ -343,6 +343,8 @@
   "spelunkery.config.foundry.lava_cost.tooltip": "Faktor für die Schmelztiegel-Lava, die jedes Rezept verbraucht. Bei 0x sind Rezepte kostenlos, aber der Schmelztiegel braucht weiter Lava als Hitze. Wird auf dem Server festgelegt: im Mehrspielermodus entscheidet die Konfigurationsdatei des Servers.",
   "spelunkery.config.gameplay.ore_bonus_xp": "Erz-Bonuserfahrung",
   "spelunkery.config.gameplay.ore_bonus_xp.tooltip": "Rüstung mit Rotgoldfiligran und Bergmannsfokus geben zusätzliche Erfahrung für Erze und Edelsteinhaufen. Wird auf dem Server festgelegt: im Mehrspielermodus entscheidet die Konfigurationsdatei des Servers.",
+  "spelunkery.config.gameplay.archaeology": "Archäologie",
+  "spelunkery.config.gameplay.archaeology.tooltip": "Überflutete Ruinen und eingestürzte Schmelzen erhalten seltsamen Kies zum Abpinseln. Gilt nur für neu generierte Chunks. Wird auf dem Server festgelegt: im Mehrspielermodus entscheidet die Konfigurationsdatei des Servers.",
   "stat.spelunkery.interact_with_foundry": "Gießereien benutzt",
   "stat.spelunkery.fill_crucible": "Schmelztiegel gefüllt",
   "stat.spelunkery.use_crucible": "Lava aus Schmelztiegeln geschöpft",

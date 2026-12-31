@@ -343,6 +343,8 @@
   "spelunkery.config.foundry.lava_cost.tooltip": "Multiplicador de la lava del crisol que usa cada receta. Con 0x las recetas son gratis, pero el crisol sigue necesitando lava para el calor. Se ajusta en el servidor: en multijugador decide el archivo de configuración del servidor.",
   "spelunkery.config.gameplay.ore_bonus_xp": "Experiencia extra de menas",
   "spelunkery.config.gameplay.ore_bonus_xp.tooltip": "La armadura con filigrana de oro rosa y la concentración minera dan experiencia extra por menas y cúmulos de gemas. Se ajusta en el servidor: en multijugador decide el archivo de configuración del servidor.",
+  "spelunkery.config.gameplay.archaeology": "Arqueología",
+  "spelunkery.config.gameplay.archaeology.tooltip": "Las ruinas inundadas y las fundiciones derrumbadas tienen grava sospechosa para cepillar. Solo afecta a los chunks generados de nuevo. Se fija en el servidor: en multijugador decide el archivo de configuración del servidor.",
   "stat.spelunkery.interact_with_foundry": "Usos de fundiciones",
   "stat.spelunkery.fill_crucible": "Crisoles rellenados",
   "stat.spelunkery.use_crucible": "Lava tomada de crisoles",
