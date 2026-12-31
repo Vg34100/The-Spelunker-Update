@@ -45,7 +45,9 @@ wait 80
 run tp @s 0.5 -60 -5.5 0 15
 wait 80
 sounds clear
-wait 400
+film start r4_ambience_marble 20
+wait 300
+film stop
 echo marble_caves done
 run fillbiome -8 -64 -8 8 -48 8 spelunkery:fungal_grottos
 run tp @s 4000 -50 4000
@@ -53,6 +55,8 @@ wait 80
 run tp @s 0.5 -60 -5.5 0 15
 wait 80
 sounds clear
-wait 400
+film start r4_ambience_fungal 20
+wait 300
+film stop
 echo fungal_grottos done
 quit
