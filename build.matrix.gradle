@@ -50,6 +50,7 @@ base {
 
 repositories {
     maven { url 'https://maven.blamejared.com/' }
+    maven { url 'https://maven.terraformersmc.com/releases/' }
     maven { url 'https://maven.neoforged.net/releases/' }
     maven {
         url 'https://api.modrinth.com/maven'
@@ -328,6 +329,7 @@ if (minecraftVersion in ['26.2', '26.3']) {
             'net.minecraft.advancements.CriteriaTriggers': 'net.minecraft.advancements.triggers.CriteriaTriggers',
             'net.minecraft.world.entity.animal.Bucketable': 'net.minecraft.world.entity.Bucketable',
             'foundry.getBlockPos().getCenter()': 'net.minecraft.world.phys.Vec3.atCenterOf(foundry.getBlockPos())',
+            'Minecraft.getInstance().setScreen(screen);': 'Minecraft.getInstance().gui.setScreen(screen);',
             'livingAttacker.knockback(BASH_STRENGTH, xKnockback, zKnockback);': 'livingAttacker.knockback(BASH_STRENGTH, xKnockback, zKnockback, blocker.damageSources().mobAttack(blocker), 0.0F);'
     ]
     ['common', loader].each { sourceName ->
@@ -406,6 +408,14 @@ dependencies {
             compileOnly "mezz.jei:jei-${minecraftVersion}-fabric-api:${matrixValue('jei_version')}"
             if (devIntegrations) runtimeOnly "mezz.jei:jei-${minecraftVersion}-fabric:${matrixValue('jei_version')}"
             if (is263 && devIntegrations) runtimeOnly "net.mezzdev.config:mezz_config-${minecraftVersion}-fabric:${matrixValue('jei_config_version')}"
+        }
+        // Optional Mod Menu config button: compile only, plus a dev runtime copy. Never bundled.
+        if (legacy) {
+            modCompileOnly "com.terraformersmc:modmenu:${matrixValue('modmenu_version')}"
+            if (devIntegrations) modLocalRuntime "com.terraformersmc:modmenu:${matrixValue('modmenu_version')}"
+        } else {
+            compileOnly "com.terraformersmc:modmenu:${matrixValue('modmenu_version')}"
+            if (devIntegrations) localRuntime "com.terraformersmc:modmenu:${matrixValue('modmenu_version')}"
         }
     } else if (isForge) {
         forge "net.minecraftforge:forge:${minecraftVersion}-${matrixValue('forge_version')}"

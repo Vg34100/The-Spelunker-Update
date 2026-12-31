@@ -20,6 +20,8 @@ public final class SpelunkeryFabricClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlocks(
                 RenderType.cutout(),
                 SpelunkeryBlocks.BRONZE_BARS.get(),
+                SpelunkeryBlocks.BRONZE_DOOR.get(),
+                SpelunkeryBlocks.BRONZE_TRAPDOOR.get(),
                 SpelunkeryBlocks.BRONZE_CHAIN.get(),
                 SpelunkeryBlocks.BRONZE_LANTERN.get(),
                 SpelunkeryBlocks.ROPE.get(),

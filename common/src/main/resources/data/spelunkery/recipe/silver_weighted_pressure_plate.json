@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "spelunkery:silver_ingot"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "spelunkery:silver_weighted_pressure_plate"
+  }
+}

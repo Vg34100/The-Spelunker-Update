@@ -28,6 +28,12 @@
           "type": "minecraft:end_rod"
         },
         "probability": 0.002
+      },
+      {
+        "particle": {
+          "type": "minecraft:falling_dripstone_water"
+        },
+        "probability": 0.0025
       }
     ]
   },

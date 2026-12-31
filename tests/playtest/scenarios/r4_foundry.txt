@@ -1,0 +1,95 @@
+# Round 4 foundry: 16 raw tin -> 24 tin ingots (ore doubling), 8 batches in a row with the
+# crucible topped up by hand (Bulk Order), the new sounds on film, and the stats screen.
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamerule doDaylightCycle false
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+run effect give @s minecraft:saturation infinite 0 true
+hud on
+gui 3
+chat clear
+run setblock 0 -60 3 spelunkery:crucible[level=0]
+run setblock 0 -59 3 spelunkery:foundry[facing=north]
+run clear @s
+run give @s spelunkery:raw_tin 16
+run give @s minecraft:lava_bucket
+run give @s minecraft:lava_bucket
+run give @s minecraft:lava_bucket
+run give @s minecraft:lava_bucket
+run tp @s 0.5 -60 0.5 0 20
+wait 30
+film start r4_foundry_sounds 30
+# fill the crucible by hand
+tap key.hotbar.2
+aim 0.5 -59.5 3.0
+wait 3
+click right
+wait 10
+expect net.vg.spelunkery.playtest.R4Hooks#state 0 -60 3 level=3
+aim 0.5 -58.5 3.0
+wait 3
+click right
+wait 10
+expectscreen FoundryScreen
+click left @item spelunkery:raw_tin from 4
+click left @slot 0
+wait 5
+screenshot r4_foundry_raw_tin
+press escape
+wait 260
+film stop
+waitfor 300 net.vg.spelunkery.playtest.FeelHooks#foundryOut 0 -59 3 tin_ingot 3
+# top up between batches: after batch 2, 4 and 6
+wait 150
+tap key.hotbar.3
+aim 0.5 -59.5 3.0
+wait 3
+click right
+wait 390
+tap key.hotbar.4
+aim 0.5 -59.5 3.0
+wait 3
+click right
+wait 390
+tap key.hotbar.5
+aim 0.5 -59.5 3.0
+wait 3
+click right
+waitfor 900 net.vg.spelunkery.playtest.FeelHooks#foundryOut 0 -59 3 tin_ingot 24
+wait 5
+screenshot r4_bulk_order_toast
+expect net.vg.spelunkery.playtest.R4Hooks#done spelunkery:bulk_order
+expectstat spelunkery:interact_with_foundry 1
+expectstat spelunkery:fill_crucible 4
+# take the ingots out (crafted stat)
+aim 0.5 -58.5 3.0
+wait 3
+click right
+wait 10
+expectscreen FoundryScreen
+screenshot r4_foundry_done
+key left.shift down
+click left @slot 3
+key left.shift up
+wait 5
+expectinv spelunkery:tin_ingot 24
+press escape
+wait 5
+# vanilla statistics screen
+toasts clear
+press escape
+wait 10
+click left @button Statistics
+wait 40
+screenshot r4_stats_general
+scroll -10
+wait 10
+screenshot r4_stats_general_2
+scroll -10
+wait 10
+screenshot r4_stats_general_3
+screen close
+quit

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_right_open",
+  "textures": {
+    "bottom": "spelunkery:block/bronze_door_bottom",
+    "top": "spelunkery:block/bronze_door_top"
+  }
+}

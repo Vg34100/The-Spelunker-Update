@@ -29,16 +29,17 @@ public final class SpelunkeryGameplayHelper {
             return;
         }
         CaveLifeSpawner.tick(player);
+        SpelunkeryAdvancements.checkTruce(player);
 
         if (player.hasEffect(holder(SpelunkeryEffects.DANGER_SENSE.get()))) {
-            for (LivingEntity entity : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(DANGER_SENSE_RADIUS), entity -> entity instanceof Monster && entity.isAlive())) {
+            for (LivingEntity entity : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(net.vg.spelunkery.config.SpelunkeryConfig.dangerSenseRadius), entity -> entity instanceof Monster && entity.isAlive())) {
                 entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 14, 0, true, false, true));
             }
         }
     }
 
     public static void onBlockMined(Player player, BlockPos pos, BlockState state) {
-        if (!isValuableMinedBlock(state)) {
+        if (!net.vg.spelunkery.config.SpelunkeryConfig.oreBonusXp || !isValuableMinedBlock(state)) {
             return;
         }
         // rose gold filigree: one extra experience per upgraded armor piece
@@ -52,7 +53,7 @@ public final class SpelunkeryGameplayHelper {
     }
 
     public static boolean shouldDropBatWing(LivingEntity entity) {
-        return entity instanceof Bat bat && bat.getRandom().nextFloat() < 0.67F;
+        return entity instanceof Bat bat && bat.getRandom().nextFloat() < (float) net.vg.spelunkery.config.SpelunkeryConfig.batWingChance;
     }
 
     private static boolean isValuableMinedBlock(BlockState state) {

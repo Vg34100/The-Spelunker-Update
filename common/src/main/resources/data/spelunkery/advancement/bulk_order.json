@@ -1,0 +1,28 @@
+{
+  "parent": "spelunkery:hot_work",
+  "display": {
+    "icon": {
+      "id": "spelunkery:bronze_block"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.bulk_order.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.bulk_order.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

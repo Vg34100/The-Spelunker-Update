@@ -2,6 +2,10 @@
   "feature": "spelunkery:prospector_shaft",
   "placement": [
     {
+      "type": "spelunkery:config_gate",
+      "option": "structure.prospector_shaft"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 14
     },

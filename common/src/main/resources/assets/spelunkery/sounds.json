@@ -2,32 +2,99 @@
   "ambient.fungal_grottos.additions": {
     "subtitle": "subtitles.spelunkery.ambient.fungal_grottos",
     "sounds": [
-      "spelunkery:fungal_puff1",
-      "spelunkery:fungal_puff2",
-      "spelunkery:fungal_puff3"
+      {
+        "name": "minecraft:entity.puffer_fish.blow_out",
+        "type": "event",
+        "pitch": 1.5,
+        "volume": 0.35
+      },
+      {
+        "name": "minecraft:entity.puffer_fish.blow_out",
+        "type": "event",
+        "pitch": 1.25,
+        "volume": 0.3
+      },
+      {
+        "name": "minecraft:block.nether_sprouts.place",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 0.5
+      }
     ]
   },
   "ambient.magma_vaults.additions": {
     "subtitle": "subtitles.spelunkery.ambient.magma_vaults",
     "sounds": [
-      "spelunkery:magma_rumble1",
-      "spelunkery:magma_rumble2"
+      {
+        "name": "minecraft:block.lava.ambient",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:ambient.basalt_deltas.additions",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block.lava.pop",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 0.7
+      }
     ]
   },
   "ambient.crystal_caverns.additions": {
     "subtitle": "subtitles.spelunkery.ambient.crystal_caverns",
     "sounds": [
-      "spelunkery:crystal_chime1",
-      "spelunkery:crystal_chime2",
-      "spelunkery:crystal_chime3"
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 0.62,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block.amethyst_cluster.step",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block.pointed_dripstone.drip_water",
+        "type": "event",
+        "pitch": 1.2,
+        "volume": 0.6
+      }
     ]
   },
   "ambient.marble_caves.additions": {
     "subtitle": "subtitles.spelunkery.ambient.marble_caves",
     "sounds": [
-      "spelunkery:marble_drip1",
-      "spelunkery:marble_drip2",
-      "spelunkery:marble_drip3"
+      {
+        "name": "minecraft:block.pointed_dripstone.drip_water",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:block.pointed_dripstone.drip_water_into_cauldron",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block.pointed_dripstone.drip_water",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 0.5
+      }
     ]
   },
   "item.torch_launcher.shoot": {
@@ -53,6 +120,124 @@
     "subtitle": "subtitles.spelunkery.entity.glowcap_snail.death",
     "sounds": [
       "spelunkery:snail_death"
+    ]
+  },
+  "block.foundry.pour": {
+    "subtitle": "subtitles.spelunkery.block.foundry.pour",
+    "sounds": [
+      {
+        "name": "minecraft:block.lava.extinguish",
+        "type": "event",
+        "pitch": 1.2,
+        "volume": 0.55
+      },
+      {
+        "name": "minecraft:block.lava.extinguish",
+        "type": "event",
+        "pitch": 1.35,
+        "volume": 0.55
+      }
+    ]
+  },
+  "block.foundry.clink": {
+    "subtitle": "subtitles.spelunkery.block.foundry.clink",
+    "sounds": [
+      {
+        "name": "minecraft:block.chain.place",
+        "type": "event",
+        "pitch": 1.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block.chain.place",
+        "type": "event",
+        "pitch": 1.75,
+        "volume": 0.6
+      }
+    ]
+  },
+  "block.foundry.bubble": {
+    "subtitle": "subtitles.spelunkery.block.foundry.bubble",
+    "sounds": [
+      {
+        "name": "minecraft:block.lava.pop",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 0.45
+      },
+      {
+        "name": "minecraft:block.lava.pop",
+        "type": "event",
+        "pitch": 1.0,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block.lava.pop",
+        "type": "event",
+        "pitch": 1.15,
+        "volume": 0.35
+      }
+    ]
+  },
+  "block.crucible.fill": {
+    "subtitle": "subtitles.spelunkery.block.crucible.fill",
+    "sounds": [
+      {
+        "name": "minecraft:item.bucket.empty_lava",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 1.0
+      }
+    ]
+  },
+  "block.crucible.ember": {
+    "subtitle": "subtitles.spelunkery.block.crucible.ember",
+    "sounds": [
+      {
+        "name": "minecraft:item.firecharge.use",
+        "type": "event",
+        "pitch": 1.2,
+        "volume": 0.7
+      }
+    ]
+  },
+  "block.gem_cluster.ring": {
+    "subtitle": "subtitles.spelunkery.block.gem_cluster.ring",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "item.prospector_lens.scan": {
+    "subtitle": "subtitles.spelunkery.item.prospector_lens.scan",
+    "sounds": [
+      {
+        "name": "minecraft:item.spyglass.use",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 1.6,
+        "volume": 0.4
+      }
+    ]
+  },
+  "item.miners_helmet.lamp": {
+    "subtitle": "subtitles.spelunkery.item.miners_helmet.lamp",
+    "sounds": [
+      {
+        "name": "minecraft:block.lever.click",
+        "type": "event",
+        "pitch": 1.7,
+        "volume": 0.45
+      }
     ]
   }
 }

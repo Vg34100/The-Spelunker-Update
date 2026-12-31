@@ -21,7 +21,15 @@
     },
     "minecraft:visual/fog_color": "#bcc2ff",
     "minecraft:visual/sky_color": "#7ba4ff",
-    "minecraft:visual/water_fog_color": "#050533"
+    "minecraft:visual/water_fog_color": "#050533",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:falling_dripstone_water"
+        },
+        "probability": 0.004
+      }
+    ]
   },
   "carvers": [
     "minecraft:cave",

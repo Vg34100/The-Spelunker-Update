@@ -58,16 +58,16 @@ public final class CrystalCavernsBiomeSource extends BiomeSource {
     public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
         Climate.TargetPoint targetPoint = sampler.sample(x, y, z);
         Holder<Biome> vanilla = this.delegate.getNoiseBiome(targetPoint);
-        if (shouldUseMagmaVaults(vanilla, targetPoint, x, y, z)) {
+        if (net.vg.spelunkery.config.SpelunkeryConfig.magmaVaults && shouldUseMagmaVaults(vanilla, targetPoint, x, y, z)) {
             return this.magmaBiome;
         }
-        if (shouldUseFungalGrottos(vanilla, targetPoint, x, y, z)) {
+        if (net.vg.spelunkery.config.SpelunkeryConfig.fungalGrottos && shouldUseFungalGrottos(vanilla, targetPoint, x, y, z)) {
             return this.fungalBiome;
         }
-        if (shouldUseMarbleCaves(vanilla, targetPoint, x, y, z)) {
+        if (net.vg.spelunkery.config.SpelunkeryConfig.marbleCaves && shouldUseMarbleCaves(vanilla, targetPoint, x, y, z)) {
             return this.marbleBiome;
         }
-        if (shouldUseCrystalCaverns(vanilla, targetPoint, x, y, z)) {
+        if (net.vg.spelunkery.config.SpelunkeryConfig.crystalCaverns && shouldUseCrystalCaverns(vanilla, targetPoint, x, y, z)) {
             return this.crystalBiome;
         }
         return vanilla;

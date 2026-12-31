@@ -17,6 +17,10 @@ public final class Spelunkery {
     public static final String MOD_ID = "spelunkery";
 
     public static void init() {
+        net.vg.spelunkery.config.SpelunkeryConfig.load();
+        net.vg.spelunkery.registry.SpelunkeryPlacements.init();
+        net.vg.spelunkery.registry.SpelunkeryStats.init();
+        net.vg.spelunkery.gameplay.SpelunkeryTrades.init();
         SpelunkeryBiomeSources.init();
         SpelunkerySounds.init();
         SpelunkeryEntities.init();

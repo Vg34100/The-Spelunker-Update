@@ -22,6 +22,7 @@ public class BronzeCompassItem extends Item {
         if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
             player.sendOverlayMessage(CompassReading.read(serverLevel, player));
             player.getCooldowns().addCooldown(player.getItemInHand(usedHand), 40);
+            net.vg.spelunkery.registry.SpelunkeryStats.used(player, this);
         }
         return InteractionResult.SUCCESS;
     }

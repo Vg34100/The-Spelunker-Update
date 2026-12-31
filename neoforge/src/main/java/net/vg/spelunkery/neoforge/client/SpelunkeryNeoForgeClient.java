@@ -31,6 +31,9 @@ public final class SpelunkeryNeoForgeClient {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
+        net.neoforged.fml.ModList.get().getModContainerById(Spelunkery.MOD_ID).orElseThrow()
+                .registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
+                        (container, parent) -> new net.vg.spelunkery.client.config.SpelunkeryConfigScreen(parent));
         // Block render layers are now data-driven in MC 26.1.2 — set via block state JSON render_type field.
         // Item model predicates (bow/shield/helmet) are now data-driven — see assets/spelunkery/items/.
     }

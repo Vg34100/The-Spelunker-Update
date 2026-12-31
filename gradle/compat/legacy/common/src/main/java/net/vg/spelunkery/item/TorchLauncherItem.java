@@ -56,6 +56,7 @@ public final class TorchLauncherItem extends Item {
 
         if (tryPlaceTorch(level, player, launcher, anchorPos.relative(hitDirection), hitDirection)
                 || tryPlaceTorch(level, player, launcher, anchorPos.above(), Direction.UP)) {
+            net.vg.spelunkery.registry.SpelunkeryStats.used(player, this);
             return InteractionResultHolder.sidedSuccess(launcher, level.isClientSide);
         }
 

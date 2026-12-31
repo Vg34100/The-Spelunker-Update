@@ -2,6 +2,10 @@
   "feature": "spelunkery:collapsed_smelter",
   "placement": [
     {
+      "type": "spelunkery:config_gate",
+      "option": "structure.collapsed_smelter"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 5
     },

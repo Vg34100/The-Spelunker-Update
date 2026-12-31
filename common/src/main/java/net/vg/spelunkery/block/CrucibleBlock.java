@@ -49,9 +49,11 @@ public class CrucibleBlock extends Block {
 
             if (!level.isClientSide()) {
                 level.setBlockAndUpdate(pos, state.setValue(LEVEL, MAX_LAVA_USES));
+                net.vg.spelunkery.registry.SpelunkeryStats.award(player, net.vg.spelunkery.registry.SpelunkeryStats.FILL_CRUCIBLE);
                 if (!player.getAbilities().instabuild) {
                     player.setItemInHand(hand, new ItemStack(Items.BUCKET));
                 }
+                level.playSound(null, pos, net.vg.spelunkery.registry.SpelunkerySounds.CRUCIBLE_FILL.get(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
                 player.sendOverlayMessage(Component.literal("The crucible is filled with lava."));
             }
 
@@ -68,9 +70,10 @@ public class CrucibleBlock extends Block {
                 if (!player.hasInfiniteMaterials()) {
                     stack.shrink(1);
                 }
-                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.FIRECHARGE_USE, net.minecraft.sounds.SoundSource.BLOCKS, 0.7F, 1.2F);
+                level.playSound(null, pos, net.vg.spelunkery.registry.SpelunkerySounds.CRUCIBLE_EMBER.get(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
                 player.sendOverlayMessage(Component.literal("The ember melts in. The crucible has " + (lavaLevel + 1) + " lava uses left."));
                 net.vg.spelunkery.gameplay.SpelunkeryAdvancements.award(player, "topping_up");
+                net.vg.spelunkery.registry.SpelunkeryStats.award(player, net.vg.spelunkery.registry.SpelunkeryStats.FILL_CRUCIBLE);
             }
             return InteractionResult.SUCCESS;
         }
@@ -81,6 +84,7 @@ public class CrucibleBlock extends Block {
                 if (!player.getAbilities().instabuild) {
                     player.setItemInHand(hand, new ItemStack(Items.LAVA_BUCKET));
                 }
+                net.vg.spelunkery.registry.SpelunkeryStats.award(player, net.vg.spelunkery.registry.SpelunkeryStats.USE_CRUCIBLE);
                 player.sendOverlayMessage(Component.literal("You bucket the unused lava back out."));
             }
 

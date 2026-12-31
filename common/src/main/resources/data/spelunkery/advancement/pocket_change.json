@@ -1,0 +1,74 @@
+{
+  "parent": "spelunkery:better_than_copper",
+  "display": {
+    "icon": {
+      "id": "spelunkery:rose_gold_nugget"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.pocket_change.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.pocket_change.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bronze": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:bronze_nugget"
+          }
+        ]
+      }
+    },
+    "silver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:silver_nugget"
+          }
+        ]
+      }
+    },
+    "invar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:invar_nugget"
+          }
+        ]
+      }
+    },
+    "rose_gold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spelunkery:rose_gold_nugget"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bronze"
+    ],
+    [
+      "silver"
+    ],
+    [
+      "invar"
+    ],
+    [
+      "rose_gold"
+    ]
+  ]
+}

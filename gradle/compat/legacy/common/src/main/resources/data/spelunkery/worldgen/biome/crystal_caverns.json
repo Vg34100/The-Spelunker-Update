@@ -23,7 +23,17 @@
     },
     "sky_color": 7441151,
     "water_color": 4684544,
-    "water_fog_color": 263179
+    "water_fog_color": 263179,
+    "particle": {
+      "probability": 0.002,
+      "options": {
+        "type": "minecraft:end_rod"
+      }
+    },
+    "additions_sound": {
+      "sound": "spelunkery:ambient.crystal_caverns.additions",
+      "tick_chance": 0.008
+    }
   },
   "features": [
     [],

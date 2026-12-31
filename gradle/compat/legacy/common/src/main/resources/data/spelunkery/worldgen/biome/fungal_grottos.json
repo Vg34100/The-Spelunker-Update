@@ -25,10 +25,14 @@
       "sound": "minecraft:music.overworld.lush_caves"
     },
     "particle": {
-      "probability": 0.01,
+      "probability": 0.006,
       "options": {
-        "type": "minecraft:mycelium"
+        "type": "minecraft:spore_blossom_air"
       }
+    },
+    "additions_sound": {
+      "sound": "spelunkery:ambient.fungal_grottos.additions",
+      "tick_chance": 0.008
     }
   },
   "features": [

@@ -1,0 +1,104 @@
+# Round 4 advancements and villager trades on 26.x: Pocket Change, Truce (rose gold near a piglin,
+# armor put on by hand), Shiny Seams (ruby trim at a smithing table, real clicks), and the new offers.
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run gamemode survival
+run effect give @s minecraft:resistance infinite 4 true
+run effect give @s minecraft:saturation infinite 0 true
+hud on
+gui 3
+chat clear
+run tp @s 0.5 -60 0.5 0 10
+run clear @s
+# Pocket Change
+run give @s spelunkery:bronze_nugget
+run give @s spelunkery:silver_nugget
+run give @s spelunkery:invar_nugget
+run give @s spelunkery:rose_gold_nugget
+wait 20
+expect net.vg.spelunkery.playtest.R4Hooks#done spelunkery:pocket_change
+screenshot r4_adv_pocket_change
+toasts clear
+# Truce: put on a rose gold chestplate by hand next to a piglin
+run clear @s
+run summon piglin 0.5 -60 4.5 {NoAI:1b,IsImmuneToZombification:1b,Rotation:[180f,0f]}
+run give @s spelunkery:rose_gold_chestplate
+wait 10
+tap key.hotbar.1
+click right
+wait 60
+expect net.vg.spelunkery.playtest.R4Hooks#done spelunkery:truce
+screenshot r4_adv_truce
+toasts clear
+run kill @e[type=piglin]
+# Shiny Seams: ruby trim at a smithing table
+run clear @s
+run setblock 0 -60 3 minecraft:smithing_table
+run give @s minecraft:coast_armor_trim_smithing_template
+run give @s minecraft:iron_chestplate
+run give @s spelunkery:ruby
+run give @s spelunkery:topaz_shard
+wait 10
+aim 0.5 -59.5 3.0
+wait 3
+click right
+wait 10
+expectscreen SmithingScreen
+click left @item minecraft:coast_armor_trim_smithing_template from 4
+click left @slot 0
+click left @item minecraft:iron_chestplate from 4
+click left @slot 1
+click left @item spelunkery:ruby from 4
+click left @slot 2
+wait 10
+screenshot r4_smithing_ruby_trim
+key left.shift down
+click left @slot 3
+key left.shift up
+wait 20
+press escape
+wait 10
+expect net.vg.spelunkery.playtest.R4Hooks#done spelunkery:shiny_seams
+screenshot r4_adv_shiny_seams
+toasts clear
+run setblock 0 -60 3 minecraft:air
+# villagers with the new trades in their pools
+run summon villager -6.5 -60 6.5 {NoAI:1b,Rotation:[180f,0f],VillagerData:{type:"minecraft:plains",profession:"minecraft:armorer",level:3},Xp:300}
+run summon villager -4.5 -60 6.5 {NoAI:1b,Rotation:[180f,0f],VillagerData:{type:"minecraft:plains",profession:"minecraft:armorer",level:4},Xp:300}
+run summon villager -2.5 -60 6.5 {NoAI:1b,Rotation:[180f,0f],VillagerData:{type:"minecraft:plains",profession:"minecraft:toolsmith",level:3},Xp:300}
+run summon villager 0.5 -60 6.5 {NoAI:1b,Rotation:[180f,0f],VillagerData:{type:"minecraft:plains",profession:"minecraft:toolsmith",level:4},Xp:300}
+run summon villager 2.5 -60 6.5 {NoAI:1b,Rotation:[180f,0f],VillagerData:{type:"minecraft:plains",profession:"minecraft:mason",level:3},Xp:300}
+run summon villager 4.5 -60 6.5 {NoAI:1b,Rotation:[180f,0f],VillagerData:{type:"minecraft:plains",profession:"minecraft:mason",level:4},Xp:300}
+run summon villager 6.5 -60 6.5 {NoAI:1b,Rotation:[180f,0f],VillagerData:{type:"minecraft:plains",profession:"minecraft:cleric",level:2},Xp:300}
+run summon villager 8.5 -60 6.5 {NoAI:1b,Rotation:[180f,0f],VillagerData:{type:"minecraft:plains",profession:"minecraft:cleric",level:4},Xp:300}
+wait 20
+server net.vg.spelunkery.playtest.R4Hooks#offers 12
+run tp @s -5.5 -60 4.0 0 10
+wait 10
+aim -5.5 -58.8 6.5
+wait 3
+click right
+wait 20
+screenshot r4_trades_armorer3
+press escape
+run tp @s 6.5 -60 4.0 0 10
+wait 10
+aim 6.5 -58.8 6.5
+wait 3
+click right
+wait 20
+screenshot r4_trades_cleric4
+press escape
+run tp @s 2.5 -60 4.0 0 10
+wait 10
+aim 2.5 -58.8 6.5
+wait 3
+click right
+wait 20
+screenshot r4_trades_mason4
+press escape
+quit

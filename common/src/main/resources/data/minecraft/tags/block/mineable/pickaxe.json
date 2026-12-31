@@ -111,6 +111,10 @@
     "spelunkery:pewter_tankard",
     "spelunkery:pewter_candlestick",
     "spelunkery:pewter_goblet",
-    "spelunkery:pewter_pitcher"
+    "spelunkery:pewter_pitcher",
+    "spelunkery:bronze_door",
+    "spelunkery:bronze_trapdoor",
+    "spelunkery:silver_weighted_pressure_plate",
+    "spelunkery:electrum_weighted_pressure_plate"
   ]
 }

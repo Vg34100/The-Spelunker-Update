@@ -23,7 +23,17 @@
     },
     "sky_color": 8103167,
     "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_fog_color": 329011,
+    "particle": {
+      "probability": 0.004,
+      "options": {
+        "type": "minecraft:falling_dripstone_water"
+      }
+    },
+    "additions_sound": {
+      "sound": "spelunkery:ambient.marble_caves.additions",
+      "tick_chance": 0.012
+    }
   },
   "features": [
     [],

@@ -1,0 +1,15 @@
+{
+  "type": "spelunkery:foundry",
+  "ingredients": [
+    {
+      "ingredient": "spelunkery:raw_tin",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "spelunkery:tin_ingot",
+    "count": 3
+  },
+  "process_time": 200,
+  "lava_cost": 1
+}

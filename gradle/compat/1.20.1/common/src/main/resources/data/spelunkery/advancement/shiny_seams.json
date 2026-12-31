@@ -1,0 +1,57 @@
+{
+  "parent": "spelunkery:pocket_full_of_gems",
+  "display": {
+    "icon": {
+      "id": "spelunkery:ruby"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.shiny_seams.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.shiny_seams.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ruby": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Trim:{material:\"spelunkery:ruby\"}}"
+          }
+        ]
+      }
+    },
+    "sapphire": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Trim:{material:\"spelunkery:sapphire\"}}"
+          }
+        ]
+      }
+    },
+    "topaz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "nbt": "{Trim:{material:\"spelunkery:topaz\"}}"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ruby",
+      "sapphire",
+      "topaz"
+    ]
+  ]
+}

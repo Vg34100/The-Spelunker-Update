@@ -28,6 +28,12 @@
           "type": "minecraft:mycelium"
         },
         "probability": 0.01
+      },
+      {
+        "particle": {
+          "type": "minecraft:spore_blossom_air"
+        },
+        "probability": 0.004
       }
     ]
   },

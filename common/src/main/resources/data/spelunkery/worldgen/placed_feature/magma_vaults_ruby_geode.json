@@ -2,6 +2,10 @@
   "feature": "spelunkery:ruby_pocket",
   "placement": [
     {
+      "type": "spelunkery:config_gate",
+      "option": "gem.ruby"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 10
     },

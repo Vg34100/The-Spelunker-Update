@@ -201,6 +201,26 @@
           "weight": 3
         }
       ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spelunkery:bronze_horse_armor",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spelunkery:silver_horse_armor",
+          "weight": 2
+        }
+      ]
     }
   ]
 }

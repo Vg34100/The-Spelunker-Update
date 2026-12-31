@@ -52,7 +52,7 @@ public final class SpelunkeryEquipmentMaterials {
 
     public static final ArmorMaterial BRONZE_ARMOR = new ArmorMaterial(
             15,
-            Map.of(ArmorType.BOOTS, 2, ArmorType.LEGGINGS, 5, ArmorType.CHESTPLATE, 6, ArmorType.HELMET, 2, ArmorType.BODY, 0),
+            Map.of(ArmorType.BOOTS, 2, ArmorType.LEGGINGS, 5, ArmorType.CHESTPLATE, 6, ArmorType.HELMET, 2, ArmorType.BODY, 5),
             11,
             SoundEvents.ARMOR_EQUIP_IRON,
             0.0F,
@@ -62,7 +62,7 @@ public final class SpelunkeryEquipmentMaterials {
     );
     public static final ArmorMaterial SILVER_ARMOR = new ArmorMaterial(
             14,
-            Map.of(ArmorType.BOOTS, 2, ArmorType.LEGGINGS, 5, ArmorType.CHESTPLATE, 5, ArmorType.HELMET, 2, ArmorType.BODY, 0),
+            Map.of(ArmorType.BOOTS, 2, ArmorType.LEGGINGS, 5, ArmorType.CHESTPLATE, 5, ArmorType.HELMET, 2, ArmorType.BODY, 7),
             18,
             SoundEvents.ARMOR_EQUIP_IRON,
             0.0F,

@@ -141,6 +141,8 @@ public final class SpelunkeryItems {
     public static final RegistrySupplier<Item> ROSE_GOLD_CHESTPLATE = ITEMS.register("rose_gold_chestplate", () -> new Item(props("rose_gold_chestplate").humanoidArmor(SpelunkeryEquipmentMaterials.ROSE_GOLD_ARMOR, ArmorType.CHESTPLATE)));
     public static final RegistrySupplier<Item> ROSE_GOLD_LEGGINGS = ITEMS.register("rose_gold_leggings", () -> new Item(props("rose_gold_leggings").humanoidArmor(SpelunkeryEquipmentMaterials.ROSE_GOLD_ARMOR, ArmorType.LEGGINGS)));
     public static final RegistrySupplier<Item> ROSE_GOLD_BOOTS = ITEMS.register("rose_gold_boots", () -> new Item(props("rose_gold_boots").humanoidArmor(SpelunkeryEquipmentMaterials.ROSE_GOLD_ARMOR, ArmorType.BOOTS)));
+    public static final RegistrySupplier<Item> BRONZE_HORSE_ARMOR = ITEMS.register("bronze_horse_armor", () -> new Item(props("bronze_horse_armor").horseArmor(SpelunkeryEquipmentMaterials.BRONZE_ARMOR)));
+    public static final RegistrySupplier<Item> SILVER_HORSE_ARMOR = ITEMS.register("silver_horse_armor", () -> new Item(props("silver_horse_armor").horseArmor(SpelunkeryEquipmentMaterials.SILVER_ARMOR)));
 
     private static boolean initialized;
 

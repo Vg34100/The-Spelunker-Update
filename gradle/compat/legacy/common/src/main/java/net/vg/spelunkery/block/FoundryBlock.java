@@ -117,6 +117,7 @@ public class FoundryBlock extends BaseEntityBlock {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof FoundryBlockEntity foundry) {
             MenuRegistry.openExtendedMenu(serverPlayer, foundry, buf -> buf.writeBlockPos(pos));
+            net.vg.spelunkery.registry.SpelunkeryStats.award(serverPlayer, net.vg.spelunkery.registry.SpelunkeryStats.INTERACT_WITH_FOUNDRY);
         }
     }
 }

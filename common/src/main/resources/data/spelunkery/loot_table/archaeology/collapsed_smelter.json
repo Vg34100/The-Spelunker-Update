@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "spelunkery:bronze_nugget",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spelunkery:invar_nugget",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spelunkery:ember",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spelunkery:ruby",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:charcoal",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_nugget",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spelunkery:raw_nickel",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:brick",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}
