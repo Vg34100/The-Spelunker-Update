@@ -14,12 +14,12 @@ type spelunkery
 wait 10
 buttons
 screenshot r4_modmenu_search
-click left 60 60
+click left 93 82
 wait 10
 buttons
 screenshot r4_modmenu_selected
-clickif left @button Configure*
-clickif left @button Config*
+# the settings button is Mod Menu's slider icon at the top right of the mod details
+click left 626 57
 wait 20
 expectscreen SpelunkeryConfigScreen
 screenshot r4_config_main

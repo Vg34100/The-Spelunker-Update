@@ -11,14 +11,12 @@ click left @button Mods
 wait 30
 buttons
 screenshot r4_modlist
-type Spelunk
-wait 10
-screenshot r4_modlist_search
-click left 60 50
+# The Spelunker Update is the 5th entry in the list
+click left 80 150
 wait 10
 buttons
 screenshot r4_modlist_selected
-click left @button Config
+click left 84 318
 wait 20
 expectscreen SpelunkeryConfigScreen
 screenshot r4_config_main
