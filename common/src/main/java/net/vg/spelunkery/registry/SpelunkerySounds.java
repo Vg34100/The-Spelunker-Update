@@ -17,6 +17,14 @@ public final class SpelunkerySounds {
     public static final RegistrySupplier<SoundEvent> GLOWCAP_SNAIL_AMBIENT = sound("entity.glowcap_snail.ambient");
     public static final RegistrySupplier<SoundEvent> GLOWCAP_SNAIL_HURT = sound("entity.glowcap_snail.hurt");
     public static final RegistrySupplier<SoundEvent> GLOWCAP_SNAIL_DEATH = sound("entity.glowcap_snail.death");
+    public static final RegistrySupplier<SoundEvent> FOUNDRY_POUR = sound("block.foundry.pour");
+    public static final RegistrySupplier<SoundEvent> FOUNDRY_CLINK = sound("block.foundry.clink");
+    public static final RegistrySupplier<SoundEvent> FOUNDRY_BUBBLE = sound("block.foundry.bubble");
+    public static final RegistrySupplier<SoundEvent> CRUCIBLE_FILL = sound("block.crucible.fill");
+    public static final RegistrySupplier<SoundEvent> CRUCIBLE_EMBER = sound("block.crucible.ember");
+    public static final RegistrySupplier<SoundEvent> GEM_CLUSTER_RING = sound("block.gem_cluster.ring");
+    public static final RegistrySupplier<SoundEvent> PROSPECTOR_LENS_SCAN = sound("item.prospector_lens.scan");
+    public static final RegistrySupplier<SoundEvent> MINERS_HELMET_LAMP = sound("item.miners_helmet.lamp");
 
     private SpelunkerySounds() {
     }

@@ -29,6 +29,10 @@
       "options": {
         "type": "minecraft:white_ash"
       }
+    },
+    "additions_sound": {
+      "sound": "spelunkery:ambient.magma_vaults.additions",
+      "tick_chance": 0.006
     }
   },
   "features": [

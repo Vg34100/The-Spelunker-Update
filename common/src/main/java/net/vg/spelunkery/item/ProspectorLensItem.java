@@ -45,6 +45,8 @@ public class ProspectorLensItem extends Item {
                 );
             }
             player.getCooldowns().addCooldown(player.getItemInHand(usedHand), 20);
+            level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), net.vg.spelunkery.registry.SpelunkerySounds.PROSPECTOR_LENS_SCAN.get(), net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.0F);
+            net.vg.spelunkery.registry.SpelunkeryStats.used(player, this);
         }
         return InteractionResult.SUCCESS;
     }

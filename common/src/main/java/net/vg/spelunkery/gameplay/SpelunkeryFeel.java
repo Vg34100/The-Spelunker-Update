@@ -29,7 +29,7 @@ public final class SpelunkeryFeel {
         }
         RandomSource random = level.getRandom();
         if (progress % 20 == 0 && random.nextInt(3) > 0) {
-            level.playSound(null, pos, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.35F + random.nextFloat() * 0.2F, 0.8F + random.nextFloat() * 0.4F);
+            level.playSound(null, pos, net.vg.spelunkery.registry.SpelunkerySounds.FOUNDRY_BUBBLE.get(), SoundSource.BLOCKS, 0.8F + random.nextFloat() * 0.4F, 0.9F + random.nextFloat() * 0.2F);
             server.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5D, pos.getY() + 1.05D, pos.getZ() + 0.5D, 2, 0.2D, 0.0D, 0.2D, 0.01D);
         }
         if (progress % 80 == 40) {
@@ -43,8 +43,8 @@ public final class SpelunkeryFeel {
             return;
         }
         RandomSource random = level.getRandom();
-        level.playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.55F, 1.1F + random.nextFloat() * 0.3F);
-        level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.7F, 1.6F);
+        level.playSound(null, pos, net.vg.spelunkery.registry.SpelunkerySounds.FOUNDRY_POUR.get(), SoundSource.BLOCKS, 1.0F, 0.95F + random.nextFloat() * 0.1F);
+        level.playSound(null, pos, net.vg.spelunkery.registry.SpelunkerySounds.FOUNDRY_CLINK.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
         server.sendParticles(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D, 6, 0.25D, 0.05D, 0.25D, 0.02D);
     }
 
@@ -77,7 +77,7 @@ public final class SpelunkeryFeel {
             return;
         }
         float volume = path.endsWith("_cluster") || path.endsWith("_block") ? 1.0F : 0.5F;
-        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, volume, pitch);
+        level.playSound(null, pos, net.vg.spelunkery.registry.SpelunkerySounds.GEM_CLUSTER_RING.get(), SoundSource.BLOCKS, volume, pitch);
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, volume * 0.6F, pitch * 1.5F);
     }
 
@@ -91,7 +91,7 @@ public final class SpelunkeryFeel {
             return;
         }
         boolean on = gemId != null;
-        player.level().playSound(null, player.getX(), player.getEyeY(), player.getZ(), SoundEvents.LEVER_CLICK, SoundSource.PLAYERS, 0.45F, on ? 1.7F : 1.25F);
+        player.level().playSound(null, player.getX(), player.getEyeY(), player.getZ(), net.vg.spelunkery.registry.SpelunkerySounds.MINERS_HELMET_LAMP.get(), SoundSource.PLAYERS, 1.0F, on ? 1.0F : 0.75F);
         if (on) {
             player.level().playSound(null, player.getX(), player.getEyeY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.4F, 1.8F);
         }

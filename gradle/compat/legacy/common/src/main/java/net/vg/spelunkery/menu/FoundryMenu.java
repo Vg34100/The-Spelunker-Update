@@ -75,9 +75,37 @@ public class FoundryMenu extends RecipeBookMenu<FoundryRecipeInput, FoundryRecip
         addSlot(new Slot(container, 1, 29, 35));
         addSlot(new Slot(container, 2, 29, 53));
         addSlot(new Slot(container, OUTPUT_SLOT, 123, 35) {
+            // like the furnace result slot: what the player takes out counts as crafted
+            private int removeCount;
+            private net.minecraft.world.item.Item removedItem;
+
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
+            }
+
+            @Override
+            public ItemStack remove(int amount) {
+                if (hasItem()) {
+                    removedItem = getItem().getItem();
+                    removeCount += Math.min(amount, getItem().getCount());
+                }
+                return super.remove(amount);
+            }
+
+            @Override
+            protected void onQuickCraft(ItemStack stack, int amount) {
+                removedItem = stack.getItem();
+                removeCount += amount;
+            }
+
+            @Override
+            public void onTake(Player player, ItemStack stack) {
+                if (removedItem != null) {
+                    net.vg.spelunkery.registry.SpelunkeryStats.crafted(player, removedItem, removeCount);
+                }
+                removeCount = 0;
+                super.onTake(player, stack);
             }
         });
 

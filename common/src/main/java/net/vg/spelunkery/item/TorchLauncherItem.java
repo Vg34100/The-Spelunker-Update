@@ -58,6 +58,7 @@ public final class TorchLauncherItem extends Item {
                 || tryPlaceTorch(level, player, launcher, anchorPos.above(), Direction.UP)) {
             // a short reload; the held model shows the empty, flashing barrel while it runs
             player.getCooldowns().addCooldown(launcher, 8);
+            net.vg.spelunkery.registry.SpelunkeryStats.used(player, this);
             // no arm swing: the player keeps aiming and the held model shows the shot instead
             return InteractionResult.CONSUME;
         }

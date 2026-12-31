@@ -28,6 +28,12 @@
           "type": "minecraft:white_ash"
         },
         "probability": 0.012
+      },
+      {
+        "particle": {
+          "type": "minecraft:lava"
+        },
+        "probability": 0.0006
       }
     ]
   },
