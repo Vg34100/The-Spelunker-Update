@@ -29,7 +29,7 @@ public class BronzeCompassItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext tooltipContext, TooltipDisplay tooltipDisplay, Consumer<Component> consumer, TooltipFlag tooltipFlag) {
-        consumer.accept(Component.literal("Use to read your depth and cave biome,"));
-        consumer.accept(Component.literal("and the way to the nearest other cave."));
+        consumer.accept(Component.translatable("item.spelunkery.bronze_compass.desc1"));
+        consumer.accept(Component.translatable("item.spelunkery.bronze_compass.desc2"));
     }
 }

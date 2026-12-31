@@ -373,5 +373,20 @@
   "block.spelunkery.silver_weighted_pressure_plate": "Placa de Pressão de Pesagem de Prata",
   "block.spelunkery.electrum_weighted_pressure_plate": "Placa de Pressão de Pesagem de Electro",
   "item.spelunkery.bronze_horse_armor": "Armadura de Bronze para Cavalo",
-  "item.spelunkery.silver_horse_armor": "Armadura de Prata para Cavalo"
+  "item.spelunkery.silver_horse_armor": "Armadura de Prata para Cavalo",
+  "message.spelunkery.crucible.full": "O cadinho já está cheio de lava.",
+  "message.spelunkery.crucible.filled": "O cadinho foi enchido de lava.",
+  "message.spelunkery.crucible.ember": "A brasa derrete. O cadinho tem %s usos de lava restantes.",
+  "message.spelunkery.crucible.bucket_out": "Você recolhe com o balde a lava não usada.",
+  "message.spelunkery.crucible.uses": "O cadinho tem %s usos de lava restantes.",
+  "message.spelunkery.crucible.empty": "O cadinho está vazio.",
+  "message.spelunkery.prospector_lens.nothing": "Nenhum sinal de minério por perto.",
+  "item.spelunkery.prospector_lens.desc1": "Examina a pedra próxima em busca de minérios.",
+  "item.spelunkery.prospector_lens.desc2": "Melhor usada ao explorar paredes de caverna novas.",
+  "message.spelunkery.torch_launcher.no_torches": "Você precisa de tochas para carregar o lançador.",
+  "message.spelunkery.torch_launcher.no_spot": "Nenhum lugar válido para a tocha ao alcance.",
+  "item.spelunkery.bronze_compass.desc1": "Use para ver sua profundidade e o bioma da caverna,",
+  "item.spelunkery.bronze_compass.desc2": "e o caminho até a outra caverna mais próxima.",
+  "item.spelunkery.miners_helmet.socket_hint": "Engaste uma gema na fabricação.",
+  "item.spelunkery.miners_helmet.no_gem": "Nenhuma gema engastada"
 }

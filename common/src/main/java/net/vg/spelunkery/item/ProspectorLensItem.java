@@ -30,7 +30,7 @@ public class ProspectorLensItem extends Item {
             BlockPos origin = player.blockPosition();
             ScanResult result = findNearest(level, origin, SpelunkeryBlockTags.PROSPECTOR_TARGETS);
             if (result == null) {
-                player.sendOverlayMessage(Component.literal("No ore readings nearby."));
+                player.sendOverlayMessage(Component.translatable("message.spelunkery.prospector_lens.nothing"));
             } else {
                 player.sendOverlayMessage(
                         Component.literal(
@@ -53,8 +53,8 @@ public class ProspectorLensItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext tooltipContext, TooltipDisplay tooltipDisplay, Consumer<Component> consumer, TooltipFlag tooltipFlag) {
-        consumer.accept(Component.literal("Scans nearby stone for ore signatures."));
-        consumer.accept(Component.literal("Best used while exploring fresh cave walls."));
+        consumer.accept(Component.translatable("item.spelunkery.prospector_lens.desc1"));
+        consumer.accept(Component.translatable("item.spelunkery.prospector_lens.desc2"));
     }
 
     private static ScanResult findNearest(Level level, BlockPos origin, TagKey<Block> targetTag) {

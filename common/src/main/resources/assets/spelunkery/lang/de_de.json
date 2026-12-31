@@ -373,5 +373,20 @@
   "block.spelunkery.silver_weighted_pressure_plate": "Silberwägeplatte",
   "block.spelunkery.electrum_weighted_pressure_plate": "Elektrumwägeplatte",
   "item.spelunkery.bronze_horse_armor": "Bronzener Rossharnisch",
-  "item.spelunkery.silver_horse_armor": "Silberner Rossharnisch"
+  "item.spelunkery.silver_horse_armor": "Silberner Rossharnisch",
+  "message.spelunkery.crucible.full": "Der Schmelztiegel ist schon voll mit Lava.",
+  "message.spelunkery.crucible.filled": "Der Schmelztiegel ist mit Lava gefüllt.",
+  "message.spelunkery.crucible.ember": "Die Glut schmilzt ein. Der Schmelztiegel hat noch %s Lava-Ladungen.",
+  "message.spelunkery.crucible.bucket_out": "Du schöpfst die übrige Lava mit dem Eimer wieder heraus.",
+  "message.spelunkery.crucible.uses": "Der Schmelztiegel hat noch %s Lava-Ladungen.",
+  "message.spelunkery.crucible.empty": "Der Schmelztiegel ist leer.",
+  "message.spelunkery.prospector_lens.nothing": "Keine Erzsignale in der Nähe.",
+  "item.spelunkery.prospector_lens.desc1": "Sucht nahes Gestein nach Erzspuren ab.",
+  "item.spelunkery.prospector_lens.desc2": "Am besten an frischen Höhlenwänden einsetzen.",
+  "message.spelunkery.torch_launcher.no_torches": "Du brauchst Fackeln, um den Werfer zu laden.",
+  "message.spelunkery.torch_launcher.no_spot": "Keine geeignete Fackelstelle in Reichweite.",
+  "item.spelunkery.bronze_compass.desc1": "Benutzen, um Tiefe und Höhlenbiom abzulesen,",
+  "item.spelunkery.bronze_compass.desc2": "und den Weg zur nächsten anderen Höhle.",
+  "item.spelunkery.miners_helmet.socket_hint": "Beim Handwerken mit einem Edelstein besetzen.",
+  "item.spelunkery.miners_helmet.no_gem": "Kein Edelstein eingesetzt"
 }

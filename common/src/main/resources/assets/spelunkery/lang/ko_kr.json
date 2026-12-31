@@ -373,5 +373,20 @@
   "block.spelunkery.silver_weighted_pressure_plate": "은 무게 압력판",
   "block.spelunkery.electrum_weighted_pressure_plate": "일렉트럼 무게 압력판",
   "item.spelunkery.bronze_horse_armor": "청동 말 갑옷",
-  "item.spelunkery.silver_horse_armor": "은 말 갑옷"
+  "item.spelunkery.silver_horse_armor": "은 말 갑옷",
+  "message.spelunkery.crucible.full": "도가니가 이미 용암으로 가득 찼습니다.",
+  "message.spelunkery.crucible.filled": "도가니에 용암을 채웠습니다.",
+  "message.spelunkery.crucible.ember": "불씨가 녹아들었습니다. 도가니의 용암을 %s번 더 쓸 수 있습니다.",
+  "message.spelunkery.crucible.bucket_out": "쓰지 않은 용암을 양동이로 다시 퍼냈습니다.",
+  "message.spelunkery.crucible.uses": "도가니의 용암을 %s번 더 쓸 수 있습니다.",
+  "message.spelunkery.crucible.empty": "도가니가 비어 있습니다.",
+  "message.spelunkery.prospector_lens.nothing": "근처에 광석 반응이 없습니다.",
+  "item.spelunkery.prospector_lens.desc1": "근처 돌에서 광석 반응을 찾습니다.",
+  "item.spelunkery.prospector_lens.desc2": "새로운 동굴 벽을 탐험할 때 쓰기 좋습니다.",
+  "message.spelunkery.torch_launcher.no_torches": "발사기를 장전하려면 횃불이 필요합니다.",
+  "message.spelunkery.torch_launcher.no_spot": "범위 안에 횃불을 놓을 곳이 없습니다.",
+  "item.spelunkery.bronze_compass.desc1": "사용하면 현재 깊이와 동굴 생물 군계,",
+  "item.spelunkery.bronze_compass.desc2": "가장 가까운 다른 동굴의 방향을 알려 줍니다.",
+  "item.spelunkery.miners_helmet.socket_hint": "제작대에서 보석을 박을 수 있습니다.",
+  "item.spelunkery.miners_helmet.no_gem": "박힌 보석 없음"
 }

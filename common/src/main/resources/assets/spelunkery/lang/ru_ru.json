@@ -373,5 +373,20 @@
   "block.spelunkery.silver_weighted_pressure_plate": "Серебряная весовая пластина",
   "block.spelunkery.electrum_weighted_pressure_plate": "Весовая пластина из электрума",
   "item.spelunkery.bronze_horse_armor": "Бронзовая конская броня",
-  "item.spelunkery.silver_horse_armor": "Серебряная конская броня"
+  "item.spelunkery.silver_horse_armor": "Серебряная конская броня",
+  "message.spelunkery.crucible.full": "Тигель уже полон лавы.",
+  "message.spelunkery.crucible.filled": "Тигель наполнен лавой.",
+  "message.spelunkery.crucible.ember": "Уголёк расплавился. Лавы в тигле осталось на %s раз.",
+  "message.spelunkery.crucible.bucket_out": "Вы вычерпываете неиспользованную лаву ведром.",
+  "message.spelunkery.crucible.uses": "Лавы в тигле осталось на %s раз.",
+  "message.spelunkery.crucible.empty": "Тигель пуст.",
+  "message.spelunkery.prospector_lens.nothing": "Поблизости нет признаков руды.",
+  "item.spelunkery.prospector_lens.desc1": "Ищет следы руды в ближайшем камне.",
+  "item.spelunkery.prospector_lens.desc2": "Лучше всего использовать на свежих стенах пещер.",
+  "message.spelunkery.torch_launcher.no_torches": "Чтобы зарядить пускатель, нужны факелы.",
+  "message.spelunkery.torch_launcher.no_spot": "В пределах досягаемости нет места для факела.",
+  "item.spelunkery.bronze_compass.desc1": "Используйте, чтобы узнать глубину и пещерный биом,",
+  "item.spelunkery.bronze_compass.desc2": "а также путь к ближайшей другой пещере.",
+  "item.spelunkery.miners_helmet.socket_hint": "Вставьте самоцвет при крафте.",
+  "item.spelunkery.miners_helmet.no_gem": "Самоцвет не вставлен"
 }

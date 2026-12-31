@@ -373,5 +373,20 @@
   "block.spelunkery.silver_weighted_pressure_plate": "银质测重压力板",
   "block.spelunkery.electrum_weighted_pressure_plate": "琥珀金测重压力板",
   "item.spelunkery.bronze_horse_armor": "青铜马铠",
-  "item.spelunkery.silver_horse_armor": "银马铠"
+  "item.spelunkery.silver_horse_armor": "银马铠",
+  "message.spelunkery.crucible.full": "坩埚已经装满了熔岩。",
+  "message.spelunkery.crucible.filled": "坩埚已装满熔岩。",
+  "message.spelunkery.crucible.ember": "余烬熔了进去。坩埚里的熔岩还能用%s次。",
+  "message.spelunkery.crucible.bucket_out": "你用桶把没用完的熔岩舀了出来。",
+  "message.spelunkery.crucible.uses": "坩埚里的熔岩还能用%s次。",
+  "message.spelunkery.crucible.empty": "坩埚是空的。",
+  "message.spelunkery.prospector_lens.nothing": "附近没有矿石反应。",
+  "item.spelunkery.prospector_lens.desc1": "探测附近石头中的矿石迹象。",
+  "item.spelunkery.prospector_lens.desc2": "最适合在探索新的洞穴岩壁时使用。",
+  "message.spelunkery.torch_launcher.no_torches": "需要火把才能装填发射器。",
+  "message.spelunkery.torch_launcher.no_spot": "范围内没有可放火把的位置。",
+  "item.spelunkery.bronze_compass.desc1": "使用后可读取当前深度和洞穴生物群系，",
+  "item.spelunkery.bronze_compass.desc2": "以及前往最近的其他洞穴的方向。",
+  "item.spelunkery.miners_helmet.socket_hint": "在合成时镶嵌一颗宝石。",
+  "item.spelunkery.miners_helmet.no_gem": "未镶嵌宝石"
 }

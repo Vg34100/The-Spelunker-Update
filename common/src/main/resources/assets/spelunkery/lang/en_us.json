@@ -373,5 +373,20 @@
   "block.spelunkery.silver_weighted_pressure_plate": "Silver Weighted Pressure Plate",
   "block.spelunkery.electrum_weighted_pressure_plate": "Electrum Weighted Pressure Plate",
   "item.spelunkery.bronze_horse_armor": "Bronze Horse Armor",
-  "item.spelunkery.silver_horse_armor": "Silver Horse Armor"
+  "item.spelunkery.silver_horse_armor": "Silver Horse Armor",
+  "message.spelunkery.crucible.full": "The crucible is already full of lava.",
+  "message.spelunkery.crucible.filled": "The crucible is filled with lava.",
+  "message.spelunkery.crucible.ember": "The ember melts in. The crucible has %s lava uses left.",
+  "message.spelunkery.crucible.bucket_out": "You bucket the unused lava back out.",
+  "message.spelunkery.crucible.uses": "The crucible has %s lava uses left.",
+  "message.spelunkery.crucible.empty": "The crucible is empty.",
+  "message.spelunkery.prospector_lens.nothing": "No ore readings nearby.",
+  "item.spelunkery.prospector_lens.desc1": "Scans nearby stone for ore signatures.",
+  "item.spelunkery.prospector_lens.desc2": "Best used while exploring fresh cave walls.",
+  "message.spelunkery.torch_launcher.no_torches": "You need torches to load the launcher.",
+  "message.spelunkery.torch_launcher.no_spot": "No valid torch spot in range.",
+  "item.spelunkery.bronze_compass.desc1": "Use to read your depth and cave biome,",
+  "item.spelunkery.bronze_compass.desc2": "and the way to the nearest other cave.",
+  "item.spelunkery.miners_helmet.socket_hint": "Socket in crafting with a gem.",
+  "item.spelunkery.miners_helmet.no_gem": "No socketed gem"
 }
