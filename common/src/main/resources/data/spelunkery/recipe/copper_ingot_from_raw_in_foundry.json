@@ -1,0 +1,15 @@
+{
+  "type": "spelunkery:foundry",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:raw_copper",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "minecraft:copper_ingot",
+    "count": 3
+  },
+  "process_time": 200,
+  "lava_cost": 1
+}

@@ -45,6 +45,7 @@ def loader = pins.loader
                             'net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.setLootTable(level, random, chest, Spelunkery.id("chests/miner_camp"));')
                 }
                 if (file.name == 'CaveSite.java') {
+                    source = source.replace('brushable.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id(table)), random.nextLong());', 'brushable.setLootTable(Spelunkery.id(table), random.nextLong());')
                     source = source.replace('net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, random, chest, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id(table)));',
                             'net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.setLootTable(level, random, chest, Spelunkery.id(table));')
                 }
@@ -142,6 +143,12 @@ def loader = pins.loader
                     source = source.replace('MapCodec<CrystalCavernsBiomeSource> CODEC = RecordCodecBuilder.mapCodec', 'com.mojang.serialization.Codec<CrystalCavernsBiomeSource> CODEC = RecordCodecBuilder.create')
                             .replace('protected MapCodec<? extends BiomeSource> codec()', 'protected com.mojang.serialization.Codec<? extends BiomeSource> codec()')
                 }
+                if (file.name == 'SpelunkeryTrades.java') {
+                    source = source.replace('import net.minecraft.world.item.trading.ItemCost;\n', '')
+                            .replace('ResourceLocation.parse(id)', 'new ResourceLocation(id)')
+                            .replace('new MerchantOffer(new ItemCost(item(wants), wantsCount),', 'new MerchantOffer(new ItemStack(item(wants), wantsCount),')
+                }
+                if (file.name == 'SpelunkeryPlacements.java') source = source.replace('() -> () -> ConfigGatePlacement.CODEC', '() -> () -> ConfigGatePlacement.CODEC.codec()')
                 if (file.name == 'SpelunkeryBiomeSources.java') source = source.replace('MapCodec<? extends BiomeSource>', 'com.mojang.serialization.Codec<? extends BiomeSource>')
                 if (file.name == 'SpelunkeryJeiPlugin.java') {
                     source = source.replace('import net.minecraft.world.item.alchemy.PotionContents;', 'import net.minecraft.world.item.alchemy.PotionUtils;')
@@ -179,6 +186,16 @@ def loader = pins.loader
                 if (file.name == 'GlowcapBlock.java') source = source.replace('isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state)', 'isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean client)')
                 if (file.name == 'SpelunkeryBlocks.java') {
                     source = source.replaceAll(/new DropExperienceBlock\(UniformInt.of\((\d+), (\d+)\), (BlockBehaviour.Properties.of\(\)[\s\S]*?\.sound\(SoundType\.[A-Z_]+\))\)/, 'new DropExperienceBlock($3, UniformInt.of($1, $2))')
+                }
+                if (file.name == 'SpelunkeryBlocks.java') {
+                    // 1.20.1: properties come first, and there is no copper block set (bronze doors still open by hand)
+                    def bronzeSet = 'new net.minecraft.world.level.block.state.properties.BlockSetType("spelunkery_bronze", true, SoundType.METAL, net.minecraft.sounds.SoundEvents.IRON_DOOR_CLOSE, net.minecraft.sounds.SoundEvents.IRON_DOOR_OPEN, net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE, net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_OPEN, net.minecraft.sounds.SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, net.minecraft.sounds.SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON, net.minecraft.sounds.SoundEvents.STONE_BUTTON_CLICK_OFF, net.minecraft.sounds.SoundEvents.STONE_BUTTON_CLICK_ON)'
+                    source = source.replaceAll(/new net\.minecraft\.world\.level\.block\.(DoorBlock|TrapDoorBlock)\(net\.minecraft\.world\.level\.block\.state\.properties\.BlockSetType\.COPPER, (BlockBehaviour\.Properties\.of\(\)[^;]*?)\)\n    \);/) { all, kind, props ->
+                        "new net.minecraft.world.level.block.${kind}(${props}, ${bronzeSet})\n    );"
+                    }
+                    source = source.replaceAll(/new net\.minecraft\.world\.level\.block\.WeightedPressurePlateBlock\((\d+), (net\.minecraft\.world\.level\.block\.state\.properties\.BlockSetType\.[A-Z]+), (BlockBehaviour\.Properties\.of\(\)[^;]*?)\)\n    \);/) { all, weight, set, props ->
+                        "new net.minecraft.world.level.block.WeightedPressurePlateBlock(${weight}, ${props}, ${set})\n    );"
+                    }
                 }
                 if (file.name == 'ScorchedDripstoneBlock.java') source = source.replace('setSecondsOnFire(4.0F)', 'setSecondsOnFire(4)')
                 if (file.name == 'PotionBrewingMixin.java') {

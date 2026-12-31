@@ -1,0 +1,28 @@
+{
+  "parent": "spelunkery:metallurgist",
+  "display": {
+    "icon": {
+      "id": "spelunkery:rose_gold_helmet"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.truce.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.truce.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

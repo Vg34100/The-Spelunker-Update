@@ -241,6 +241,26 @@
           "weight": 1
         }
       ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spelunkery:bronze_horse_armor",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "spelunkery:silver_horse_armor",
+          "weight": 1
+        }
+      ]
     }
   ],
   "random_sequence": "spelunkery:chests/miner_camp"

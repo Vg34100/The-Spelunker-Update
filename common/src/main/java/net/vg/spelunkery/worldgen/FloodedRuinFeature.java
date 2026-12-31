@@ -115,6 +115,12 @@ public class FloodedRuinFeature extends Feature<NoneFeatureConfiguration> {
             BlockPos piece = at(floor, along, 0, side, 1).relative(fallen, i - 1).below(DEPTH - 1);
             set(level, piece, bricks);
         }
+        // silt has settled in two or three spots on the pool floor; a brush turns up what was lost there
+        int[][] silt = {{-2, -1}, {2, -2}, {-1, 2}, {2, 1}};
+        for (int[] spot : silt) {
+            if (random.nextInt(4) == 0) continue;
+            CaveSite.suspicious(level, random, at(floor, along, spot[0], side, spot[1]).below(DEPTH), Blocks.SUSPICIOUS_GRAVEL.defaultBlockState(), "archaeology/flooded_ruin");
+        }
         // the chest you dive for, half buried at the far end
         BlockPos chest = at(floor, along, 0, side, 3).below(DEPTH - 1);
         set(level, chest, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, side.getOpposite()).setValue(BlockStateProperties.WATERLOGGED, true));

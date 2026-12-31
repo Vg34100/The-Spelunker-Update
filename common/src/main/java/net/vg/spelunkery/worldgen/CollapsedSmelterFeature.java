@@ -100,6 +100,10 @@ public class CollapsedSmelterFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
+        // ash and grit packed into the foot of the heap; a brush turns up what the smelters left behind
+        CaveSite.suspicious(level, random, at(floor, along, LONG - 1, side, WIDE - 1), Blocks.SUSPICIOUS_GRAVEL.defaultBlockState(), "archaeology/collapsed_smelter");
+        if (random.nextBoolean()) CaveSite.suspicious(level, random, at(floor, along, LONG - 2, side, WIDE - 1), Blocks.SUSPICIOUS_GRAVEL.defaultBlockState(), "archaeology/collapsed_smelter");
+
         // the smelting line along the back wall: blast furnace, crucible with the foundry on it, blast furnace
         Direction facing = side.getOpposite();
         BlockState blast = Blocks.BLAST_FURNACE.defaultBlockState().setValue(AbstractFurnaceBlock.FACING, facing);

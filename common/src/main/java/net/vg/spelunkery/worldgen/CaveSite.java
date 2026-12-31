@@ -110,6 +110,14 @@ final class CaveSite {
         net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, random, chest, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id(table)));
     }
 
+    /** Suspicious sand or gravel that a brush turns into an item from the given archaeology table. */
+    static void suspicious(WorldGenLevel level, RandomSource random, BlockPos pos, BlockState state, String table) {
+        set(level, pos, state);
+        if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.BrushableBlockEntity brushable) {
+            brushable.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Spelunkery.id(table)), random.nextLong());
+        }
+    }
+
     static Direction randomHorizontal(RandomSource random) {
         return Direction.from2DDataValue(random.nextInt(4));
     }

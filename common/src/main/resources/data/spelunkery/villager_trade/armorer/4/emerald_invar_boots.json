@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "spelunkery:invar_boots"
+  },
+  "max_uses": 12,
+  "reputation_discount": 0.2,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 7
+  },
+  "xp": 15
+}

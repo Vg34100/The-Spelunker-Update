@@ -65,6 +65,8 @@ public class FoundryBlockEntity extends BlockEntity implements MenuProvider {
     };
 
     private int progress;
+    /** Batches finished without the foundry stopping, for the Bulk Order advancement. Not saved. */
+    private int streak;
     private int maxProgress = 200;
 
     public FoundryBlockEntity(BlockPos pos, BlockState blockState) {
@@ -82,6 +84,7 @@ public class FoundryBlockEntity extends BlockEntity implements MenuProvider {
 
         Optional<RecipeHolder<FoundryRecipe>> match = getMatchingRecipe();
         if (match.isEmpty() || !hasHeat()) {
+            streak = 0;
             if (progress != 0) {
                 progress = 0;
                 setChanged();
@@ -90,13 +93,14 @@ public class FoundryBlockEntity extends BlockEntity implements MenuProvider {
         }
 
         FoundryRecipe recipe = match.get().value();
-        maxProgress = recipe.processTime();
+        maxProgress = net.vg.spelunkery.config.SpelunkeryConfig.foundryTime(recipe.processTime());
         progress++;
         net.vg.spelunkery.gameplay.SpelunkeryFeel.foundryWorking(level, worldPosition, progress);
 
         if (progress >= maxProgress) {
             craft(recipe);
             progress = 0;
+            net.vg.spelunkery.gameplay.SpelunkeryAdvancements.foundryStreak(level, worldPosition, ++streak);
         }
 
         setChanged();
@@ -243,6 +247,7 @@ public class FoundryBlockEntity extends BlockEntity implements MenuProvider {
         int bestBatches = -1;
         boolean bestFits = false;
         for (RecipeHolder<FoundryRecipe> holder : level.getRecipeManager().getRecipesFor(SpelunkeryRecipeTypes.FOUNDRY_TYPE.get(), input, level)) {
+            if (!net.vg.spelunkery.config.SpelunkeryConfig.foundryRecipeEnabled(holder.value().ingredients().size())) continue;
             int batches = batches(holder.value());
             boolean fits = holder.value().canOutput(output);
             if (batches > bestBatches || batches == bestBatches && fits && !bestFits) {
@@ -272,7 +277,8 @@ public class FoundryBlockEntity extends BlockEntity implements MenuProvider {
             return;
         }
 
-        for (int use = 0; use < recipe.lavaCost(); use++) {
+        int lavaUses = net.vg.spelunkery.config.SpelunkeryConfig.foundryLava(recipe.lavaCost());
+        for (int use = 0; use < lavaUses; use++) {
             if (!CrucibleBlock.consumeLava(level, worldPosition.below())) {
                 return;
             }

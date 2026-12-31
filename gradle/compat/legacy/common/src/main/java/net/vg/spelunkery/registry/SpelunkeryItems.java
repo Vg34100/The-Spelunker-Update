@@ -135,6 +135,8 @@ public final class SpelunkeryItems {
     public static final RegistrySupplier<Item> ROSE_GOLD_CHESTPLATE = ITEMS.register("rose_gold_chestplate", () -> new ArmorItem(SpelunkeryEquipmentMaterials.ROSE_GOLD_ARMOR, ArmorItem.Type.CHESTPLATE, armorProperties(ArmorItem.Type.CHESTPLATE, 12)));
     public static final RegistrySupplier<Item> ROSE_GOLD_LEGGINGS = ITEMS.register("rose_gold_leggings", () -> new ArmorItem(SpelunkeryEquipmentMaterials.ROSE_GOLD_ARMOR, ArmorItem.Type.LEGGINGS, armorProperties(ArmorItem.Type.LEGGINGS, 12)));
     public static final RegistrySupplier<Item> ROSE_GOLD_BOOTS = ITEMS.register("rose_gold_boots", () -> new ArmorItem(SpelunkeryEquipmentMaterials.ROSE_GOLD_ARMOR, ArmorItem.Type.BOOTS, armorProperties(ArmorItem.Type.BOOTS, 12)));
+    public static final RegistrySupplier<Item> BRONZE_HORSE_ARMOR = ITEMS.register("bronze_horse_armor", () -> net.vg.spelunkery.item.SpelunkeryHorseArmorItem.create("bronze", 5, new Item.Properties()));
+    public static final RegistrySupplier<Item> SILVER_HORSE_ARMOR = ITEMS.register("silver_horse_armor", () -> net.vg.spelunkery.item.SpelunkeryHorseArmorItem.create("silver", 7, new Item.Properties()));
 
     private static boolean initialized;
 

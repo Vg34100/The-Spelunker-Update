@@ -9,6 +9,11 @@
       {
         "texture": "spelunkery:silver"
       }
+    ],
+    "horse_body": [
+      {
+        "texture": "spelunkery:silver"
+      }
     ]
   }
 }

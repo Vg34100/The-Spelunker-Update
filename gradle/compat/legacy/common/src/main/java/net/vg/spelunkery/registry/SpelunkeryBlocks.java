@@ -832,6 +832,51 @@ public final class SpelunkeryBlocks {
                     .noOcclusion())
     );
 
+    public static final RegistrySupplier<Block> BRONZE_DOOR = registerBlock(
+            "bronze_door",
+            () -> new net.minecraft.world.level.block.DoorBlock(net.minecraft.world.level.block.state.properties.BlockSetType.COPPER, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(5.0F)
+                    .requiresCorrectToolForDrops()
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY).setId(blockKey("bronze_door")))
+    );
+
+    public static final RegistrySupplier<Block> BRONZE_TRAPDOOR = registerBlock(
+            "bronze_trapdoor",
+            () -> new net.minecraft.world.level.block.TrapDoorBlock(net.minecraft.world.level.block.state.properties.BlockSetType.COPPER, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(5.0F)
+                    .requiresCorrectToolForDrops()
+                    .noOcclusion()
+                    .isValidSpawn((state, level, pos, type) -> false).setId(blockKey("bronze_trapdoor")))
+    );
+
+    /** Signal 1 per 2 entities, full at 30 (between gold's 15 and iron's 150). */
+    public static final RegistrySupplier<Block> SILVER_PRESSURE_PLATE = registerBlock(
+            "silver_weighted_pressure_plate",
+            () -> new net.minecraft.world.level.block.WeightedPressurePlateBlock(30, net.minecraft.world.level.block.state.properties.BlockSetType.GOLD, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .forceSolidOn()
+                    .requiresCorrectToolForDrops()
+                    .noCollission()
+                    .strength(0.5F)
+                    .pushReaction(PushReaction.DESTROY).setId(blockKey("silver_weighted_pressure_plate")))
+    );
+
+    /** Signal 1 per 4 entities, full at 60. */
+    public static final RegistrySupplier<Block> ELECTRUM_PRESSURE_PLATE = registerBlock(
+            "electrum_weighted_pressure_plate",
+            () -> new net.minecraft.world.level.block.WeightedPressurePlateBlock(60, net.minecraft.world.level.block.state.properties.BlockSetType.IRON, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .forceSolidOn()
+                    .requiresCorrectToolForDrops()
+                    .noCollission()
+                    .strength(0.5F)
+                    .pushReaction(PushReaction.DESTROY).setId(blockKey("electrum_weighted_pressure_plate")))
+    );
+
+
     public static final RegistrySupplier<Block> BRONZE_LANTERN = registerBlock(
             "bronze_lantern",
             () -> new LanternBlock(BlockBehaviour.Properties.of()

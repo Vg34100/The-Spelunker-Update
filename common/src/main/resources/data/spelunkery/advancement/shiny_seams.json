@@ -1,0 +1,44 @@
+{
+  "parent": "spelunkery:pocket_full_of_gems",
+  "display": {
+    "icon": {
+      "id": "spelunkery:ruby"
+    },
+    "title": {
+      "translate": "advancements.spelunkery.shiny_seams.title"
+    },
+    "description": {
+      "translate": "advancements.spelunkery.shiny_seams.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gem_trim": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:trimmable_armor",
+            "predicates": {
+              "minecraft:trim": {
+                "material": [
+                  "spelunkery:ruby",
+                  "spelunkery:sapphire",
+                  "spelunkery:topaz"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gem_trim"
+    ]
+  ]
+}

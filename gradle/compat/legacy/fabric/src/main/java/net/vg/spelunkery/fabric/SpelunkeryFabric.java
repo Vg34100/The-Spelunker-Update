@@ -79,6 +79,16 @@ public final class SpelunkeryFabric implements ModInitializer {
         BiomeModifications.addFeature(
                 BiomeSelectors.foundInOverworld(),
                 GenerationStep.Decoration.UNDERGROUND_ORES,
+                SpelunkeryWorldgen.TIN_VEIN_PLACED
+        );
+        BiomeModifications.addFeature(
+                BiomeSelectors.foundInOverworld(),
+                GenerationStep.Decoration.UNDERGROUND_ORES,
+                SpelunkeryWorldgen.NICKEL_VEIN_PLACED
+        );
+        BiomeModifications.addFeature(
+                BiomeSelectors.foundInOverworld(),
+                GenerationStep.Decoration.UNDERGROUND_ORES,
                 SpelunkeryWorldgen.MARBLE_PATCH_PLACED
         );
         BiomeModifications.addFeature(
