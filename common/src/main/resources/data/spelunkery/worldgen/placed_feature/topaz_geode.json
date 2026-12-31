@@ -2,6 +2,10 @@
   "feature": "spelunkery:topaz_geode",
   "placement": [
     {
+      "type": "spelunkery:config_gate",
+      "option": "gem.topaz"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 40
     },

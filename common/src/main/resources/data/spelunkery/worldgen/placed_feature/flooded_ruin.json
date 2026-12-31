@@ -2,6 +2,10 @@
   "feature": "spelunkery:flooded_ruin",
   "placement": [
     {
+      "type": "spelunkery:config_gate",
+      "option": "structure.flooded_ruin"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 3
     },

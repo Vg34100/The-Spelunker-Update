@@ -23,9 +23,9 @@ import net.vg.spelunkery.registry.SpelunkeryEntities;
  */
 public final class CaveLifeSpawner {
     /** Critters kept around each player. */
-    private static final int CAP = 10;
+    private static final int CAP_DEFAULT = 10;
     private static final double COUNT_RADIUS = 48.0D;
-    private static final int INTERVAL = 100;
+    private static final int INTERVAL_DEFAULT = 100;
 
     private static final ResourceKey<Biome> FUNGAL = biome("fungal_grottos");
     private static final ResourceKey<Biome> MAGMA = biome("magma_vaults");
@@ -45,13 +45,15 @@ public final class CaveLifeSpawner {
     }
 
     public static void tick(Player player) {
-        if (!(player.level() instanceof ServerLevel level) || player.isSpectator() || (player.tickCount + player.getId()) % INTERVAL != 0) {
+        if (!(player.level() instanceof ServerLevel level) || player.isSpectator() || !net.vg.spelunkery.config.SpelunkeryConfig.caveLifeSpawning
+                || (player.tickCount + player.getId()) % net.vg.spelunkery.config.SpelunkeryConfig.caveLifeInterval != 0) {
             return;
         }
         if (!level.getGameRules().get(GameRules.SPAWN_MOBS)) {
             return;
         }
         int nearby = level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(COUNT_RADIUS), mob -> isCritter(mob.getType())).size();
+        final int CAP = net.vg.spelunkery.config.SpelunkeryConfig.caveLifeCap;
         if (nearby >= CAP) {
             return;
         }

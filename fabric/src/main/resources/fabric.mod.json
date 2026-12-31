@@ -23,6 +23,9 @@
     "jei_mod_plugin": [
       "net.vg.spelunkery.compat.jei.SpelunkeryJeiPlugin"
     ],
+    "modmenu": [
+      "net.vg.spelunkery.fabric.client.SpelunkeryModMenu"
+    ],
     "jade": [
       "net.vg.spelunkery.compat.jade.SpelunkeryJadePlugin"
     ]

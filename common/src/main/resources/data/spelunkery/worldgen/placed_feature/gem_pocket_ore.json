@@ -2,6 +2,10 @@
   "feature": "spelunkery:gem_pocket_ore",
   "placement": [
     {
+      "type": "spelunkery:config_gate",
+      "option": "gem.gem_pocket"
+    },
+    {
       "type": "minecraft:count",
       "count": 6
     },

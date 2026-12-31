@@ -2,6 +2,10 @@
   "feature": "spelunkery:mycologist_hut",
   "placement": [
     {
+      "type": "spelunkery:config_gate",
+      "option": "structure.mycologist_hut"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 5
     },
