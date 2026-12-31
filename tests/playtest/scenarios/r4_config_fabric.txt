@@ -1,0 +1,51 @@
+# Round 4 config screen through Mod Menu (Fabric), real clicks: pages, one toggle, saved to the file.
+world flat
+wait 100
+hud on
+gui 3
+chat clear
+press escape
+wait 10
+buttons
+click left @button Mods
+wait 30
+screenshot r4_modmenu_list
+type spelunkery
+wait 10
+buttons
+screenshot r4_modmenu_search
+click left 60 60
+wait 10
+buttons
+screenshot r4_modmenu_selected
+clickif left @button Configure*
+clickif left @button Config*
+wait 20
+expectscreen SpelunkeryConfigScreen
+screenshot r4_config_main
+click left @button World Generation...
+wait 20
+screenshot r4_config_world
+scroll -20
+wait 10
+screenshot r4_config_world_2
+click left @button Done
+wait 20
+click left @button Cave Life...
+wait 20
+screenshot r4_config_cave_life
+click left @button Cave Critters*
+wait 10
+screenshot r4_config_cave_life_toggled
+click left @button Done
+wait 20
+click left @button Foundry and Gameplay...
+wait 20
+screenshot r4_config_foundry
+click left @button Done
+wait 20
+click left @button Done
+wait 20
+screen close
+server net.vg.spelunkery.playtest.R4Hooks#config cave_life.spawning
+quit
