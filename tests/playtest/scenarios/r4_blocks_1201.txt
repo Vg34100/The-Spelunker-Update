@@ -1,0 +1,158 @@
+# Round 4 blocks for 1.20.1 (no copper doors there; old item NBT).
+# a mixed tin vein, and brushing a suspicious gravel block from the new archaeology table.
+world flat
+wait 100
+run time set noon
+run weather clear
+run gamerule doDaylightCycle false
+run gamemode creative
+hud off
+gui 3
+chat clear
+run fill -6 -60 5 8 -56 5 minecraft:smooth_stone
+run setblock -4 -60 4 minecraft:iron_door[half=lower,facing=north]
+run setblock -4 -59 4 minecraft:iron_door[half=upper,facing=north]
+run setblock -2 -60 4 spelunkery:bronze_door[half=lower,facing=north]
+run setblock -2 -59 4 spelunkery:bronze_door[half=upper,facing=north]
+run setblock 3 -59 4 minecraft:iron_trapdoor[facing=north,open=true]
+run setblock 5 -59 4 spelunkery:bronze_trapdoor[facing=north,open=true]
+run setblock -4 -60 1 minecraft:light_weighted_pressure_plate
+run setblock -2 -60 1 spelunkery:silver_weighted_pressure_plate
+run setblock 0 -60 1 spelunkery:electrum_weighted_pressure_plate
+run setblock 2 -60 1 minecraft:heavy_weighted_pressure_plate
+run tp @s 1.5 -60 -3.5 0 15
+wait 40
+screenshot r4_doors_side_by_side
+# open the bronze door and trapdoor by hand (the iron ones stay shut)
+run clear @s
+run tp @s -1.5 -60 2.5 0 0
+wait 10
+aim -1.5 -59.0 4.9
+wait 3
+click right
+wait 10
+expect net.vg.spelunkery.playtest.R4Hooks#state -2 -60 4 open=true
+run tp @s -3.5 -60 2.5 0 0
+wait 10
+aim -3.5 -59.0 4.9
+wait 3
+click right
+wait 10
+expect net.vg.spelunkery.playtest.R4Hooks#state -4 -60 4 open=false
+run tp @s 5.5 -60 2.5 0 0
+wait 10
+aim 5.5 -58.5 4.8
+wait 3
+click right
+wait 10
+expect net.vg.spelunkery.playtest.R4Hooks#state 5 -59 4 open=false
+run tp @s 1.5 -60 -3.5 0 15
+wait 20
+screenshot r4_doors_opened
+# five items on each plate: gold 15 max -> 5, silver 30 -> 3, electrum 60 -> 2, iron 150 -> 1
+run summon item -3.5 -59.9 1.5 {Item:{id:"minecraft:cobblestone",Count:1b},PickupDelay:32767}
+run summon item -3.5 -59.9 1.5 {Item:{id:"minecraft:dirt",Count:1b},PickupDelay:32767}
+run summon item -3.5 -59.9 1.5 {Item:{id:"minecraft:oak_planks",Count:1b},PickupDelay:32767}
+run summon item -3.5 -59.9 1.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767}
+run summon item -3.5 -59.9 1.5 {Item:{id:"minecraft:andesite",Count:1b},PickupDelay:32767}
+run summon item -1.5 -59.9 1.5 {Item:{id:"minecraft:cobblestone",Count:1b},PickupDelay:32767}
+run summon item -1.5 -59.9 1.5 {Item:{id:"minecraft:dirt",Count:1b},PickupDelay:32767}
+run summon item -1.5 -59.9 1.5 {Item:{id:"minecraft:oak_planks",Count:1b},PickupDelay:32767}
+run summon item -1.5 -59.9 1.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767}
+run summon item -1.5 -59.9 1.5 {Item:{id:"minecraft:andesite",Count:1b},PickupDelay:32767}
+run summon item 0.5 -59.9 1.5 {Item:{id:"minecraft:cobblestone",Count:1b},PickupDelay:32767}
+run summon item 0.5 -59.9 1.5 {Item:{id:"minecraft:dirt",Count:1b},PickupDelay:32767}
+run summon item 0.5 -59.9 1.5 {Item:{id:"minecraft:oak_planks",Count:1b},PickupDelay:32767}
+run summon item 0.5 -59.9 1.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767}
+run summon item 0.5 -59.9 1.5 {Item:{id:"minecraft:andesite",Count:1b},PickupDelay:32767}
+run summon item 2.5 -59.9 1.5 {Item:{id:"minecraft:cobblestone",Count:1b},PickupDelay:32767}
+run summon item 2.5 -59.9 1.5 {Item:{id:"minecraft:dirt",Count:1b},PickupDelay:32767}
+run summon item 2.5 -59.9 1.5 {Item:{id:"minecraft:oak_planks",Count:1b},PickupDelay:32767}
+run summon item 2.5 -59.9 1.5 {Item:{id:"minecraft:stone",Count:1b},PickupDelay:32767}
+run summon item 2.5 -59.9 1.5 {Item:{id:"minecraft:andesite",Count:1b},PickupDelay:32767}
+wait 30
+expect net.vg.spelunkery.playtest.R4Hooks#state -4 -60 1 power=5
+expect net.vg.spelunkery.playtest.R4Hooks#state -2 -60 1 power=3
+expect net.vg.spelunkery.playtest.R4Hooks#state 0 -60 1 power=2
+expect net.vg.spelunkery.playtest.R4Hooks#state 2 -60 1 power=1
+look 0 40
+wait 10
+screenshot r4_plates
+# horse armor: right-click tamed horses holding the armor
+run kill @e[type=item]
+run summon horse 10.5 -60 10.5 {Tame:1b,NoAI:1b,Rotation:[-90f,0f],Variant:3}
+run summon horse 13.5 -60 10.5 {Tame:1b,NoAI:1b,Rotation:[-90f,0f],Variant:3}
+run summon horse 16.5 -60 10.5 {Tame:1b,NoAI:1b,Rotation:[-90f,0f],Variant:3}
+run clear @s
+run give @s minecraft:iron_horse_armor
+run give @s spelunkery:bronze_horse_armor
+run give @s spelunkery:silver_horse_armor
+wait 20
+run tp @s 10.5 -60 8 0 10
+wait 10
+tap key.hotbar.1
+aim 10.5 -58.8 10.5
+wait 3
+click right
+wait 5
+run tp @s 13.5 -60 8 0 10
+wait 10
+tap key.hotbar.2
+aim 13.5 -58.8 10.5
+wait 3
+click right
+wait 5
+run tp @s 16.5 -60 8 0 10
+wait 10
+tap key.hotbar.3
+aim 16.5 -58.8 10.5
+wait 3
+click right
+wait 10
+server net.vg.spelunkery.playtest.R4Hooks#entities 8
+run tp @s 13.5 -59 4 0 8
+look 0 8
+tap key.hotbar.9
+wait 20
+screenshot r4_horse_armor
+# a mixed tin vein in a block of stone, then cut open
+run fill 20 -60 12 40 -46 32 minecraft:stone
+run place feature spelunkery:tin_vein 30 -53 22
+wait 40
+expect net.vg.spelunkery.playtest.R4Hooks#count 30 -53 22 10 spelunkery:tin_ore 6
+expect net.vg.spelunkery.playtest.R4Hooks#count 30 -53 22 10 minecraft:granite 6
+expect net.vg.spelunkery.playtest.R4Hooks#count 30 -53 22 10 spelunkery:raw_tin_block 0
+# take the stone away so only the vein is left standing
+run fill 20 -60 12 40 -46 32 minecraft:air replace minecraft:stone
+server net.vg.spelunkery.playtest.R4Hooks#census 20 -61 12 40 -30 32
+run tp @s 2000 -50 2000
+wait 100
+run tp @s 30.5 -55 4.5 0 5
+look 0 5
+wait 100
+screenshot r4_tin_vein
+# brushing suspicious gravel from the flooded ruin table
+run setblock 0 -60 10 minecraft:suspicious_gravel{LootTable:"spelunkery:archaeology/flooded_ruin",LootTableSeed:7L}
+run setblock 2 -60 10 minecraft:suspicious_gravel{LootTable:"spelunkery:archaeology/collapsed_smelter",LootTableSeed:3L}
+run tp @s 1.5 -60 7.5 0 40
+run clear @s
+run give @s minecraft:brush
+wait 20
+tap key.hotbar.1
+aim 0.5 -59.05 10.5
+wait 3
+hold right
+wait 140
+release right
+wait 10
+expect net.vg.spelunkery.playtest.R4Hooks#state 0 -60 10 minecraft:gravel
+aim 2.5 -59.05 10.5
+wait 3
+hold right
+wait 140
+release right
+wait 10
+expect net.vg.spelunkery.playtest.R4Hooks#state 2 -60 10 minecraft:gravel
+server net.vg.spelunkery.playtest.R4Hooks#entities 6
+screenshot r4_brushed
+quit

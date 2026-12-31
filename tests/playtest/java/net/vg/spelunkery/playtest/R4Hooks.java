@@ -7,7 +7,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -57,8 +56,9 @@ public final class R4Hooks {
     public static void offers(ServerPlayer player, String args) {
         double r = Double.parseDouble(args.trim());
         ServerLevel level = (ServerLevel) player.level();
-        for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, player.getBoundingBox().inflate(r))) {
-            StringBuilder b = new StringBuilder("offers " + v.getName().getString() + ":");
+        for (Entity e : level.getEntities(player, player.getBoundingBox().inflate(r))) {
+            if (!(e instanceof net.minecraft.world.item.trading.Merchant v)) continue;
+            StringBuilder b = new StringBuilder("offers " + e.getName().getString() + " " + e.blockPosition().toShortString() + ":");
             for (MerchantOffer o : v.getOffers()) {
                 b.append(" [").append(o.getCostA().getCount()).append('x').append(BuiltInRegistries.ITEM.getKey(o.getCostA().getItem()));
                 if (!o.getCostB().isEmpty()) b.append(" + ").append(o.getCostB().getCount()).append('x').append(BuiltInRegistries.ITEM.getKey(o.getCostB().getItem()));
@@ -113,5 +113,22 @@ public final class R4Hooks {
         } catch (java.io.IOException e) {
             Playtest.note("config read failed: " + e);
         }
+    }
+
+    /** server ...#census x1 y1 z1 x2 y2 z2 : logs how many of each block are in the box, by height band. */
+    public static void census(ServerPlayer player, String args) {
+        String[] a = args.trim().split("\\s+");
+        int[] v = new int[6];
+        for (int i = 0; i < 6; i++) v[i] = Integer.parseInt(a[i]);
+        java.util.Map<String, Integer> total = new java.util.TreeMap<>();
+        int minY = Integer.MAX_VALUE, maxY = Integer.MIN_VALUE;
+        for (BlockPos p : BlockPos.betweenClosed(new BlockPos(v[0], v[1], v[2]), new BlockPos(v[3], v[4], v[5]))) {
+            BlockState s = player.level().getBlockState(p);
+            if (s.isAir()) continue;
+            String id = BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString();
+            total.merge(id, 1, Integer::sum);
+            if (!id.equals("minecraft:grass_block")) { minY = Math.min(minY, p.getY()); maxY = Math.max(maxY, p.getY()); }
+        }
+        Playtest.note("census " + total + " y " + minY + ".." + maxY);
     }
 }
